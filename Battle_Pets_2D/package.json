@@ -1,0 +1,17 @@
+{
+  "name": "battle-pets-2d-multiplayer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Battle Pets 2D with realtime public/private lobbies, co-op bosses, PvP and pet trading.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  }
+}
