@@ -119,6 +119,12 @@ button{font-family:inherit}
 .admin-card>.btn,.admin-card #adminPanelContent>.btn{width:100%;margin:7px 0}
 .rarity-ultimate{background:linear-gradient(90deg,#2563eb 0%,#2563eb 49.8%,#dc2626 50.2%,#dc2626 100%)!important;color:#fff!important;text-shadow:0 1px 2px #111}
 .rarity-secret{background:linear-gradient(145deg,#111827,#020202)!important;color:#fff!important;text-shadow:0 1px 2px #000}
+
+.rarity-unobtainable{background:linear-gradient(120deg,#26104b 0%,#7e22ce 25%,#0891b2 52%,#c026d3 76%,#f59e0b 100%)!important;color:#fff!important;text-shadow:0 1px 3px #000;box-shadow:0 0 12px #c026d366,inset 0 0 0 1px #fef08a}
+.chip.rarity-unobtainable{border:1px solid #fef08a;letter-spacing:.4px}
+.card.rarity-unobtainable{border:2px solid #e879f9!important;box-shadow:0 0 14px #a855f766,inset 0 0 0 1px #fef08a}
+.collection-card.rarity-unobtainable{background:linear-gradient(135deg,#26104b,#7e22ce 28%,#0891b2 58%,#c026d3 82%,#f59e0b);color:#fff;border:2px solid #f0abfc;box-shadow:0 0 12px #a855f766}
+.collection-card.rarity-unobtainable small{color:#fef3c7}
 .evolved-tag{display:inline-block;background:linear-gradient(100deg,#fef08a,#f59e0b,#fde68a);color:#713f12;border-radius:99px;padding:2px 7px;font-size:10px;font-weight:1000;text-shadow:none;box-shadow:0 0 9px #facc7899}
 .progression-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}.progression-tab{border:0;border-radius:99px;padding:8px 13px;font:inherit;font-weight:900;background:#dbeafe;color:#1e3a8a}.progression-tab.active{background:linear-gradient(#c4b5fd,#7c3aed);color:#fff}.world-grid,.challenge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px}.world-card,.challenge-card{background:linear-gradient(#fff,#eff6ff);border:3px solid #bfdbfe;border-bottom-width:6px;border-radius:15px;padding:11px;color:#1e293b}.world-card.locked{filter:grayscale(.75);opacity:.82}.world-card h3,.challenge-card h3{margin:0 0 5px}.world-card p,.challenge-card p{font-size:12px;color:#475569;line-height:1.35;min-height:34px}.world-card .btn,.challenge-card .btn{width:100%;margin-top:7px}.world-icon{font-size:36px;text-align:center;margin-bottom:4px}.world-boss-line{font-size:12px;color:#475569;margin:5px 0}.progression-bar{height:9px;border-radius:99px;background:#dbeafe;overflow:hidden;margin:6px 0}.progression-bar i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#38bdf8);transition:width .3s}
 #progressionFX{position:fixed;inset:0;z-index:180;display:none;align-items:center;justify-content:center;pointer-events:none;background:radial-gradient(circle,#1e1b4b99,#020617aa)}#progressionFX.show{display:flex;animation:progressFxFade 2.2s ease both}#progressionFX .fx-card{text-align:center;color:white;padding:22px 24px;border:3px solid #facc15;border-radius:24px;background:linear-gradient(150deg,#111827ed,#312e81ed);box-shadow:0 0 40px #facc15aa;animation:progressFxPop 2.2s ease both;max-width:90vw}#progressionFX .fx-emoji{font-size:76px;line-height:1.2;animation:progressFxIcon .75s cubic-bezier(.2,1.6,.3,1) both}#progressionFX h2{margin:5px 0;font-size:clamp(22px,6vw,34px)}#progressionFX p{margin:0;font-size:13px;color:#dbeafe}@keyframes progressFxFade{0%,100%{opacity:0}10%,78%{opacity:1}}@keyframes progressFxPop{0%{transform:scale(.65) rotate(-4deg)}18%{transform:scale(1.05) rotate(2deg)}30%,80%{transform:scale(1)}100%{transform:scale(.9)}}@keyframes progressFxIcon{0%{transform:scale(.2) rotate(-35deg)}65%{transform:scale(1.2) rotate(12deg)}100%{transform:scale(1)}}
@@ -392,7 +398,7 @@ select.mp-input,select.mp-select{appearance:none;background-image:linear-gradien
   <div class="actions">
     <button class="btn yellow" id="btnShop">🛍️ Shop <small>Egg · Gear</small></button>
     <button class="btn blue" id="btnPets">🐾 Pets</button>
-    <button class="btn red" id="btnBattle">⚔️ Battle Wild Pet</button>
+    <button class="btn red" id="btnBattle">⚔️ Battle Wild Pet</button><button class="btn green" id="btnQuickBattle">⚡ Quick Battle · Enemy DEF 0</button>
     <button class="btn yellow" id="btnActivities">🏆 Guild Hall <small>Guild · Gem Quests</small></button>
     <button class="btn green" id="btnAdventure">🧭 Adventure</button>
     <button class="btn purple" id="btnElitePlus">⚡ Elite+ <small id="eliteButtonLevel">1x · Normal</small></button>
@@ -406,7 +412,8 @@ select.mp-input,select.mp-select{appearance:none;background-image:linear-gradien
 .market-shell{background:linear-gradient(145deg,#08b9f0,#0785d8);padding:12px;color:white;border:3px solid #0879bb;border-radius:15px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
 .market-toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:8px}.market-topbtn{border-radius:25px;padding:10px 16px;font-size:17px;font-weight:900;border:2px solid rgba(0,0,0,.15)}.market-topbtn.buy{background:#22c55e;color:white}.market-topbtn.sell{background:#ef4444;color:white}.market-topbtn.inactive{opacity:.65;filter:saturate(.7)}
 .market-sort{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;align-items:center;margin-left:auto}.market-sort button{border-radius:18px;background:#0284c7;color:white;padding:7px 9px;font-size:12px;border:1px solid #bae6fd}.market-controls{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}.market-controls input{min-width:140px;flex:1;border-radius:20px;padding:9px;border:2px solid #60a5fa}.market-filter{border-radius:20px;padding:8px 12px;background:#dbeafe;color:#1e293b;font-weight:bold;border:2px solid #64748b;margin:2px;white-space:nowrap}.market-filter.active{background:#facc15;color:#422006}#marketFilters{display:flex;gap:4px;overflow-x:auto;max-width:100%;padding:2px 0;flex:1 1 100%;scrollbar-width:thin}.market-sort button.active{background:#facc15;color:#422006;border-color:#fef08a}.market-card button:disabled{opacity:.45;filter:grayscale(.65);cursor:not-allowed}.market-empty{grid-column:1/-1;text-align:center;padding:28px 12px;color:#e0f2fe;font-weight:800}.market-count{font-size:12px;font-weight:800;color:#e0f2fe;margin:4px 2px 8px}
-#marketGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:9px;min-height:220px;max-height:52vh;overflow:auto;padding:8px;background:#079bdc;border:3px solid #0879bb;border-radius:12px}.market-card{background:linear-gradient(#dbeafe,#93c5fd);color:#0f172a;border:3px solid #2563eb;border-radius:14px;padding:8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}.market-card .market-emoji{font-size:36px}.market-card .market-actions{display:grid;grid-template-columns:1fr;gap:5px;width:100%}.market-card button{width:100%;font-weight:900;font-size:12px;padding:8px 4px;white-space:normal}.market-price{font-weight:900;color:#0369a1;line-height:1.45}.market-note{font-size:12px;color:#e0f2fe;margin-top:8px}.market-card small{color:#334155}.market-level{width:100%;display:flex;flex-direction:column;gap:4px;margin:2px 0;color:#0f172a;font-size:12px;font-weight:900}.market-level input{width:100%;box-sizing:border-box;border:2px solid #60a5fa;border-radius:10px;padding:7px;text-align:center;font-weight:900;color:#0f172a;background:#fff}
+#marketGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:9px;min-height:220px;max-height:52vh;overflow:auto;padding:8px;background:#079bdc;border:3px solid #0879bb;border-radius:12px}.market-gate-note{display:block;margin:7px 0;padding:7px;border-radius:9px;background:#fff7ed;color:#9a3412;font-size:11px;font-weight:900;line-height:1.35;border:1px solid #fdba74}
+.market-card{background:linear-gradient(#dbeafe,#93c5fd);color:#0f172a;border:3px solid #2563eb;border-radius:14px;padding:8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}.market-card .market-emoji{font-size:36px}.market-card .market-actions{display:grid;grid-template-columns:1fr;gap:5px;width:100%}.market-card button{width:100%;font-weight:900;font-size:12px;padding:8px 4px;white-space:normal}.market-price{font-weight:900;color:#0369a1;line-height:1.45}.market-note{font-size:12px;color:#e0f2fe;margin-top:8px}.market-card small{color:#334155}.market-level{width:100%;display:flex;flex-direction:column;gap:4px;margin:2px 0;color:#0f172a;font-size:12px;font-weight:900}.market-level input{width:100%;box-sizing:border-box;border:2px solid #60a5fa;border-radius:10px;padding:7px;text-align:center;font-weight:900;color:#0f172a;background:#fff}
 @media(max-width:600px){.market-sort{justify-content:flex-start;margin-left:0}.market-topbtn{font-size:15px;padding:9px 12px}#marketGrid{grid-template-columns:repeat(2,minmax(0,1fr));max-height:56vh}}
 </style><!-- Combined Shop -->
 <div class="overlay" id="shop">
@@ -696,7 +703,17 @@ select.mp-input,select.mp-select{appearance:none;background-image:linear-gradien
 
 <style>
 .currency-exchange{margin:8px 0 12px;padding:13px;border:2px solid #a78bfa;border-radius:15px;background:linear-gradient(135deg,#f5f3ff,#dbeafe);color:#312e81}.currency-exchange h3{margin:0 0 5px;font-size:17px}.currency-exchange p{margin:0 0 9px;font-size:12px}.currency-exchange label{display:block;font-weight:900;font-size:12px;margin:7px 0 4px}.currency-exchange input{width:100%;box-sizing:border-box;border:2px solid #a78bfa;border-radius:10px;padding:10px;font-weight:900;font-size:16px;color:#1e1b4b;background:#fff}.exchange-preview{margin:8px 0;text-align:center;font-weight:1000;font-size:15px;color:#5b21b6}.currency-exchange .btn{width:100%}.signature-power-info{border-color:#f59e0b!important;background:linear-gradient(110deg,#fff7ed,#ffedd5)!important;color:#9a3412!important}.btn.gold{background:linear-gradient(135deg,#facc15,#f97316);color:#422006;border:2px solid #fff7ed}
-.ability-scene.armorbreak{color:#fb7185;border-color:#e11d48;background:linear-gradient(90deg,transparent,#4c0519dd 20%,#881337dd 50%,#4c0519dd 80%,transparent)}.ability-scene.shatter{color:#e2e8f0;border-color:#94a3b8;background:linear-gradient(90deg,transparent,#334155dd 20%,#0f172add 50%,#334155dd 80%,transparent)}.ability-scene.fireBreath{color:#fb923c;border-color:#ea580c;background:linear-gradient(90deg,transparent,#7c2d12dd 20%,#dc2626dd 50%,#7c2d12dd 80%,transparent)}.ability-scene.celestialCall{color:#c4b5fd;border-color:#a78bfa;background:linear-gradient(90deg,transparent,#312e81dd 20%,#6d28d9dd 50%,#312e81dd 80%,transparent)}.ability-scene.twinflareStrike{color:#fbbf24;border-color:#2563eb;background:linear-gradient(90deg,#1d4ed8dd,#7f1d1ddd)}.ability-scene.voidAegis{color:#67e8f9;border-color:#0e7490;background:linear-gradient(90deg,transparent,#164e63dd 20%,#0e7490dd 50%,#164e63dd 80%,transparent)}.ability-scene.cerberusWrath{color:#c4b5fd;border-color:#7e22ce;background:linear-gradient(90deg,transparent,#3b0764dd 20%,#7f1d1ddd 50%,#3b0764dd 80%,transparent)}
+.ability-scene.armorbreak{color:#fb7185;border-color:#e11d48;background:linear-gradient(90deg,transparent,#4c0519dd 20%,#881337dd 50%,#4c0519dd 80%,transparent)}.ability-scene.shatter{color:#e2e8f0;border-color:#94a3b8;background:linear-gradient(90deg,transparent,#334155dd 20%,#0f172add 50%,#334155dd 80%,transparent)}.ability-scene.fireBreath{color:#fb923c;border-color:#ea580c;background:linear-gradient(90deg,transparent,#7c2d12dd 20%,#dc2626dd 50%,#7c2d12dd 80%,transparent)}.ability-scene.celestialCall{color:#c4b5fd;border-color:#a78bfa;background:linear-gradient(90deg,transparent,#312e81dd 20%,#6d28d9dd 50%,#312e81dd 80%,transparent)}.ability-scene.twinflareStrike{color:#fbbf24;border-color:#2563eb;background:linear-gradient(90deg,#1d4ed8dd,#7f1d1ddd)}.ability-scene.voidAegis{color:#67e8f9;border-color:#0e7490;background:linear-gradient(90deg,transparent,#164e63dd 20%,#0e7490dd 50%,#164e63dd 80%,transparent)}.ability-scene.cerberusWrath{color:#c4b5fd;border-color:#7e22ce;background:linear-gradient(90deg,transparent,#3b0764dd 20%,#7f1d1ddd 50%,#3b0764dd 80%,transparent)}.ability-scene.blackHole{color:#e9d5ff;background:radial-gradient(circle,#581c87dd 0%,#111827f2 45%,#020617f7 100%)}
+.ability-scene.eternalRebirth{color:#fde68a;background:radial-gradient(circle,#f59e0b99 0%,#78350fdd 48%,#1c1005f5 100%)}
+.ability-scene.tripleAnnihilation{color:#fecaca;background:radial-gradient(circle,#991b1bdd 0%,#450a0aef 55%,#090909f5 100%)}
+.ability-scene.timeCollapse{color:#a5f3fc;background:radial-gradient(circle,#164e63dd 0%,#082f49ed 52%,#020617f7 100%)}
+.ability-scene.absoluteFortress{color:#99f6e4;background:radial-gradient(circle,#0f766eaa 0%,#134e4aeb 50%,#021b23f7 100%)}
+.ability-scene.oblivion{color:#d8b4fe;background:radial-gradient(circle,#581c87dd 0%,#1e1b4bed 55%,#05030bfa 100%)}
+.ability-scene.starfall{color:#fef08a;background:radial-gradient(circle,#1d4ed8aa 0%,#312e81ed 55%,#08051df7 100%)}
+.ability-scene.endlessNightmare{color:#c7d2fe;background:radial-gradient(circle,#312e81dd 0%,#111827ef 55%,#02030af7 100%)}
+.ability-scene.divineExecution{color:#fef3c7;background:radial-gradient(circle,#b45309dd 0%,#78350fed 48%,#160c02f7 100%)}
+.ability-scene.realityRewrite{color:#f0abfc;background:radial-gradient(circle,#7e22ceee 0%,#312e81f2 48%,#020617fa 100%)}
+
 @media(min-width:641px){.bact{grid-template-columns:repeat(6,minmax(0,1fr))}}
 </style>
 <script src="/socket.io/socket.io.js"></script>
@@ -815,9 +832,10 @@ const RARITY = {
   emerald:  {name:'Emerald',   color:'#10b981', mult:4.55, catchBase:0.075,gemChance:1.00, gemAmt:7, rank:7},
   celestial:{name:'Celestial', color:'#38bdf8', mult:5.90, catchBase:0.05, gemChance:1.00, gemAmt:10,rank:8},
   ultimate: {name:'Ultimate', color:'#2563eb', mult:8.10, catchBase:0.001, gemChance:1.00, gemAmt:20,rank:9},
-  secret:   {name:'Secret', color:'#111827', mult:11.0, catchBase:0.0002,gemChance:1.00, gemAmt:35,rank:10}
+  secret:   {name:'Secret', color:'#111827', mult:11.0, catchBase:0.0002,gemChance:1.00, gemAmt:35,rank:10},
+  unobtainable:{name:'UNOBTAINABLE',color:'#d946ef',mult:15.5,catchBase:0,gemChance:0,gemAmt:0,rank:11}
 };
-const RARITY_ORDER = ['common','uncommon','rare','epic','legendary','mythic','goldy','emerald','celestial','ultimate','secret'];
+const RARITY_ORDER = ['common','uncommon','rare','epic','legendary','mythic','goldy','emerald','celestial','ultimate','secret','unobtainable'];
 
 const SPECIES = {
   bunny:       {name:'Bunny',       emoji:'🐰', rarity:'common',    color:'#ffc8dd', hp:40, atk:9,  def:5,  spd:8,  skill:{name:'Hop Smash',      type:'strike'}},
@@ -889,7 +907,17 @@ const SPECIES = {
 
   // Secret pets
   cerberus:{name:'Cerberus',emoji:'🐺',rarity:'secret',color:'#111827',hp:230,atk:70,def:55,spd:40,skill:{name:'Threefold Howl',type:'stun'},power:'cerberusWrath'},
-  voidaegis:{name:'Void Aegis',emoji:'🛡️',rarity:'secret',color:'#334155',hp:252,atk:65,def:72,spd:31,skill:{name:'Eternal Guard',type:'heal'},power:'voidAegis'}
+  voidaegis:{name:'Void Aegis',emoji:'🛡️',rarity:'secret',color:'#334155',hp:252,atk:65,def:72,spd:31,skill:{name:'Eternal Guard',type:'heal'},power:'voidAegis'},
+  voidemperor:{name:'Void Emperor',emoji:'🕳️',rarity:'unobtainable',color:'#581c87',hp:560,atk:142,def:125,spd:88,skill:{name:'Gravity Crush',type:'strike'},power:'blackHole'},
+  infinityphoenix:{name:'Infinity Phoenix',emoji:'🪽',rarity:'unobtainable',color:'#f59e0b',hp:510,atk:148,def:105,spd:118,skill:{name:'Solar Rebirth',type:'heal'},power:'eternalRebirth'},
+  apocalypsecerberus:{name:'Apocalypse Cerberus',emoji:'🐺',rarity:'unobtainable',color:'#991b1b',hp:690,atk:158,def:132,spd:96,skill:{name:'Threefold Ruin',type:'strike'},power:'tripleAnnihilation'},
+  chronodragon:{name:'Chrono Dragon',emoji:'🐉',rarity:'unobtainable',color:'#0e7490',hp:590,atk:165,def:112,spd:142,skill:{name:'Time Fang',type:'stun'},power:'timeCollapse'},
+  eternaltitan:{name:'Eternal Titan',emoji:'🗿',rarity:'unobtainable',color:'#0f766e',hp:930,atk:128,def:188,spd:62,skill:{name:'World Guard',type:'heal'},power:'absoluteFortress'},
+  falleninfinity:{name:'Fallen Infinity',emoji:'😈',rarity:'unobtainable',color:'#7e22ce',hp:570,atk:188,def:112,spd:116,skill:{name:'Oblivion Slash',type:'strike'},power:'oblivion'},
+  astraloverlord:{name:'Astral Overlord',emoji:'🌌',rarity:'unobtainable',color:'#4338ca',hp:570,atk:172,def:122,spd:132,skill:{name:'Star Pulse',type:'drain'},power:'starfall'},
+  shadowabsolute:{name:'Shadow Absolute',emoji:'🐈‍⬛',rarity:'unobtainable',color:'#312e81',hp:600,atk:180,def:118,spd:150,skill:{name:'Night Rend',type:'drain'},power:'endlessNightmare'},
+  godbreaker:{name:'Godbreaker',emoji:'⚔️',rarity:'unobtainable',color:'#b45309',hp:650,atk:212,def:132,spd:112,skill:{name:'Heaven Splitter',type:'strike'},power:'divineExecution'},
+  unimaginable:{name:'The Unimaginable',emoji:'👁️',rarity:'unobtainable',color:'#f0abfc',hp:760,atk:225,def:170,spd:160,skill:{name:'Reality Fracture',type:'stun'},power:'realityRewrite'}
 };
 const SIGNATURE_POWERS = {
   fireBreath:{name:'Inferno Breath',icon:'🔥',desc:'Breathe fire and break the target’s DEF by 50% for 3 turns.',cooldown:8},
@@ -897,7 +925,17 @@ const SIGNATURE_POWERS = {
   twinflareStrike:{name:'Twinflare 10x Strike',icon:'🐉',desc:'Unleash a devastating hit for 10× damage.',cooldown:10},
   voidAegis:{name:'Void Aegis',icon:'🛡️',desc:'Increase your DEF by 50% for 3 turns.',cooldown:8},
   cerberusWrath:{name:'Cerberus Wrath',icon:'🐺',desc:'Triple all your stats and break the target’s DEF by 30% for 3 turns.',cooldown:10},
-  timeLockClone:{name:'Time Lock & Shadow Clone',icon:'⏳',desc:'Trap all enemies in moving clocks for 5 turns as the arena turns yellow. Summon a permanent 50%-stat shadow that stands behind you and attacks every 3 turns until defeated.',cooldown:12}
+  timeLockClone:{name:'Time Lock & Shadow Clone',icon:'⏳',desc:'Trap all enemies in moving clocks for 5 turns as the arena turns yellow. Summon a permanent 50%-stat shadow that stands behind you and attacks every 3 turns until defeated.',cooldown:12},
+  blackHole:{name:'BLACK HOLE',icon:'🕳️',desc:'Spin up a singularity that hits every enemy for 5× damage and heals you for 20% of damage dealt.',cooldown:12},
+  eternalRebirth:{name:'ETERNAL REBIRTH',icon:'🪽',desc:'The first knockout revives you at full HP and empowers your next attack to deal 3× damage.',cooldown:14},
+  tripleAnnihilation:{name:'TRIPLE ANNIHILATION',icon:'🐺',desc:'Unleash three separate 4× attacks on your target in a rapid combo.',cooldown:13},
+  timeCollapse:{name:'TIME COLLAPSE',icon:'⏱️',desc:'Hit all enemies for 3× damage and freeze them for 3 turns.',cooldown:13},
+  absoluteFortress:{name:'ABSOLUTE FORTRESS',icon:'🛡️',desc:'Reduce incoming damage by 90% and force all enemies to target you for 5 turns.',cooldown:14},
+  oblivion:{name:'OBLIVION',icon:'🌑',desc:'Deal 8× dark damage and break the target’s DEF by 70% for 3 turns.',cooldown:13},
+  starfall:{name:'STARFALL',icon:'☄️',desc:'Rain 6× damage on all enemies, then heal your living team by 30% max HP.',cooldown:14},
+  endlessNightmare:{name:'ENDLESS NIGHTMARE',icon:'🌘',desc:'Deal 5× damage and reduce the target’s ATK by 50% for 4 turns.',cooldown:12},
+  divineExecution:{name:'DIVINE EXECUTION',icon:'⚔️',desc:'Deal 10× damage while ignoring 80% of the target’s DEF.',cooldown:14},
+  realityRewrite:{name:'REALITY REWRITE',icon:'👁️',desc:'Deal 10× damage to all enemies and restore your whole team to full HP.',cooldown:16}
 };
 const SKILLS = {
   strike:{pow:1.9, desc:'Heavy hit: 1.9× damage', short:'1.9× damage'},
@@ -1080,7 +1118,7 @@ function addDailyProgress(id,amount=1){
   if(isOpen('activities')&&$('guildQuestsPanel').style.display!=='none') refreshTasks();
 }
 function defaultState(){
-  const s = {coins:150, gems:3, abilityTokens:0, pets:[], autoSell:[], discovered:['bunny'], equipped:0, teamIds:[], unlockedSlots:1, nextId:1, gear:{swim:false,boots:false,charm:false,goldPotion:0,xpPotion:0,gemChancePotion:0,gemAmountPotion:0,damagePotion:0,luckPotion:0,goldUntil:0,xpUntil:0,gemChanceUntil:0,gemAmountUntil:0,damageUntil:0,luckUntil:0}, opened:[], daily:freshDaily(), stats:{wins:0,caught:0,hatched:0}, winStreak:0, streakMilestones:0, ascension:{unlocked:false,challengeWins:0}, progression:freshProgression(), adventure:freshAdventure(), elitePlus:{level:1}, eliteTrials:{godlySummoned:false,godlyDefeated:false,streak10x:0,claimed:[],tokens:0,completions:0}};
+  const s = {coins:150, gems:3, abilityTokens:0, pets:[], autoSell:[], discovered:['bunny'], equipped:0, teamIds:[], unlockedSlots:1, nextId:1, gear:{swim:false,boots:false,charm:false,goldPotion:0,xpPotion:0,gemChancePotion:0,gemAmountPotion:0,damagePotion:0,luckPotion:0,goldUntil:0,xpUntil:0,gemChanceUntil:0,gemAmountUntil:0,damageUntil:0,luckUntil:0}, opened:[], daily:freshDaily(), stats:{wins:0,caught:0,hatched:0}, winStreak:0, streakMilestones:0, ascension:{unlocked:false,challengeWins:0,unobtainableUnlocked:false}, progression:freshProgression(), adventure:freshAdventure(), elitePlus:{level:1}, eliteTrials:{godlySummoned:false,godlyDefeated:false,streak10x:0,claimed:[],tokens:0,completions:0}};
   const p = mkPet(s,'bunny',1);
   s.pets.push(p); s.equipped = p.id; s.teamIds=[p.id];
   return s;
@@ -1095,13 +1133,14 @@ function loadState(){
                  gear:{swim:!!(s.gear&&s.gear.swim),boots:!!(s.gear&&s.gear.boots),charm:!!(s.gear&&s.gear.charm),goldPotion:Math.max(0,Math.floor(+(s.gear&&s.gear.goldPotion)||0)),xpPotion:Math.max(0,Math.floor(+(s.gear&&s.gear.xpPotion)||0)),gemChancePotion:Math.max(0,Math.floor(+(s.gear&&s.gear.gemChancePotion)||0)),gemAmountPotion:Math.max(0,Math.floor(+(s.gear&&s.gear.gemAmountPotion)||0)),damagePotion:Math.max(0,Math.floor(+(s.gear&&s.gear.damagePotion)||0)),luckPotion:Math.max(0,Math.floor(+(s.gear&&s.gear.luckPotion)||0)),goldUntil:Math.max(0,+(s.gear&&s.gear.goldUntil)||0),xpUntil:Math.max(0,+(s.gear&&s.gear.xpUntil)||0),gemChanceUntil:Math.max(0,+(s.gear&&s.gear.gemChanceUntil)||0),gemAmountUntil:Math.max(0,+(s.gear&&s.gear.gemAmountUntil)||0),damageUntil:Math.max(0,+(s.gear&&s.gear.damageUntil)||0),luckUntil:Math.max(0,+(s.gear&&s.gear.luckUntil)||0)},
                  opened:Array.isArray(s.opened)?s.opened.filter(v=>typeof v==='string'):[], autoSell:Array.isArray(s.autoSell)?s.autoSell.filter(v=>RARITY[v]):[], discovered:Array.isArray(s.discovered)?s.discovered.filter(v=>SPECIES[v]):[],
                  daily:s.daily&&typeof s.daily==='object'?s.daily:freshDaily(),
-                 stats:{wins:+(s.stats&&s.stats.wins)||0, caught:+(s.stats&&s.stats.caught)||0, hatched:+(s.stats&&s.stats.hatched)||0}, winStreak:Math.max(0,Math.floor(+s.winStreak||0)), streakMilestones:Math.max(0,Math.floor(+s.streakMilestones||0)), ascension:s.ascension&&typeof s.ascension==='object'?{unlocked:!!s.ascension.unlocked,challengeWins:Math.max(0,Math.floor(+s.ascension.challengeWins||0))}:{unlocked:false,challengeWins:0}, progression:normalizeProgression(s.progression), bonus:s.bonus&&typeof s.bonus==='object'?s.bonus:{}, adventure:normalizeAdventure(s.adventure), elitePlus:{level:clamp(Math.floor(+(s.elitePlus&&s.elitePlus.level)||1),1,50)}, eliteTrials:{godlySummoned:!!(s.eliteTrials&&s.eliteTrials.godlySummoned),godlyDefeated:!!(s.eliteTrials&&s.eliteTrials.godlyDefeated),streak10x:clamp(Math.floor(+(s.eliteTrials&&s.eliteTrials.streak10x)||0),0,10),claimed:Array.isArray(s.eliteTrials&&s.eliteTrials.claimed)?[...new Set(s.eliteTrials.claimed.filter(x=>['summon','defeat','coins','final'].includes(x)))]:[],tokens:Math.max(0,Math.floor(+(s.eliteTrials&&s.eliteTrials.tokens)||0)),completions:Math.max(0,Math.floor(+(s.eliteTrials&&s.eliteTrials.completions)||0))}};
+                 stats:{wins:+(s.stats&&s.stats.wins)||0, caught:+(s.stats&&s.stats.caught)||0, hatched:+(s.stats&&s.stats.hatched)||0}, winStreak:Math.max(0,Math.floor(+s.winStreak||0)), streakMilestones:Math.max(0,Math.floor(+s.streakMilestones||0)), ascension:s.ascension&&typeof s.ascension==='object'?{unlocked:!!s.ascension.unlocked,challengeWins:Math.max(0,Math.floor(+s.ascension.challengeWins||0)),unobtainableUnlocked:!!s.ascension.unobtainableUnlocked||!!s.ascension.unlocked}:{unlocked:false,challengeWins:0,unobtainableUnlocked:false}, progression:normalizeProgression(s.progression), bonus:s.bonus&&typeof s.bonus==='object'?s.bonus:{}, adventure:normalizeAdventure(s.adventure), elitePlus:{level:clamp(Math.floor(+(s.elitePlus&&s.elitePlus.level)||1),1,50)}, eliteTrials:{godlySummoned:!!(s.eliteTrials&&s.eliteTrials.godlySummoned),godlyDefeated:!!(s.eliteTrials&&s.eliteTrials.godlyDefeated),streak10x:clamp(Math.floor(+(s.eliteTrials&&s.eliteTrials.streak10x)||0),0,10),claimed:Array.isArray(s.eliteTrials&&s.eliteTrials.claimed)?[...new Set(s.eliteTrials.claimed.filter(x=>['summon','defeat','coins','final'].includes(x)))]:[],tokens:Math.max(0,Math.floor(+(s.eliteTrials&&s.eliteTrials.tokens)||0)),completions:Math.max(0,Math.floor(+(s.eliteTrials&&s.eliteTrials.completions)||0))}};
     let maxId = 0;
     s.pets.forEach(p=>{
       if(!p || !SPECIES[p.species]) return;
       const iv = p.iv||{};
       const fix = v => clamp(+v||1,0.8,1.2);
-      const pet = {id:+p.id||0, species:p.species, level:clamp(Math.floor(+p.level)||1,1,MAX_LEVEL), xp:Math.max(0,+p.xp||0), elite:!!p.elite, evolved:!!p.evolved,
+      const savedCap=(SPECIES[p.species].rarity==='unobtainable'&&(out.ascension.unobtainableUnlocked||out.ascension.unlocked))?300:MAX_LEVEL;
+      const pet = {id:+p.id||0, species:p.species, level:clamp(Math.floor(+p.level)||1,1,savedCap), xp:Math.max(0,+p.xp||0), elite:!!p.elite, evolved:!!p.evolved,
                    enchant:validEnchant(p.enchant), ability:ABILITIES[p.ability]?p.ability:null,
                    iv:{hp:fix(iv.hp),atk:fix(iv.atk),def:fix(iv.def),spd:fix(iv.spd)}};
       if(!pet.id || out.pets.some(q=>q.id===pet.id)) pet.id = ++maxId + 100000;
@@ -1861,7 +1900,7 @@ function updateHUD(){
   lastCoins=state.coins;
   const p=equippedPet(), sp=SPECIES[p.species];
   $('pname').textContent=sp.name+(p.elite?' ⭐ ELITE ⭐':''); $('plv').textContent='Lv '+p.level;
-  $('pxp').style.width=(p.level>=MAX_LEVEL?100:clamp(p.xp/xpNeed(p.level)*100,0,100))+'%';
+  const hudCap=petMaxLevel(p);$('pxp').style.width=(p.level>=hudCap?100:clamp(p.xp/xpNeed(p.level)*100,0,100))+'%';
   $('petPanel').style.setProperty('--rc',RARITY[sp.rarity].color);
   if(isOpen('activities'))refreshEliteTrials();
 }
@@ -2200,12 +2239,12 @@ $('sellSelectedBtn').onclick=sellSelectedPets;
 function renderDetail(){
   const p=state.pets.find(x=>x.id===selId), box=$('petDetail');
   if(!p){ box.innerHTML=''; detailPet=null; return; }
-  const sp=SPECIES[p.species], R=RARITY[sp.rarity], st=petStats(p), sk=sp.skill, eq=p.id===state.equipped, inTeam=(state.teamIds||[state.equipped]).includes(p.id), need=xpNeed(p.level);
+  const sp=SPECIES[p.species], R=RARITY[sp.rarity], st=petStats(p), sk=sp.skill, eq=p.id===state.equipped, inTeam=(state.teamIds||[state.equipped]).includes(p.id), need=xpNeed(p.level),cap=petMaxLevel(p),atMax=p.level>=cap;
   const bar=(l,v,mx,col)=>'<div class="stat"><span>'+l+'</span><div class="sbar"><i style="width:'+clamp(v/mx*100,4,100)+'%;background:'+col+'"></i></div><b>'+v+'</b></div>';
   box.style.setProperty('--rc',R.color);
   box.innerHTML='<canvas id="dCanvas"></canvas><h2>'+sp.name+'</h2><span class="chip rarity-'+sp.rarity+'" style="background:'+R.color+'">'+R.name+'</span>'+(p.elite?'<div style="margin-top:5px"><span class="elite-tag">⭐ ELITE ⭐ · +20% STATS</span></div>':'')+(p.evolved?'<div style="margin-top:5px"><span class="evolved-tag">✨ EVOLVED · +35% ALL STATS</span></div>':'')+
-    '<div class="lvl">Level '+p.level+(p.level>=MAX_LEVEL?' (MAX)':'')+'</div>'+
-    '<div class="xpbar"><i style="width:'+(p.level>=MAX_LEVEL?100:clamp(p.xp/need*100,0,100))+'%"></i><span>'+(p.level>=MAX_LEVEL?'MAX':p.xp+' / '+need+' XP')+'</span></div>'+
+    '<div class="lvl">Level '+p.level+(atMax?' (MAX)':'')+(sp.rarity==='unobtainable'?' / '+cap:'')+'</div>'+
+    '<div class="xpbar"><i style="width:'+(atMax?100:clamp(p.xp/need*100,0,100))+'%"></i><span>'+(atMax?'MAX':p.xp+' / '+need+' XP')+'</span></div>'+
     bar('❤️HP',st.maxHp,400,'linear-gradient(#86efac,#16a34a)')+bar('⚔️ATK',st.atk,120,'linear-gradient(#fca5a5,#dc2626)')+
     bar('🛡️DEF',st.def,80,'linear-gradient(#93c5fd,#2563eb)')+bar('💨SPD',st.spd,60,'linear-gradient(#fde68a,#f59e0b)')+
     (sp.power?'':'<div class="skill">✨ <b>'+sk.name+'</b><br><small>'+SKILLS[sk.type].desc+'</small></div>')+(sp.power?'<div class="skill signature-power-info">'+SIGNATURE_POWERS[sp.power].icon+' <b>'+SIGNATURE_POWERS[sp.power].name+'</b><br><small>'+SIGNATURE_POWERS[sp.power].desc+'</small></div>':'')+
@@ -2302,18 +2341,22 @@ function makeWild(level,habitat,difficulty=1){
 function makeFighter(pet,side,wild){
   const st=petStats(pet), sc=wild?0.9*(pet.elite?1.12:1):1, sp=SPECIES[pet.species];
   const f={pet,side,name:sp.name,level:pet.level,rarity:sp.rarity,
-    max:Math.round(st.maxHp*sc),atk:Math.round(st.atk*sc),def:Math.round(st.def*sc),spd:st.spd,hp:0,cd:0,stunned:false,stunTurns:0,abilityCd:0,abilityCdFresh:false,powerCd:0,powerCdFresh:false,signatureBuffTurns:0,signatureBuffFresh:false,signatureBuffType:null,defBreakTurns:0,defBreakFresh:false,defBreakPct:0,barrierTurns:0,berserkerTurns:0,overloadMeter:0,overloadTurns:0,elite:!!(wild&&pet.elite)};
+    max:Math.round(st.maxHp*sc),atk:Math.round(st.atk*sc),def:Math.round(st.def*sc),spd:st.spd,hp:0,cd:0,stunned:false,stunTurns:0,abilityCd:0,abilityCdFresh:false,powerCd:0,powerCdFresh:false,signatureBuffTurns:0,signatureBuffFresh:false,signatureBuffType:null,defBreakTurns:0,defBreakFresh:false,defBreakPct:0,barrierTurns:0,berserkerTurns:0,overloadMeter:0,overloadTurns:0,damageReduction:0,guardTurns:0,tauntTurns:0,attackDownTurns:0,attackDownPct:0,phoenixReviveArmed:false,phoenixRevived:false,nextAttackMultiplier:1,elite:!!(wild&&pet.elite)};
   f.hp=f.max;f.base={max:f.max,atk:f.atk,def:f.def,spd:f.spd};return f;
 }
 const nm = f => String(f.side).startsWith('e')?(f.elite?'⭐ Elite Wild ':'Wild ')+f.name:((f.pet&&f.pet.elite)?'⭐ ELITE ⭐ ':'')+f.name;
 function catchChance(e){
+  // UNOBTAINABLE pets are Marketplace-exclusive and can never be tamed.
+  if(!e||e.rarity==='unobtainable')return 0;
   const missing=1-e.hp/e.max;
   return clamp(RARITY[e.rarity].catchBase*(0.45+1.4*missing)*(state.gear.charm?1.12:1)*(e.elite?0.9:1),0.02,0.95);
 }
-function calcDamage(att,def,power){
+function calcDamage(att,def,power,defIgnore=0){
   const pierce=att.pet&&att.pet.enchant&&att.pet.enchant.type==='piercing'?0.25:0;
-  const effectiveDef=Math.max(1,Math.round(def.def*(1-clamp(def.defBreakPct||0,0,0.8))*(1-pierce)));
-  let d=power*att.atk*(0.9+Math.random()*0.2)*(30/(30+effectiveDef))*1.1;
+  const quickNoDef=!!(B&&B.quickBattle&&att.side==='p'&&def.side!=='p');
+  const effectiveDef=quickNoDef?0:Math.max(1,Math.round(def.def*(1-clamp(def.defBreakPct||0,0,0.8))*(1-pierce)*(1-clamp(defIgnore,0,0.8))));
+  const charge=Math.max(1,+att.nextAttackMultiplier||1);att.nextAttackMultiplier=1;
+  let d=power*charge*att.atk*(1-clamp(att.attackDownPct||0,0,0.9))*(0.9+Math.random()*0.2)*(30/(30+effectiveDef))*1.1;
   if(att.side==='p') d*=damageBoost();
   const critChance=att.pet&&att.pet.enchant&&att.pet.enchant.type==='criticalBeast'?0.2:0.1;
   const crit=Math.random()<critChance; if(crit) d*=1.5;
@@ -2379,16 +2422,16 @@ function refreshButtons(){
   $('bPower').disabled=!can||!powerData||B.p.powerCd>0;
   $('bCatch').style.display=mp?'none':'flex';
   $('bRun').style.display='flex';
-  $('bCatch').disabled=!can||B.enemies.length>1||!!B.worldBoss||!!B.ascensionChallenge;
+  $('bCatch').disabled=!can||B.enemies.length>1||!!B.worldBoss||!!B.ascensionChallenge||B.e.rarity==='unobtainable';
   $('bRun').disabled=mp?false:!can;
   $('bRun').innerHTML=mp?'<b>🚪 Leave</b><small>Exit multiplayer fight</small>':'<b>🏃 Run</b><small>80% escape</small>';
   $('bSwitch').style.display=(B.party&&B.party.length>1)?'block':'none';
   $('bSwitch').disabled=!can||B.party.filter(f=>f.hp>0).length<2;
   $('bSwitch').innerHTML='<b>🔄 Switch</b><small>'+(B.party&&B.party.length>1?'Change active pet':'No teammate')+'</small>';
   $('bSpecial').innerHTML='<b>✨ '+sk.name+'</b><small>'+(B.p.cd>0?'Ready in '+B.p.cd+' turn'+(B.p.cd>1?'s':''):SKILLS[sk.type].short)+'</small>';
-  $('bCatch').innerHTML='<b>🔮 Tame</b><small>'+((B.worldBoss||B.ascensionChallenge)?'Bosses cannot be tamed':(B.enemies.length>1?'Solo fights only':Math.round(catchChance(B.e)*100)+'% chance'))+'</small>';
+  $('bCatch').innerHTML='<b>🔮 Tame</b><small>'+(B.e.rarity==='unobtainable'?'Marketplace only':((B.worldBoss||B.ascensionChallenge)?'Bosses cannot be tamed':(B.enemies.length>1?'Solo fights only':Math.round(catchChance(B.e)*100)+'% chance')))+'</small>';
 }
-function startBattle(){
+function startBattle(quickBattle=false){
   if(B||anyOverlayOpen()) return;
   if(typeof mpSyncProfile==='function')mpSyncProfile();
   const me=equippedPet(),difficulty=eliteDifficulty();
@@ -2406,15 +2449,17 @@ function startBattle(){
   }
   const enemies=wilds.map((wild,i)=>{
     const foe=makeFighter(wild,triple?'e'+i:'e0',true);scaleEnemyForElitePlus(foe,difficulty);
+    if(quickBattle)foe.def=0;
     if(triple){foe.max=Math.max(1,Math.round(foe.max*0.5));foe.hp=foe.max;foe.atk=Math.max(1,Math.round(foe.atk*0.5));foe.def=Math.max(1,Math.round(foe.def*0.5));foe.spd=Math.max(1,Math.round(foe.spd*0.5));}
     return foe;
   });
   const party=activeTeamPets(),fighters=party.map(p=>makeFighter(p,'p',false));
   const leadIndex=Math.max(0,party.findIndex(p=>p.id===me.id));
-  B={id:++battleSeq,party:fighters,partyIndex:leadIndex,p:fighters[leadIndex]||makeFighter(me,'p',false),enemies,targetIndex:0,e:enemies[0],wild:wilds[0],isTriple:triple,busy:true,over:false,difficulty,
+  B={id:++battleSeq,party:fighters,partyIndex:leadIndex,p:fighters[leadIndex]||makeFighter(me,'p',false),enemies,targetIndex:0,e:enemies[0],wild:wilds[0],isTriple:triple,quickBattle:!!quickBattle,busy:true,over:false,difficulty,
      anim:{p:null},floats:[],fx:[],log:[],enter:performance.now(),catchAnim:null};
   $('bResult').classList.remove('show');
   openOverlay('battle'); sizeBattleCanvas(); $('blog').innerHTML='';
+  if(quickBattle)addLog('⚡ QUICK BATTLE! A wild opponent appeared with DEF disabled. Your pet keeps its normal DEF.');
   if(triple){addLog('⚔️ TRIPLE ENCOUNTER! Three wild pets attack together! Each has 50% HP, ATK, DEF and SPD.');addLog('Choose an enemy card to target. Defeat all three for a squad-clear bonus!');}
   else addLog('⚡ Elite+ '+difficulty+'x · '+difficulty+'x coins. A wild '+B.e.name+' appeared!');
   updateBattleUI();
@@ -2433,11 +2478,11 @@ function showResult(title,body,onContinue,sid){
   else rc.style.display='none';
   $('rBtn').onclick=onContinue; $('bResult').classList.add('show');
 }
+function petMaxLevel(p){if(p&&SPECIES[p.species]?.rarity==='unobtainable'&&state.ascension?.unobtainableUnlocked)return 300;return MAX_LEVEL;}
 function addXp(p,xp){
-  const ups=[]; p.xp+=xp;
-  while(p.level<MAX_LEVEL&&p.xp>=xpNeed(p.level)){ if(p.level>=50&&!(state.ascension&&state.ascension.unlocked)){p.xp=0;break;} p.xp-=xpNeed(p.level); p.level++; ups.push(p.level); }
-  if(p.level>=MAX_LEVEL) p.xp=0;
-  return ups;
+  const ups=[];p.xp+=xp;const cap=petMaxLevel(p);
+  while(p.level<cap&&p.xp>=xpNeed(p.level)){if(p.level>=50&&!(state.ascension&&state.ascension.unlocked)){p.xp=0;break;}if(p.level>=100&&cap<=100){p.xp=0;break;}p.xp-=xpNeed(p.level);p.level++;ups.push(p.level);}
+  if(p.level>=petMaxLevel(p))p.xp=0;return ups;
 }
 function rewardsFor(e){
   // Higher enemy level and rarity both increase the payout. Example: a Mythic Lv14
@@ -2468,11 +2513,14 @@ function tickFighterEffects(f){
   if(f.signatureBuffTurns>0){if(f.signatureBuffFresh)f.signatureBuffFresh=false;else{f.signatureBuffTurns--;if(f.signatureBuffTurns===0){f.max=f.base.max;f.hp=Math.min(f.hp,f.max);f.atk=f.base.atk;f.def=f.base.def;f.spd=f.base.spd;f.signatureBuffType=null;addLog(nm(f)+"'s signature boost ended.");}}}
   if(f.defBreakTurns>0){if(f.defBreakFresh)f.defBreakFresh=false;else{f.defBreakTurns--;if(f.defBreakTurns===0){f.defBreakPct=0;addLog(nm(f)+"'s armor recovered.");}}}
   if(f.barrierTurns>0)f.barrierTurns--;
+  if(f.guardTurns>0){f.guardTurns--;if(f.guardTurns===0){f.damageReduction=0;addLog(nm(f)+"'s fortress shield faded.");}}
+  if(f.tauntTurns>0)f.tauntTurns--;
+  if(f.attackDownTurns>0){f.attackDownTurns--;if(f.attackDownTurns===0){f.attackDownPct=0;addLog(nm(f)+" recovered its attack power.");}}
 }
 async function showAbilityVisual(key,focusSide='p'){
   const data=ABILITIES[key]||SIGNATURE_POWERS[key],scene=$('abilityScene');if(!data||!scene||!B)return;
   const battle=B,battleId=B.id;
-  const durations={forcefield:1050,meteor:2200,rebirth:1450,thunder:1450,restoration:1500,berserker:1150,armorbreak:1150,shatter:1100,fireBreath:1550,celestialCall:1650,twinflareStrike:1400,voidAegis:1250,cerberusWrath:1550,timeLockClone:1900};
+  const durations={forcefield:1050,meteor:2200,rebirth:1450,thunder:1450,restoration:1500,berserker:1150,armorbreak:1150,shatter:1100,fireBreath:1550,celestialCall:1650,twinflareStrike:1400,voidAegis:1250,cerberusWrath:1550,timeLockClone:1900,blackHole:2200,eternalRebirth:1900,tripleAnnihilation:1700,timeCollapse:2100,absoluteFortress:1800,oblivion:1750,starfall:2200,endlessNightmare:1900,divineExecution:2100,realityRewrite:2600};
   const dur=durations[key]||1300;
   B.abilityFx={key,start:performance.now(),dur,focusSide,targetSide:B.e&&B.e.side};
   scene.className='ability-scene '+key+' show';
@@ -2549,11 +2597,13 @@ async function usePetPower(){
   if(!B||!B.p||B.mpBattle)return false;
   const battle=B,f=B.p,key=SPECIES[f.pet.species].power,data=key&&SIGNATURE_POWERS[key];
   if(!data)return false;
+  if(key==='eternalRebirth'&&f.phoenixRevived){toast('Eternal Rebirth has already revived this Phoenix in the current battle.');return false;}
   if(f.powerCd>0){toast('Power ready in '+f.powerCd+' turns!');return false;}
   f.powerCd=data.cooldown;f.powerCdFresh=false;
   await showAbilityVisual(key,f.side);
   if(B!==battle)return true;
   const target=B.e;
+  const signatureHit=async(foe,mult,color,ignore=0)=>{if(!foe||foe.hp<=0)return 0;const raw=calcDamage(f,foe,mult,ignore),dmg=Math.max(1,Math.round(raw.dmg*(1-clamp(foe.damageReduction||0,0,0.95)))),actual=Math.min(foe.hp,dmg);foe.hp=Math.max(0,foe.hp-dmg);B.anim[foe.side]={type:'hurt',start:performance.now(),dur:560};addFloat(foe.side,'-'+dmg,raw.crit?'#fff7ae':color,true);addFx(foe.side,'strike');await sleep(210);return actual;};
   if(key==='fireBreath'){
     const r=calcDamage(f,target,2.5);target.hp=Math.max(0,target.hp-r.dmg);B.anim[target.side]={type:'hurt',start:performance.now(),dur:560};addFloat(target.side,'-'+r.dmg,'#fb923c',true);addFx(target.side,'strike');
     applyDefenseBreak(target,0.50,3,'INFERNO BREATH');
@@ -2593,6 +2643,26 @@ async function usePetPower(){
       addLog('🌑 Shadow Copy joins permanently at the same level with 50% HP, ATK, DEF and SPD. It stays until defeated!');
     }else addLog('🌑 Your Shadow Copy is already fighting beside you!');
     sfx('crit');
+  }else if(key==='blackHole'){
+    let total=0;for(const foe of livingEnemies()){total+=await signatureHit(foe,5,'#c084fc');if(B!==battle)return true;}const stolen=Math.max(1,Math.round(total*.20));heal(f,stolen);addLog('🕳️ BLACK HOLE! The singularity dealt '+total+' total damage and drained '+stolen+' HP back to '+f.name+'!');sfx('crit');
+  }else if(key==='eternalRebirth'){
+    f.phoenixReviveArmed=true;addLog('🪽 ETERNAL REBIRTH awakened! The first knockout triggers a full-HP revival and a 3× next attack.');addFloat(f.side,'REBIRTH ARMED!','#fde68a',true);sfx('win');
+  }else if(key==='tripleAnnihilation'){
+    let total=0;for(let i=1;i<=3;i++){if(target.hp<=0)break;total+=await signatureHit(target,4,'#ef4444');if(B!==battle)return true;addLog('🐺 Combo hit '+i+'/3!');await sleep(180);}addLog('TRIPLE ANNIHILATION dealt '+total+' total damage!');sfx('crit');
+  }else if(key==='timeCollapse'){
+    for(const foe of livingEnemies()){foe.stunTurns=Math.max(foe.stunTurns||0,3);await signatureHit(foe,3,'#67e8f9');if(B!==battle)return true;addFloat(foe.side,'TIME FROZEN!','#67e8f9',true);}addLog('⏱️ TIME COLLAPSE! Every enemy was hit and frozen for 3 turns.');sfx('crit');
+  }else if(key==='absoluteFortress'){
+    f.damageReduction=.90;f.guardTurns=5;f.tauntTurns=5;addFloat(f.side,'90% GUARD!','#5eead4',true);addLog('🛡️ ABSOLUTE FORTRESS! Incoming damage reduced by 90%. All enemies must target '+f.name+' for 5 turns!');sfx('win');
+  }else if(key==='oblivion'){
+    const done=await signatureHit(target,8,'#c084fc');if(B!==battle)return true;applyDefenseBreak(target,.70,3,'OBLIVION');addLog('🌑 OBLIVION! '+done+' dark damage and 70% DEF shattered for 3 turns!');sfx('crit');
+  }else if(key==='starfall'){
+    for(const foe of livingEnemies()){await signatureHit(foe,6,'#fbbf24');if(B!==battle)return true;}const team=(B.party&&B.party.length)?B.party:[B.p];team.forEach(mate=>{if(mate.hp>0)heal(mate,Math.round(mate.max*.30));});if(B.shadowClone&&B.shadowClone.hp>0)heal(B.shadowClone,Math.round(B.shadowClone.max*.30));addLog('☄️ STARFALL! Every enemy was struck and your living team healed 30% max HP!');sfx('win');
+  }else if(key==='endlessNightmare'){
+    const done=await signatureHit(target,5,'#818cf8');if(B!==battle)return true;target.attackDownPct=.50;target.attackDownTurns=4;addFloat(target.side,'ATK -50%','#a5b4fc',true);addLog('🌘 ENDLESS NIGHTMARE! '+done+' shadow damage and target ATK reduced by 50% for 4 turns!');sfx('crit');
+  }else if(key==='divineExecution'){
+    const done=await signatureHit(target,10,'#fbbf24',.80);if(B!==battle)return true;addLog('⚔️ DIVINE EXECUTION! '+done+' damage while ignoring 80% DEF!');sfx('crit');
+  }else if(key==='realityRewrite'){
+    for(const foe of livingEnemies()){await signatureHit(foe,10,'#f0abfc');if(B!==battle)return true;}const team=(B.party&&B.party.length)?B.party:[B.p];team.forEach(mate=>heal(mate,mate.max));if(B.shadowClone&&B.shadowClone.hp>0)heal(B.shadowClone,B.shadowClone.max);addLog('👁️ REALITY REWRITE! Every enemy took 10× damage and your entire team was restored to full HP!');sfx('win');
   }
   updateBattleUI();return true;
 }
@@ -2603,8 +2673,11 @@ async function attackSeq(att,def,skill){
   B.anim[att.side]={type:'lunge',start:performance.now(),dur:400};
   await sleep(200); if(!same()) return;
   if(String(def.side).startsWith('p')&&def.barrierTurns>0){addLog('🛡️ Forcefield blocked the attack!');addFloat(def.side,'BLOCKED!','#67e8f9',true);addFx(def.side,'heal');await sleep(360);return;}
-  const r=calcDamage(att,def,power);
-  def.hp=Math.max(0,def.hp-r.dmg);gainOverload(att,20);gainOverload(def,20);
+  const raw=calcDamage(att,def,power);
+  const r={...raw,dmg:Math.max(1,Math.round(raw.dmg*(1-clamp(def.damageReduction||0,0,0.95))))};
+  def.hp=Math.max(0,def.hp-r.dmg);
+  if(def.hp<=0&&def.pet&&def.pet.species==='infinityphoenix'&&def.phoenixReviveArmed&&!def.phoenixRevived){def.hp=def.max;def.phoenixReviveArmed=false;def.phoenixRevived=true;def.nextAttackMultiplier=3;addLog('🪽 ETERNAL REBIRTH! '+nm(def)+' rises at FULL HP. Its next attack is 3× stronger!');addFloat(def.side,'FULL REVIVE!','#facc15',true);addFx(def.side,'heal');sfx('win');}
+  gainOverload(att,20);gainOverload(def,20);
   B.anim[def.side]={type:'hurt',start:performance.now(),dur:420};
   addFloat(def.side,'-'+r.dmg,r.crit?'#ffd43b':'#ffffff',r.crit);
   if(skill) addFx(def.side,skill.type);
@@ -2634,7 +2707,7 @@ async function enemyTurn(){
     if(foe.hp<=0)continue;
     if(foe.stunTurns>0){foe.stunTurns--;addLog('⚡ '+nm(foe)+' is trapped and misses its turn!');await sleep(350);continue;}
     if(foe.stunned){foe.stunned=false;addLog(nm(foe)+' is dazed and misses its turn!');await sleep(350);continue;}
-    const target=(B.shadowClone&&B.shadowClone.hp>0&&Math.random()<0.22)?B.shadowClone:B.p;
+    const target=B.p.tauntTurns>0?B.p:((B.shadowClone&&B.shadowClone.hp>0&&Math.random()<0.22)?B.shadowClone:B.p);
     if(foe.cd===0&&Math.random()<0.35){foe.cd=3;await attackSeq(foe,target,SPECIES[foe.pet.species].skill);}
     else await attackSeq(foe,target,null);
     if(!B||B.id!==tok||B.over)return;
@@ -2761,7 +2834,7 @@ async function victory(){
   if(B.isTriple)totalCoins=Math.round(totalCoins*1.2); // 20% squad-clear bonus
   if(B.boss){totalCoins=Math.round(B.boss.coins*goldBoost()*difficultyCoinBoost(B.difficulty));totalXp=Math.round(totalXp*1.5);state.bonus.bosses[B.boss.id]=true;const unlock=B.boss.id==='forest'?2:(B.boss.id==='ocean'?3:3);if((state.unlockedSlots||1)<unlock){state.unlockedSlots=unlock;addLog('🔓 Battle team expanded! '+unlock+' pet slots unlocked.');}}
   if(B.worldBoss){const pg=ensureProgression(),first=!pg.worldBosses[B.worldBoss.id];totalCoins+=Math.round(B.worldBoss.rewardCoins*(first?1:0.45)*goldBoost());gems+=first?B.worldBoss.rewardGems:Math.max(1,Math.floor(B.worldBoss.rewardGems/3));if(first){pg.worldBosses[B.worldBoss.id]=true;pg.worldBossWins++;if(pg.worldBossWins===1)pg.evolutionCores++;}}
-  if(B.ascensionChallenge){state.ascension.unlocked=true;state.ascension.challengeWins=(state.ascension.challengeWins||0)+1;ensureEliteSystems().tokens=Math.max(0,ensureEliteSystems().tokens-10);}
+  if(B.ascensionChallenge){state.ascension.unlocked=true;state.ascension.unobtainableUnlocked=true;state.ascension.challengeWins=(state.ascension.challengeWins||0)+1;ensureEliteSystems().tokens=Math.max(0,ensureEliteSystems().tokens-10);}
   state.coins+=totalCoins;state.gems+=gems;state.stats.wins++;
   // Streak gem rewards: +1 gem per victory, and +100 at every 10-win milestone. Gem amount potion multiplies both.
   state.winStreak=Math.max(0,Math.floor(+state.winStreak||0))+1;
@@ -2783,7 +2856,7 @@ async function victory(){
   body+='<div class="line">⭐ '+totalXp+' team XP</div>';
   if(levelUps.length)body+='<div class="line">⬆️ Level up: '+levelUps.map(u=>SPECIES[u.pet.species].name+' '+u.old+'→'+u.pet.level).join(', ')+'</div>';
   if(B.worldBoss)body+='<div class="line">👑 World Boss cleared · progress saved!</div>';
-  if(B.ascensionChallenge)body+='<div class="line">🌟 Ascension complete! Lv 51–100 unlocked!</div>';
+  if(B.ascensionChallenge)body+='<div class="line">🌟 Ascension complete! Levels 51–100 unlocked for all pets. UNOBTAINABLE pets can now reach Level 300!</div>';
   if(state.eliteTrials&&state.eliteTrials.tokens>=10&&!state.ascension.unlocked)body+='<div class="line">🌟 10 Elite Tokens ready! Start Ascension in Guild Hall.</div>';
   showResult((B.boss||B.worldBoss)?'Boss defeated! 👑':(B.ascensionChallenge?'ASCENSION COMPLETE! 🌟':(B.isTriple?'TRIPLE VICTORY! 🏆':'Victory! 🎉')),body,()=>{closeBattle(false);if(isOpen('activities'))refreshActivities();},null);
 }
@@ -2969,6 +3042,27 @@ function drawAbilityEffects(now){
     bctx.save();const target=fighterPos(B.e.side),emojis=['🐳','🐲','🪽','🦊'];for(let i=0;i<3;i++){const q=clamp((elapsed/1000-i*.18)/.85,0,1);const x=lerp(playerPos.x,target.x,q),y=lerp(playerPos.y-playerSize*.5,target.y-target.size*.25,q)-Math.sin(q*Math.PI)*55;bctx.globalAlpha=1-p*.2;bctx.font='bold '+Math.max(22,playerSize*.45)+'px sans-serif';bctx.textAlign='center';bctx.fillText(emojis[(i+Math.floor(elapsed/260))%emojis.length],x,y);}bctx.restore();
   }else if(fx.key==='twinflareStrike'){
     bctx.save();const target=fighterPos(B.e.side),r=target.size*(.35+ease*.95);drawAbilityRing(target.x,target.y,r,'#2563eb',1-p,8);drawAbilityRing(target.x,target.y,r*.7,'#ef4444',(1-p)*.9,6);drawLightning(playerPos.x,playerPos.y,target.x,target.y,4,'#fbbf24');bctx.font='1000 32px sans-serif';bctx.textAlign='center';bctx.fillStyle='#fef08a';bctx.fillText('10×',target.x,target.y-target.size*.8);bctx.restore();
+  }else if(fx.key==='blackHole'){
+    bctx.save();bctx.fillStyle='rgba(8,4,20,'+(Math.sin(Math.PI*p)*.22)+')';bctx.fillRect(0,0,bw,bh);
+    (B.enemies||[B.e]).filter(e=>e&&e.hp>0).forEach((foe,i)=>{const pos=fighterPos(foe.side),r=pos.size*(.32+ease*.9),rot=elapsed/180+i*1.7;const g=bctx.createRadialGradient(pos.x,pos.y,2,pos.x,pos.y,r);g.addColorStop(0,'rgba(0,0,0,.96)');g.addColorStop(.48,'rgba(88,28,135,.8)');g.addColorStop(1,'rgba(192,132,252,0)');bctx.fillStyle=g;bctx.beginPath();bctx.arc(pos.x,pos.y,r,0,Math.PI*2);bctx.fill();drawAbilityRing(pos.x,pos.y,r,'#c084fc',1-p,5);for(let n=0;n<3;n++){const a=rot+n*Math.PI*2/3,rr=r*(.55+n*.08);bctx.strokeStyle=n%2?'#e9d5ff':'#a855f7';bctx.lineWidth=3;bctx.beginPath();bctx.ellipse(pos.x,pos.y,rr,rr*.36,a,0,Math.PI*1.55);bctx.stroke();}bctx.font='bold 26px sans-serif';bctx.textAlign='center';bctx.fillText('🕳️',pos.x,pos.y+9);});bctx.restore();
+  }else if(fx.key==='eternalRebirth'){
+    bctx.save();const r=playerSize*(.3+ease*.9);const g=bctx.createRadialGradient(playerPos.x,playerPos.y,2,playerPos.x,playerPos.y,r);g.addColorStop(0,'rgba(254,240,138,.4)');g.addColorStop(1,'rgba(245,158,11,0)');bctx.fillStyle=g;bctx.beginPath();bctx.arc(playerPos.x,playerPos.y,r,0,Math.PI*2);bctx.fill();drawAbilityRing(playerPos.x,playerPos.y,r,'#facc15',1-p,7);drawAbilityRing(playerPos.x,playerPos.y,r*.72,'#fff7ae',(1-p)*.85,3);bctx.globalAlpha=1-p;bctx.font='bold '+Math.max(28,playerSize*.62)+'px sans-serif';bctx.textAlign='center';bctx.fillText('🪽',playerPos.x-playerSize*.58,playerPos.y-playerSize*.55);bctx.fillText('🪽',playerPos.x+playerSize*.58,playerPos.y-playerSize*.55);for(let i=0;i<14;i++){const a=i*Math.PI*2/14+elapsed/500,rr=r*(.7+.16*Math.sin(elapsed/130+i));bctx.fillStyle=i%2?'#fef3c7':'#fbbf24';bctx.beginPath();bctx.arc(playerPos.x+Math.cos(a)*rr,playerPos.y+Math.sin(a)*rr,2+(i%3),0,Math.PI*2);bctx.fill();}bctx.restore();
+  }else if(fx.key==='tripleAnnihilation'){
+    bctx.save();const target=(B.enemies||[B.e]).find(e=>e&&e.side===fx.targetSide)||B.e;if(target){const pos=fighterPos(target.side);for(let i=0;i<3;i++){const q=clamp((elapsed-i*300)/500,0,1);if(q<=0)continue;const len=pos.size*(.35+q*.95),x=pos.x+(i-1)*pos.size*.25,y=pos.y+(i-1)*pos.size*.18;bctx.globalAlpha=(1-q*.55)*(1-p*.4);bctx.strokeStyle=i===1?'#fff1f2':'#ef4444';bctx.lineWidth=7-i;bctx.shadowColor='#f43f5e';bctx.shadowBlur=18;bctx.beginPath();bctx.moveTo(x-len,y-len*.55);bctx.lineTo(x+len,y+len*.55);bctx.stroke();bctx.beginPath();bctx.moveTo(x-len,y+len*.55);bctx.lineTo(x+len,y-len*.55);bctx.stroke();}bctx.globalAlpha=1-p;bctx.font='1000 26px sans-serif';bctx.fillStyle='#fecaca';bctx.textAlign='center';bctx.fillText('×3 COMBO',pos.x,pos.y-pos.size*1.05);}bctx.restore();
+  }else if(fx.key==='timeCollapse'){
+    bctx.save();bctx.fillStyle='rgba(8,47,73,'+(Math.sin(Math.PI*p)*.25)+')';bctx.fillRect(0,0,bw,bh);(B.enemies||[B.e]).filter(e=>e&&e.hp>0).forEach((foe,i)=>{const pos=fighterPos(foe.side),r=pos.size*(.35+ease*.82),a=elapsed/250+i*.7;drawAbilityRing(pos.x,pos.y,r,'#67e8f9',1-p,5);bctx.strokeStyle='#cffafe';bctx.lineWidth=3;bctx.beginPath();bctx.arc(pos.x,pos.y,r*.55,a,a+Math.PI*1.65);bctx.stroke();bctx.beginPath();bctx.moveTo(pos.x,pos.y);bctx.lineTo(pos.x+Math.cos(a)*r*.35,pos.y+Math.sin(a)*r*.35);bctx.stroke();bctx.font='bold 29px sans-serif';bctx.textAlign='center';bctx.fillText('⏱️',pos.x,pos.y+10);});bctx.restore();
+  }else if(fx.key==='absoluteFortress'){
+    bctx.save();const r=playerSize*(.55+ease*.72),pulse=.8+.2*Math.sin(elapsed/90);drawAbilityRing(playerPos.x,playerPos.y,r,'#2dd4bf',pulse*(1-p*.4),8);drawAbilityRing(playerPos.x,playerPos.y,r*.82,'#ccfbf1',(1-p)*.85,3);bctx.strokeStyle='#5eead4';bctx.lineWidth=5;bctx.globalAlpha=1-p*.4;bctx.beginPath();for(let i=0;i<6;i++){const a=Math.PI/3*i-Math.PI/6,x=playerPos.x+Math.cos(a)*r,y=playerPos.y+Math.sin(a)*r;if(i===0)bctx.moveTo(x,y);else bctx.lineTo(x,y);}bctx.closePath();bctx.stroke();bctx.font='bold 34px sans-serif';bctx.textAlign='center';bctx.fillText('🛡️',playerPos.x,playerPos.y+12);bctx.restore();
+  }else if(fx.key==='oblivion'){
+    bctx.save();const target=(B.enemies||[B.e]).find(e=>e&&e.side===fx.targetSide)||B.e;if(target){const pos=fighterPos(target.side),r=pos.size*(.45+ease*.78),rot=elapsed/160;const g=bctx.createRadialGradient(pos.x,pos.y,2,pos.x,pos.y,r);g.addColorStop(0,'rgba(3,3,10,.85)');g.addColorStop(.55,'rgba(126,34,206,.42)');g.addColorStop(1,'rgba(126,34,206,0)');bctx.fillStyle=g;bctx.beginPath();bctx.arc(pos.x,pos.y,r,0,Math.PI*2);bctx.fill();for(let i=0;i<4;i++){const a=rot+i*Math.PI/2;drawAbilityRing(pos.x+Math.cos(a)*r*.18,pos.y+Math.sin(a)*r*.18,r*.65,'#c084fc',1-p,3);}bctx.font='bold 27px sans-serif';bctx.textAlign='center';bctx.fillText('🌑',pos.x,pos.y+10);bctx.fillStyle='#e9d5ff';bctx.fillText('DEF −70%',pos.x,pos.y-pos.size*1.05);}bctx.restore();
+  }else if(fx.key==='starfall'){
+    bctx.save();const foes=(B.enemies||[B.e]).filter(e=>e&&e.hp>0);foes.forEach((foe,j)=>{const pos=fighterPos(foe.side);for(let i=0;i<6;i++){const q=(elapsed/850+i*.17+j*.09)%1,x=pos.x+(i-2.5)*pos.size*.22+(Math.sin(elapsed/120+i)*10),y=-25+q*(pos.y+pos.size*.4);bctx.globalAlpha=1-p*.4;bctx.font='bold '+(18+i%3*5)+'px sans-serif';bctx.textAlign='center';bctx.fillText(i%2?'✨':'☄️',x,y);}drawAbilityRing(pos.x,pos.y,pos.size*(.25+ease*.76),'#facc15',1-p,4);});(B.party||[B.p]).filter(m=>m&&m.hp>0).forEach(m=>{const pos=fighterPos(m.side);drawAbilityRing(pos.x,pos.y,pos.size*(.34+ease*.5),'#4ade80',1-p,4);});bctx.restore();
+  }else if(fx.key==='endlessNightmare'){
+    bctx.save();const target=(B.enemies||[B.e]).find(e=>e&&e.side===fx.targetSide)||B.e;if(target){const pos=fighterPos(target.side),r=pos.size*(.55+ease*.72);bctx.fillStyle='rgba(9,9,30,'+(Math.sin(Math.PI*p)*.28)+')';bctx.fillRect(0,0,bw,bh);for(let i=0;i<5;i++){const x=pos.x+(i-2)*r*.24;bctx.strokeStyle=i%2?'#818cf8':'#c4b5fd';bctx.lineWidth=4;bctx.globalAlpha=1-p*.5;bctx.beginPath();bctx.moveTo(x,pos.y+pos.size*.9);bctx.bezierCurveTo(x-r*.7,pos.y-r*.2,x+r*.6,pos.y-r*.8,x+Math.sin(elapsed/140+i)*r*.25,pos.y-r);bctx.stroke();}drawAbilityRing(pos.x,pos.y,r,'#818cf8',1-p,5);bctx.font='bold 28px sans-serif';bctx.textAlign='center';bctx.fillText('🌘',pos.x,pos.y+10);bctx.fillStyle='#c7d2fe';bctx.fillText('ATK −50%',pos.x,pos.y-pos.size*1.08);}bctx.restore();
+  }else if(fx.key==='divineExecution'){
+    bctx.save();const target=(B.enemies||[B.e]).find(e=>e&&e.side===fx.targetSide)||B.e;if(target){const pos=fighterPos(target.side),q=clamp(elapsed/fx.dur,0,1),y=lerp(-pos.size*1.4,pos.y,q*q);bctx.globalAlpha=1-p*.35;bctx.strokeStyle='#fef08a';bctx.lineWidth=10;bctx.shadowColor='#f59e0b';bctx.shadowBlur=25;bctx.beginPath();bctx.moveTo(pos.x,y-pos.size*.8);bctx.lineTo(pos.x,pos.y);bctx.stroke();bctx.strokeStyle='#fff7ed';bctx.lineWidth=3;bctx.beginPath();bctx.moveTo(pos.x-13,y-pos.size*.55);bctx.lineTo(pos.x+13,y-pos.size*.55);bctx.stroke();drawAbilityRing(pos.x,pos.y,pos.size*(.2+ease*.95),'#fbbf24',1-p,8);bctx.font='1000 28px sans-serif';bctx.textAlign='center';bctx.fillStyle='#fef3c7';bctx.fillText('10×',pos.x,pos.y-pos.size*1.05);}bctx.restore();
+  }else if(fx.key==='realityRewrite'){
+    bctx.save();const flicker=Math.sin(elapsed/38)>.15;bctx.fillStyle='rgba(126,34,206,'+(Math.sin(Math.PI*p)*.17)+')';bctx.fillRect(0,0,bw,bh);for(let i=0;i<7;i++){const y=(i*bh/7+elapsed*(.06+i*.008))%bh;bctx.globalAlpha=(1-p)*.55;bctx.fillStyle=i%2?'#22d3ee':'#f0abfc';bctx.fillRect(0,y,bw,2+i%3);} (B.enemies||[B.e]).filter(e=>e&&e.hp>0).forEach((foe,i)=>{const pos=fighterPos(foe.side),r=pos.size*(.35+ease*.9);drawAbilityRing(pos.x+(flicker?Math.sin(i+elapsed/40)*5:0),pos.y,r,i%2?'#22d3ee':'#f0abfc',1-p,6);bctx.font='bold 27px sans-serif';bctx.textAlign='center';bctx.fillText('👁️',pos.x,pos.y+10);});(B.party||[B.p]).filter(m=>m&&m.hp>0).forEach(m=>{const pos=fighterPos(m.side);drawAbilityRing(pos.x,pos.y,pos.size*(.3+ease*.5),'#4ade80',1-p,4);});bctx.restore();
   }else if(fx.key==='armorbreak'||fx.key==='shatter'){
     bctx.save();(B.enemies||[]).filter(e=>e.hp>0&&(!fx.targetSide||e.side===fx.targetSide)).forEach(foe=>{const pos=fighterPos(foe.side),r=pos.size*(.35+ease*.72);drawAbilityRing(pos.x,pos.y,r,fx.key==='shatter'?'#e2e8f0':'#fb7185',1-p,fx.key==='shatter'?7:5);bctx.font='bold 26px sans-serif';bctx.textAlign='center';bctx.fillText(fx.key==='shatter'?'💥':'🧨',pos.x,pos.y-pos.size*.9);});bctx.restore();
   }
@@ -3227,7 +3321,8 @@ $('eliteDifficultySlider').oninput=e=>{const x=clamp(Math.floor(+e.target.value|
 $('eliteDifficultySlider').onchange=e=>setEliteDifficulty(e.target.value);
 $('btnPets').onclick=openPets;
 $('petPanel').onclick=openPets;
-$('btnBattle').onclick=()=>{ if(!anyOverlayOpen()){ sfx('encounter'); startBattle(); } };
+$('btnBattle').onclick=()=>{ if(!anyOverlayOpen()){ sfx('encounter'); startBattle(false); } };
+$('btnQuickBattle').onclick=()=>{ if(!anyOverlayOpen()){ sfx('encounter'); startBattle(true); } };
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{ closeOverlay(b.dataset.close); sfx('click'); });
 ['shop','pets','activities','admin','adventure','elitePlus','multiplayer'].forEach(id=>$(id).addEventListener('pointerdown',e=>{ if(e.target===$(id)) closeOverlay(id); }));
 $('hBtn').onclick=()=>{ hatchTok++; closeOverlay('hatch'); $('hcanvas').style.display='block'; $('hBtn').textContent='Awesome!'; refreshShop(); updateHUD(); sfx('click'); };
@@ -3607,9 +3702,9 @@ function renderProgression(tab='worlds'){
     root.innerHTML='<section class="activity-card" style="margin-bottom:10px"><h3>✨ Evolution Cores: '+pg.evolutionCores+'</h3><p>Use Evolution Cores to evolve pets at Level 50 or higher. Each evolved pet gains +35% to all stats and a golden aura.</p></section><div class="challenge-grid">'+challengeRows.map(c=>{
       const claimed=pg.specialClaims.includes(c.id),ready=c.done&&!claimed;
       return '<section class="challenge-card"><h3>'+c.name+'</h3><p>'+c.desc+'</p><div class="activity-muted">'+(claimed?'✅ Reward claimed':(ready?'🎁 Ready to claim':(c.done?'Complete':'In progress')))+'</div><button class="btn '+(ready?'green':'gray')+'" data-claim-prog="'+c.id+'" '+(!ready?'disabled':'')+'>'+(claimed?'Claimed':(ready?'Claim '+c.reward+' Evolution Core'+(c.reward>1?'s':''):'Challenge In Progress'))+'</button></section>';
-    }).join('')+'</div><section class="activity-card" style="margin-top:10px"><h3>🌟 Ascension Gate</h3><p>Collect 10 Elite Tokens from Elite Trials, then defeat the three Ascension Guardians. The challenge unlocks Levels 51–100.</p><div class="progression-bar"><i style="width:'+Math.min(100,ensureEliteSystems().tokens/10*100)+'%"></i></div><b>Elite Tokens: '+ensureEliteSystems().tokens+' / 10</b><div class="activity-muted">'+(state.ascension.unlocked?'✅ Ascension complete · Level cap 100 unlocked':'Each guardian must fall in the same battle. Tokens are only spent after victory.')+'</div><button class="btn purple" id="startAscensionBtn" '+(state.ascension.unlocked||ensureEliteSystems().tokens<10?'disabled':'')+'>'+(state.ascension.unlocked?'✅ Levels 51–100 Unlocked':'🌟 Start Ascension Challenge')+'</button></section>';
+    }).join('')+'</div><section class="activity-card" style="margin-top:10px"><h3>🌟 Ascension Gate</h3><p>Collect 10 Elite Tokens from Elite Trials, then defeat all three Ascension Guardians in one battle. This unlocks Levels 51–100 for normal pets and Level 300 for UNOBTAINABLE pets.</p><div class="progression-bar"><i style="width:'+Math.min(100,ensureEliteSystems().tokens/10*100)+'%"></i></div><b>Elite Tokens: '+ensureEliteSystems().tokens+' / 10</b><div class="activity-muted">'+(state.ascension.unobtainableUnlocked?'✅ Ascension complete · UNOBTAINABLE cap 300 unlocked':(state.ascension.unlocked?'✅ Original Ascension complete · UNOBTAINABLE cap 300 unlocked':'Each guardian must fall in the same battle. Tokens are only spent after victory.'))+'</div><button class="btn purple" id="startAscensionBtn" '+(state.ascension.unlocked||ensureEliteSystems().tokens<10?'disabled':'')+'>'+(state.ascension.unlocked?'✅ Levels 51–100 Unlocked':'🌟 Start Ascension Challenge')+'</button><button class="btn green" id="startQuickAscensionBtn" '+(state.ascension.unlocked||ensureEliteSystems().tokens<10?'disabled':'')+'>⚡ Quick Battle · Enemy DEF = 0</button><p class="activity-muted">Quick Battle removes guardian DEF completely. Same victory unlocks and rewards; regular mode stays unchanged.</p></section>'; 
     root.querySelectorAll('[data-claim-prog]').forEach(b=>b.onclick=()=>claimProgressionChallenge(b.dataset.claimProg));
-    const asc=$('startAscensionBtn');if(asc)asc.onclick=startAscensionChallenge;
+    const asc=$('startAscensionBtn');if(asc)asc.onclick=()=>startAscensionChallenge(false);const quick=$('startQuickAscensionBtn');if(quick)quick.onclick=()=>startAscensionChallenge(true);
   }
 }
 function claimProgressionChallenge(id){
@@ -3636,7 +3731,7 @@ function startWorldBoss(worldId){
   closeOverlay('progression');$('bResult').classList.remove('show');openOverlay('battle');sizeBattleCanvas();$('blog').innerHTML='';addLog('🌍 '+w.name+' · WORLD BOSS! '+w.boss.name+' blocks your path!');addLog('👑 Defeat the guardian for a large first-clear reward!');updateBattleUI();progressionFX('boss','WORLD BOSS!','A powerful guardian has appeared!','👑');
   const tok=B.id;sleep(1050).then(()=>{if(B&&B.id===tok){B.busy=false;refreshButtons();}});
 }
-function startAscensionChallenge(){
+function startAscensionChallenge(quickBattle=false){
   const tokens=ensureEliteSystems().tokens;if(state.ascension.unlocked||tokens<10||B)return;
   if(anyOverlayOpen()&&!isOpen('progression'))return;
   const party=activeTeamPets(),fighters=party.map(p=>makeFighter(p,'p',false)),leadIndex=Math.max(0,party.findIndex(p=>p.id===state.equipped));
@@ -3649,8 +3744,8 @@ function startAscensionChallenge(){
     const pet={id:'ascension-'+i,species:g.species,level:g.level,elite:true,evolved:false,iv:{hp:1.05,atk:1.02,def:1.04,spd:1}};
     const foe=makeFighter(pet,'e'+i,true);foe.name=g.name;foe.max=Math.round(foe.max*1.35);foe.hp=foe.max;foe.atk=Math.round(foe.atk*1.12);foe.def=Math.round(foe.def*1.08);foe.base={max:foe.max,atk:foe.atk,def:foe.def,spd:foe.spd};return foe;
   });
-  B={id:++battleSeq,party:fighters,partyIndex:leadIndex,p:fighters[leadIndex]||makeFighter(equippedPet(),'p',false),enemies,targetIndex:0,e:enemies[0],wild:null,isTriple:true,busy:true,over:false,boss:null,ascensionChallenge:true,difficulty:1,anim:{p:null},floats:[],fx:[],log:[],enter:performance.now(),catchAnim:null};
-  closeOverlay('progression');$('bResult').classList.remove('show');openOverlay('battle');sizeBattleCanvas();$('blog').innerHTML='';addLog('🌟 ASCENSION CHALLENGE! Three guardians stand before the Level 100 Gate!');addLog('⚔️ Defeat all three in one battle. Your 10 Elite Tokens are only spent if you win!');updateBattleUI();progressionFX('boss','ASCENSION TRIAL!','Three guardians. One chance to prove your team.','🌟');
+  B={id:++battleSeq,party:fighters,partyIndex:leadIndex,p:fighters[leadIndex]||makeFighter(equippedPet(),'p',false),enemies,targetIndex:0,e:enemies[0],wild:null,isTriple:true,busy:true,over:false,boss:null,ascensionChallenge:true,quickBattle:!!quickBattle,difficulty:1,anim:{p:null},floats:[],fx:[],log:[],enter:performance.now(),catchAnim:null};
+  closeOverlay('progression');$('bResult').classList.remove('show');openOverlay('battle');sizeBattleCanvas();$('blog').innerHTML='';addLog('🌟 ASCENSION CHALLENGE! Three guardians stand before the Level 100 Gate!');addLog(quickBattle?'⚡ QUICK BATTLE: Guardian DEF is disabled!':'⚔️ Defeat all three in one battle. Your 10 Elite Tokens are only spent if you win!');updateBattleUI();progressionFX('boss','ASCENSION TRIAL!','Three guardians. One chance to prove your team.','🌟');
   const tok=B.id;sleep(1100).then(()=>{if(B&&B.id===tok){B.busy=false;refreshButtons();}});
 }
 function initProgressionExpansion(){
@@ -3682,7 +3777,8 @@ initProgressionExpansion();
     emerald:{g:[1300,1600],c:[130000,160000]},
     celestial:{g:[1700,2000],c:[170000,200000]},
     ultimate:{g:[7000,10000],c:[700000,1000000]},
-    secret:{g:[90000,160000],c:[9000000,16000000]}
+    secret:{g:[90000,160000],c:[9000000,16000000]},
+    unobtainable:{g:[0,0],c:[80000000,100000000]}
   };
   const marketOrder=RARITY_ORDER.filter(r=>marketRanges[r]);
   let marketMode='buy',marketFilter='all',marketSort='rarity',marketSearch='',marketQuotes=new Map();
@@ -3721,11 +3817,11 @@ initProgressionExpansion();
     // Coin value is the common comparison scale for the price sort buttons.
     return marketQuote(marketKey(item),item.sp.rarity).c;
   }
-  function marketMaxBuyLevel(){
-    // A Marketplace pet can never be stronger by level than the player's current highest-level pet.
-    // The regular progression gate also remains in force until Ascension is unlocked.
+  function marketMaxBuyLevel(species){
+    // Purchases can never jump above the highest pet level already owned.
     const ownedMax=typeof maxPetLevel==='function'?maxPetLevel():Math.max(1,...(state.pets||[]).map(p=>Math.floor(+p.level||1)));
-    return Math.max(1,Math.min(ownedMax,MAX_LEVEL));
+    const rarityCap=species&&species.rarity==='unobtainable'&&state.ascension?.unobtainableUnlocked?300:MAX_LEVEL;
+    return Math.max(1,Math.min(ownedMax,rarityCap));
   }
   function marketItems(){
     if(marketMode==='buy'){
@@ -3755,24 +3851,26 @@ initProgressionExpansion();
     }
     list.forEach(item=>{
       const q=marketQuote(marketKey(item),item.sp.rarity);
+      const buyLevelCap=marketMaxBuyLevel(item.sp);
       const card=document.createElement('div');
       card.className='market-card';
       const level=item.p?' · Lv '+item.p.level:' · Choose level';
       const tags=item.p?((item.p.elite?' · ⭐ Elite':'')+(item.p.evolved?' · ✨ Evolved':'')):'';
-      card.innerHTML='<div class="market-emoji">'+item.sp.emoji+'</div><b></b><small></small>'+(marketMode==='buy'?'<label class="market-level">Buy at level (max '+marketMaxBuyLevel()+')<input class="market-level-input" type="number" inputmode="numeric" min="1" max="'+marketMaxBuyLevel()+'" step="1" value="1" aria-label="Choose pet level"></label>':'')+'<div class="market-price">💎 '+q.g.toLocaleString()+' gems<br><strong>OR</strong><br>🪙 '+q.c.toLocaleString()+' coins</div><div class="market-actions"></div>';
+      const priceHtml=item.sp.rarity==='unobtainable'?'🪙 '+q.c.toLocaleString()+' coins · COINS ONLY':'💎 '+q.g.toLocaleString()+' gems<br><strong>OR</strong><br>🪙 '+q.c.toLocaleString()+' coins';
+      card.innerHTML='<div class="market-emoji">'+item.sp.emoji+'</div><b></b><small></small>'+(marketMode==='buy'?'<label class="market-level">Buy at level (max '+buyLevelCap+')<input class="market-level-input" type="number" inputmode="numeric" min="1" max="'+buyLevelCap+'" step="1" value="1" aria-label="Choose pet level"></label>':'')+'<div class="market-price">'+priceHtml+'</div>'+(item.sp.rarity==='unobtainable'&&!state.ascension?.unobtainableUnlocked?'<small class="market-gate-note">🔒 Complete Ascension Gate: 10 Elite Tokens + defeat all 3 guardians to unlock Level 300.</small>':'')+'<div class="market-actions"></div>';
       card.querySelector('b').textContent=item.sp.name;
       card.querySelector('small').textContent=marketRarityName(item.sp.rarity)+level+tags;
       const actions=card.querySelector('.market-actions');
       const levelInput=card.querySelector('.market-level-input');
       if(levelInput){
         levelInput.addEventListener('change',()=>{
-          const cap=marketMaxBuyLevel();
+          const cap=marketMaxBuyLevel(item.sp);
           let chosen=Math.floor(Number(levelInput.value)||1);
           chosen=Math.max(1,Math.min(cap,chosen));
           levelInput.value=String(chosen);
         });
         levelInput.addEventListener('input',()=>{
-          const cap=marketMaxBuyLevel();
+          const cap=marketMaxBuyLevel(item.sp);
           const raw=Number(levelInput.value);
           if(Number.isFinite(raw)&&raw>cap){levelInput.value=String(cap);marketEl('marketStatus').textContent='You cannot buy above Level '+cap+'. This is your highest pet level.';}
           if(Number.isFinite(raw)&&raw<1&&levelInput.value!=='')levelInput.value='1';
@@ -3799,7 +3897,7 @@ initProgressionExpansion();
         };
         actions.appendChild(b);
       };
-      makeAction('g');makeAction('c');
+      if(item.sp.rarity==='unobtainable')makeAction('c');else{makeAction('g');makeAction('c');}
       grid.appendChild(card);
     });
   }
@@ -3807,7 +3905,8 @@ initProgressionExpansion();
     if(!SPECIES[speciesId]||!marketRanges[species.rarity])return;
     amount=Math.max(0,Math.floor(Number(amount)||0));
     if(!['coins','gems'].includes(field)||amount<=0)return;
-    const levelCap=marketMaxBuyLevel();
+    if(species.rarity==='unobtainable'&&field!=='coins'){marketEl('marketStatus').textContent='UNOBTAINABLE pets can only be bought with coins.';return;}
+    const levelCap=marketMaxBuyLevel(species);
     const chosenLevel=Math.floor(Number(requestedLevel)||1);
     if(!Number.isFinite(chosenLevel)||chosenLevel<1||chosenLevel>levelCap){
       marketEl('marketStatus').textContent='You can only buy pets from Level 1 to Level '+levelCap+'. Your highest-level pet sets the limit.';
