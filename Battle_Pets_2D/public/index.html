@@ -878,7 +878,7 @@ const SIGNATURE_POWERS = {
   twinflareStrike:{name:'Twinflare 10x Strike',icon:'🐉',desc:'Unleash a devastating hit for 10× damage.',cooldown:10},
   voidAegis:{name:'Void Aegis',icon:'🛡️',desc:'Increase your DEF by 50% for 3 turns.',cooldown:8},
   cerberusWrath:{name:'Cerberus Wrath',icon:'🐺',desc:'Triple all your stats and break the target’s DEF by 30% for 3 turns.',cooldown:10},
-  timeLockClone:{name:'Time Lock & Shadow Clone',icon:'⏳',desc:'Stun all enemies for 5 turns, then summon a copy of you with 50% of your stats. The copy attacks once, then vanishes.',cooldown:12}
+  timeLockClone:{name:'Time Lock & Shadow Clone',icon:'⏳',desc:'Trap all enemies in moving clocks for 5 turns as the arena turns yellow. Summon a permanent 50%-stat shadow that stands behind you and attacks every 3 turns until defeated.',cooldown:12}
 };
 const SKILLS = {
   strike:{pow:1.9, desc:'Heavy hit: 1.9× damage', short:'1.9× damage'},
@@ -2565,12 +2565,15 @@ async function usePetPower(){
     applyDefenseBreak(target,0.30,3,'CERBERUS WRATH');
     addLog('🐺 CERBERUS WRATH! All stats tripled for 3 turns!');addFloat(f.side,'ALL STATS ×3','#c4b5fd',true);sfx('crit');
   }else if(key==='timeLockClone'){
-    livingEnemies().forEach(foe=>{foe.stunTurns=Math.max(foe.stunTurns||0,5);addFloat(foe.side,'TIME LOCK!','#a5b4fc',true);});
-    addLog('⏳ TIME LOCK! All enemies are stunned for 5 turns!');
-    const copy={...f,id:'time-copy-'+Date.now(),name:f.name+' Shadow Copy',max:Math.max(1,Math.round(f.max*.5)),hp:Math.max(1,Math.round(f.hp*.5)),atk:Math.max(1,Math.round(f.atk*.5)),def:Math.max(1,Math.round(f.def*.5)),spd:Math.max(1,Math.round(f.spd*.5)),base:{...f.base,max:Math.max(1,Math.round(f.base.max*.5)),atk:Math.max(1,Math.round(f.base.atk*.5)),def:Math.max(1,Math.round(f.base.def*.5)),spd:Math.max(1,Math.round(f.base.spd*.5))}};
-    const clone=makeFighter({id:copy.id,species:f.pet.species,level:f.level,iv:{hp:1,atk:1,def:1,spd:1},enchant:null,ability:null},'p',false);
-    clone.name=copy.name;clone.max=copy.max;clone.hp=copy.hp;clone.atk=copy.atk;clone.def=copy.def;clone.spd=copy.spd;clone.base=copy.base;
-    const foe=livingEnemies()[0];if(foe){const r=calcDamage(clone,foe,1);foe.hp=Math.max(0,foe.hp-r.dmg);B.anim[foe.side]={type:'hurt',start:performance.now(),dur:550};addFloat(foe.side,'-'+r.dmg,'#a5b4fc',true);addFx(foe.side,'strike');addLog('🌑 '+clone.name+' appears with 50% stats and attacks once for '+r.dmg+' damage, then fades!');}sfx('crit');
+    livingEnemies().forEach(foe=>{foe.stunTurns=Math.max(foe.stunTurns||0,5);addFloat(foe.side,'TIME LOCK!','#facc15',true);});
+    B.timeLockVisual=5;
+    addLog('⏳ TIME LOCK! All enemies are trapped in clocks and stunned for 5 turns!');
+    if(!B.shadowClone||B.shadowClone.hp<=0){
+      const clone=makeFighter({id:'time-copy-'+Date.now(),species:f.pet.species,level:f.level,iv:{hp:1,atk:1,def:1,spd:1},enchant:null,ability:null},'clone',false);
+      clone.name=f.name+' Shadow Copy';clone.max=Math.max(1,Math.round(f.max*.5));clone.hp=Math.max(1,Math.round(f.hp*.5));clone.atk=Math.max(1,Math.round(f.atk*.5));clone.def=Math.max(1,Math.round(f.def*.5));clone.spd=Math.max(1,Math.round(f.spd*.5));clone.base={...f.base,max:clone.max,atk:clone.atk,def:clone.def,spd:clone.spd};clone.shadow=true;clone.shadowTurns=0;B.shadowClone=clone;
+      addLog('🌑 Shadow Copy joins permanently at the same level with 50% HP, ATK, DEF and SPD. It stays until defeated!');
+    }else addLog('🌑 Your Shadow Copy is already fighting beside you!');
+    sfx('crit');
   }
   updateBattleUI();return true;
 }
@@ -2612,13 +2615,13 @@ async function enemyTurn(){
     if(foe.hp<=0)continue;
     if(foe.stunTurns>0){foe.stunTurns--;addLog('⚡ '+nm(foe)+' is trapped and misses its turn!');await sleep(350);continue;}
     if(foe.stunned){foe.stunned=false;addLog(nm(foe)+' is dazed and misses its turn!');await sleep(350);continue;}
-    const target=B.p;
+    const target=(B.shadowClone&&B.shadowClone.hp>0&&Math.random()<0.22)?B.shadowClone:B.p;
     if(foe.cd===0&&Math.random()<0.35){foe.cd=3;await attackSeq(foe,target,SPECIES[foe.pet.species].skill);}
     else await attackSeq(foe,target,null);
     if(!B||B.id!==tok||B.over)return;
     if(B.p.hp<=0){if(!switchPartyPet(true)){await defeat();return;}}
   }
-  if(B&&B.id===tok){tickFighterEffects(B.p);if(B.party)B.party.forEach(f=>{if(f!==B.p)tickFighterEffects(f);});}
+  if(B&&B.id===tok){if(B.timeLockVisual>0)B.timeLockVisual--;tickFighterEffects(B.p);if(B.party)B.party.forEach(f=>{if(f!==B.p)tickFighterEffects(f);});}
 }
 async function playerAct(kind){
   if(!B) return;
@@ -2654,6 +2657,7 @@ async function playerAct(kind){
       addLog("Couldn't escape!");await sleep(450);
     }
     if(!same())return;
+    if(B.shadowClone&&B.shadowClone.hp>0&&livingEnemies().length){B.shadowClone.shadowTurns=(B.shadowClone.shadowTurns||0)+1;if(B.shadowClone.shadowTurns%3===0){const foe=livingEnemies()[0],clone=B.shadowClone;addLog('🌑 Shadow Copy auto-attacks!');await attackSeq(clone,foe,null);if(!same())return;}}
     if(livingEnemies().length===0){await victory();return;}
     if(e.hp<=0){const defeatedName=nm(e);if(!chooseNextLivingEnemy()){await victory();return;}addLog(defeatedName+' was defeated!');addLog('🎯 '+nm(B.e)+' is now targeted!');}
     await enemyTurn();if(!same()||B.over)return;
@@ -2785,6 +2789,7 @@ function fighterPos(side){
     const spots=[{x:bw*0.22,y:bh*0.25},{x:bw*0.19,y:bh*0.50},{x:bw*0.22,y:bh*0.75}];
     return {...spots[i%3],size:Math.min(bw*0.20,bh*0.23)};
   }
+  if(side==='clone')return {x:bw*0.13,y:bh*0.57,size:Math.min(bw*0.19,bh*0.24)};
   if(side==='p')return {x:bw*0.25,y:bh*0.70,size:Math.min(bw*0.25,bh*0.30)*1.12};
   if(B&&B.isTriple){
     const i=Math.max(0,parseInt(String(side).replace('e',''),10)||0);
@@ -2930,9 +2935,9 @@ function drawAbilityEffects(now){
 }
 
 function drawFighter(side,now,t){
-  const f=side==='p'?B.p:(String(side).startsWith('p')?(B.party||[]).find(x=>x.side===side):(B.enemies||[]).find(x=>x.side===side)), pos=fighterPos(side), a=getAnim(side,now);
+  const f=side==='p'?B.p:side==='clone'?B.shadowClone:(String(side).startsWith('p')?(B.party||[]).find(x=>x.side===side):(B.enemies||[]).find(x=>x.side===side)), pos=fighterPos(side), a=getAnim(side,now);
   if(!f)return;
-  let ox=0,oy=0,alpha=1,scale=1;
+  let ox=0,oy=0,alpha=side==='clone'?0.5:1,scale=1;
   const enterK=clamp((now-B.enter)/700,0,1);
   const enemySide=String(side).startsWith('e');
   ox+=(enemySide?1:-1)*(1-easeOut(enterK))*bw*0.6;
@@ -2991,6 +2996,9 @@ function renderBattle(now){
   (B.enemies||[B.e]).forEach(foe=>{if(foe.hp>0||B.anim[foe.side])drawFighter(foe.side,now,t);});
   if(B.mpBattle)(B.party||[]).forEach(f=>{if(f.hp>0||B.anim[f.side])drawFighter(f.side,now,t);});
   else drawFighter('p',now,t);
+  if(B.shadowClone&&B.shadowClone.hp>0)drawFighter('clone',now,t);
+  if(B.shadowClone){const cp=B.shadowClone,cpos=fighterPos('clone');bctx.save();bctx.globalAlpha=.72;bctx.fillStyle='#1e1b4b';bctx.fillRect(cpos.x-cpos.size*.65,cpos.y+cpos.size*.55,cpos.size*1.3,7);bctx.fillStyle='#a5b4fc';bctx.fillRect(cpos.x-cpos.size*.65,cpos.y+cpos.size*.55,cpos.size*1.3*clamp(cp.hp/cp.max,0,1),7);bctx.globalAlpha=1;bctx.font='bold 11px sans-serif';bctx.textAlign='center';bctx.fillStyle='#c7d2fe';bctx.fillText('SHADOW '+Math.max(0,cp.hp)+'/'+cp.max,cpos.x,cpos.y+cpos.size*.78);bctx.restore();}
+  if(B.timeLockVisual>0){const pulse=.15+.08*Math.sin(now/130);bctx.save();bctx.fillStyle='rgba(250,204,21,'+pulse+')';bctx.fillRect(0,0,bw,bh);bctx.globalAlpha=.75;bctx.strokeStyle='#fef08a';bctx.lineWidth=4;for(let i=0;i<Math.max(1,(B.enemies||[]).length);i++){const foe=(B.enemies||[])[i],pos=foe?fighterPos(foe.side):{x:bw*.7,y:bh*.4};const r=pos.size*.8+Math.sin(now/160+i)*5;bctx.beginPath();bctx.arc(pos.x,pos.y-pos.size*.85,r,0,Math.PI*2);bctx.stroke();bctx.beginPath();bctx.moveTo(pos.x,pos.y-pos.size*.85);bctx.lineTo(pos.x+Math.cos(now/400)*r*.5,pos.y-pos.size*.85+Math.sin(now/400)*r*.5);bctx.stroke();bctx.font='bold 24px sans-serif';bctx.textAlign='center';bctx.fillText('🕰️',pos.x,pos.y-pos.size*1.45);}bctx.restore();}
   // orb
   if(B.catchAnim){
     const ca=now-B.catchAnim.start, ep=fighterPos(B.e.side), pp=fighterPos('p');
