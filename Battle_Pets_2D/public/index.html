@@ -405,8 +405,8 @@ select.mp-input,select.mp-select{appearance:none;background-image:linear-gradien
 <style id="marketplaceStyles">
 .market-shell{background:linear-gradient(145deg,#08b9f0,#0785d8);padding:12px;color:white;border:3px solid #0879bb;border-radius:15px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
 .market-toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:8px}.market-topbtn{border-radius:25px;padding:10px 16px;font-size:17px;font-weight:900;border:2px solid rgba(0,0,0,.15)}.market-topbtn.buy{background:#22c55e;color:white}.market-topbtn.sell{background:#ef4444;color:white}.market-topbtn.inactive{opacity:.65;filter:saturate(.7)}
-.market-sort{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;align-items:center;margin-left:auto}.market-sort button{border-radius:18px;background:#0284c7;color:white;padding:7px 9px;font-size:12px;border:1px solid #bae6fd}.market-controls{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.market-controls input{min-width:140px;flex:1;border-radius:20px;padding:9px;border:2px solid #60a5fa}.market-filter{border-radius:20px;padding:8px 12px;background:#dbeafe;color:#1e293b;font-weight:bold;border:2px solid #64748b;margin:2px}.market-filter.active{background:#facc15;color:#422006}
-#marketGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:9px;min-height:220px;max-height:52vh;overflow:auto;padding:8px;background:#079bdc;border:3px solid #0879bb;border-radius:12px}.market-card{background:linear-gradient(#dbeafe,#93c5fd);color:#0f172a;border:3px solid #2563eb;border-radius:14px;padding:8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}.market-card .market-emoji{font-size:36px}.market-card .market-actions{display:grid;grid-template-columns:1fr;gap:5px;width:100%}.market-card button{width:100%;font-weight:900;font-size:12px;padding:8px 4px;white-space:normal}.market-price{font-weight:900;color:#0369a1;line-height:1.45}.market-note{font-size:12px;color:#e0f2fe;margin-top:8px}.market-card small{color:#334155}
+.market-sort{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;align-items:center;margin-left:auto}.market-sort button{border-radius:18px;background:#0284c7;color:white;padding:7px 9px;font-size:12px;border:1px solid #bae6fd}.market-controls{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}.market-controls input{min-width:140px;flex:1;border-radius:20px;padding:9px;border:2px solid #60a5fa}.market-filter{border-radius:20px;padding:8px 12px;background:#dbeafe;color:#1e293b;font-weight:bold;border:2px solid #64748b;margin:2px;white-space:nowrap}.market-filter.active{background:#facc15;color:#422006}#marketFilters{display:flex;gap:4px;overflow-x:auto;max-width:100%;padding:2px 0;flex:1 1 100%;scrollbar-width:thin}.market-sort button.active{background:#facc15;color:#422006;border-color:#fef08a}.market-card button:disabled{opacity:.45;filter:grayscale(.65);cursor:not-allowed}.market-empty{grid-column:1/-1;text-align:center;padding:28px 12px;color:#e0f2fe;font-weight:800}.market-count{font-size:12px;font-weight:800;color:#e0f2fe;margin:4px 2px 8px}
+#marketGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:9px;min-height:220px;max-height:52vh;overflow:auto;padding:8px;background:#079bdc;border:3px solid #0879bb;border-radius:12px}.market-card{background:linear-gradient(#dbeafe,#93c5fd);color:#0f172a;border:3px solid #2563eb;border-radius:14px;padding:8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}.market-card .market-emoji{font-size:36px}.market-card .market-actions{display:grid;grid-template-columns:1fr;gap:5px;width:100%}.market-card button{width:100%;font-weight:900;font-size:12px;padding:8px 4px;white-space:normal}.market-price{font-weight:900;color:#0369a1;line-height:1.45}.market-note{font-size:12px;color:#e0f2fe;margin-top:8px}.market-card small{color:#334155}.market-level{width:100%;display:flex;flex-direction:column;gap:4px;margin:2px 0;color:#0f172a;font-size:12px;font-weight:900}.market-level input{width:100%;box-sizing:border-box;border:2px solid #60a5fa;border-radius:10px;padding:7px;text-align:center;font-weight:900;color:#0f172a;background:#fff}
 @media(max-width:600px){.market-sort{justify-content:flex-start;margin-left:0}.market-topbtn{font-size:15px;padding:9px 12px}#marketGrid{grid-template-columns:repeat(2,minmax(0,1fr));max-height:56vh}}
 </style><!-- Combined Shop -->
 <div class="overlay" id="shop">
@@ -443,8 +443,8 @@ select.mp-input,select.mp-select{appearance:none;background-image:linear-gradien
             <div class="market-sort"><span>Sort by</span><button data-market-sort="rarity">Best Rarity</button><button data-market-sort="rarityAsc">Lowest Rarity</button><button data-market-sort="high">Highest Price</button><button data-market-sort="low">Lowest Price</button></div>
           </div>
           <div class="market-controls"><input id="marketSearch" placeholder="🔎 Search pets..."/><div id="marketFilters"></div></div>
-          <div id="marketGrid"></div>
-          <div class="market-note">NPC Market: every pet has a randomly generated price in its rarity range. Buy with coins OR gems. Sell any pet instantly to the market for coins OR gems — no other player needs to buy it.</div>
+          <div id="marketCount" class="market-count">Loading market stock…</div><div id="marketGrid"></div>
+          <div class="market-note">NPC Market: every pet has a randomly generated price in its rarity range. Choose the level before buying; the maximum is your highest-level owned pet, so you cannot buy above your current strongest pet. Buy with coins OR gems. Sell any pet instantly to the market for coins OR gems.</div>
           <p id="marketStatus" style="font-weight:bold;margin:8px 2px"></p>
         </div>
       </div>
@@ -3667,75 +3667,212 @@ function initProgressionExpansion(){
 }
 initProgressionExpansion();
 
-})();
-</script>
 
-
-
-<script id="marketplaceLogic">
 (()=>{
-  const ranges={common:{g:[1,10],c:[100,1000]},uncommon:{g:[1,10],c:[100,1000]},rare:{g:[5,20],c:[500,2000]},epic:{g:[50,100],c:[5000,10000]},legendary:{g:[100,200],c:[10000,20000]},mythic:{g:[200,500],c:[20000,50000]},goldy:{g:[900,1200],c:[90000,120000]},emerald:{g:[1300,1600],c:[130000,160000]},celestial:{g:[1700,2000],c:[170000,200000]},ultimate:{g:[7000,10000],c:[700000,1000000]},secret:{g:[90000,160000],c:[9000000,16000000]}};
-  const order=['common','uncommon','rare','epic','legendary','mythic','goldy','emerald','celestial','ultimate','secret'];
-  let mode='buy',filter='all',sort='rarity',search='',quotes=new Map();
-  const $=id=>document.getElementById(id),rand=a=>Math.floor(Math.random()*(a[1]-a[0]+1))+a[0];
-  const makeQuote=r=>({g:rand(ranges[r].g),c:rand(ranges[r].c)});
-  const quote=(key,r)=>{if(!quotes.has(key))quotes.set(key,makeQuote(r));return quotes.get(key)};
-  const rarityName=r=>RARITY[r]?.name||r;
-  function priceSort(x){return quote((mode==='buy'?'buy:':'sell:')+x.id,x.sp.rarity).c;}
-  function filters(){const wrap=$('marketFilters');wrap.innerHTML='';['all',...order].forEach(r=>{const b=document.createElement('button');b.className='market-filter '+(filter===r?'active':'');b.textContent=r==='all'?'All':rarityName(r);b.onclick=()=>{filter=r;render()};wrap.appendChild(b)});}
-  function setMode(next){mode=next;$('marketBuyTab').classList.toggle('inactive',mode!=='buy');$('marketSellTab').classList.toggle('inactive',mode!=='sell');$('marketStatus').textContent='';render();}
-  function render(){
-    filters();
-    let list=mode==='buy'?Object.entries(SPECIES).map(([id,sp])=>({id,sp})):state.pets.map(p=>({id:p.id,p,sp:SPECIES[p.species]})).filter(x=>x.sp);
-    list=list.filter(x=>(filter==='all'||x.sp.rarity===filter)&&((x.sp.name+' '+rarityName(x.sp.rarity)).toLowerCase().includes(search)));
-    if(sort==='rarity')list.sort((a,b)=>order.indexOf(b.sp.rarity)-order.indexOf(a.sp.rarity));
-    if(sort==='rarityAsc')list.sort((a,b)=>order.indexOf(a.sp.rarity)-order.indexOf(b.sp.rarity));
-    if(sort==='high'||sort==='low')list.sort((a,b)=>sort==='high'?priceSort(b)-priceSort(a):priceSort(a)-priceSort(b));
-    const grid=$('marketGrid');grid.innerHTML='';
-    list.forEach(x=>{
-      const v=quote((mode==='buy'?'buy:':'sell:')+x.id,x.sp.rarity),card=document.createElement('div');card.className='market-card';
-      const level=x.p?' · Lv '+x.p.level:' · Lv 1';
-      card.innerHTML='<div class="market-emoji">'+x.sp.emoji+'</div><b>'+x.sp.name+'</b><small>'+rarityName(x.sp.rarity)+level+'</small><div class="market-price">💎 '+v.g.toLocaleString()+' gems<br>OR<br>🪙 '+v.c.toLocaleString()+' coins</div><div class="market-actions"></div>';
+  // This runs inside the main game closure so it can safely access SPECIES,
+  // RARITY, state, mkPet(), save(), updateHUD(), and the game's helper functions.
+  const marketRanges={
+    common:{g:[1,10],c:[100,1000]},
+    uncommon:{g:[1,10],c:[100,1000]},
+    rare:{g:[5,20],c:[500,2000]},
+    epic:{g:[50,100],c:[5000,10000]},
+    legendary:{g:[100,200],c:[10000,20000]},
+    mythic:{g:[200,500],c:[20000,50000]},
+    goldy:{g:[900,1200],c:[90000,120000]},
+    emerald:{g:[1300,1600],c:[130000,160000]},
+    celestial:{g:[1700,2000],c:[170000,200000]},
+    ultimate:{g:[7000,10000],c:[700000,1000000]},
+    secret:{g:[90000,160000],c:[9000000,16000000]}
+  };
+  const marketOrder=RARITY_ORDER.filter(r=>marketRanges[r]);
+  let marketMode='buy',marketFilter='all',marketSort='rarity',marketSearch='',marketQuotes=new Map();
+  const marketEl=id=>document.getElementById(id);
+  const marketRand=range=>Math.floor(Math.random()*(range[1]-range[0]+1))+range[0];
+  const marketRarityName=r=>RARITY[r]?.name||r;
+  const marketQuote=(key,rarity)=>{
+    const range=marketRanges[rarity];
+    if(!range)return {g:0,c:0};
+    if(!marketQuotes.has(key))marketQuotes.set(key,{g:marketRand(range.g),c:marketRand(range.c)});
+    return marketQuotes.get(key);
+  };
+  const marketKey=item=>(marketMode==='buy'?'buy:':'sell:')+item.id;
+  function renderMarketFilters(){
+    const wrap=marketEl('marketFilters');
+    if(!wrap)return;
+    wrap.innerHTML='';
+    ['all',...marketOrder].forEach(r=>{
+      const b=document.createElement('button');
+      b.type='button';
+      b.className='market-filter'+(marketFilter===r?' active':'');
+      b.textContent=r==='all'?'All':marketRarityName(r);
+      b.onclick=()=>{marketFilter=r;renderMarket();};
+      wrap.appendChild(b);
+    });
+  }
+  function setMarketMode(next){
+    if(next!=='buy'&&next!=='sell')return;
+    marketMode=next;
+    marketEl('marketBuyTab').classList.toggle('inactive',marketMode!=='buy');
+    marketEl('marketSellTab').classList.toggle('inactive',marketMode!=='sell');
+    marketEl('marketStatus').textContent='';
+    renderMarket();
+  }
+  function marketPriceForSort(item){
+    // Coin value is the common comparison scale for the price sort buttons.
+    return marketQuote(marketKey(item),item.sp.rarity).c;
+  }
+  function marketMaxBuyLevel(){
+    // A Marketplace pet can never be stronger by level than the player's current highest-level pet.
+    // The regular progression gate also remains in force until Ascension is unlocked.
+    const ownedMax=typeof maxPetLevel==='function'?maxPetLevel():Math.max(1,...(state.pets||[]).map(p=>Math.floor(+p.level||1)));
+    return Math.max(1,Math.min(ownedMax,MAX_LEVEL));
+  }
+  function marketItems(){
+    if(marketMode==='buy'){
+      return Object.entries(SPECIES).map(([id,sp])=>({id,sp,p:null}));
+    }
+    return (state.pets||[]).map(p=>({id:p.id,p,sp:SPECIES[p.species]})).filter(x=>x.sp);
+  }
+  function renderMarket(){
+    const grid=marketEl('marketGrid'),status=marketEl('marketStatus'),count=marketEl('marketCount');
+    if(!grid||!status||!count)return;
+    renderMarketFilters();
+    document.querySelectorAll('[data-market-sort]').forEach(b=>b.classList.toggle('active',b.dataset.marketSort===marketSort));
+    let list=marketItems().filter(x=>
+      (marketFilter==='all'||x.sp.rarity===marketFilter) &&
+      (x.sp.name+' '+marketRarityName(x.sp.rarity)).toLowerCase().includes(marketSearch)
+    );
+    if(marketSort==='rarity')list.sort((a,b)=>marketOrder.indexOf(b.sp.rarity)-marketOrder.indexOf(a.sp.rarity));
+    else if(marketSort==='rarityAsc')list.sort((a,b)=>marketOrder.indexOf(a.sp.rarity)-marketOrder.indexOf(b.sp.rarity));
+    else if(marketSort==='high')list.sort((a,b)=>marketPriceForSort(b)-marketPriceForSort(a));
+    else if(marketSort==='low')list.sort((a,b)=>marketPriceForSort(a)-marketPriceForSort(b));
+
+    grid.innerHTML='';
+    count.textContent=(marketMode==='buy'?'Pets available to buy: ':'Your pets listed for sale: ')+list.length;
+    if(!list.length){
+      grid.innerHTML='<div class="market-empty">'+(marketMode==='buy'?'No pets match this search or rarity filter.':'No pets match this search or rarity filter. Try another filter.')+'</div>';
+      return;
+    }
+    list.forEach(item=>{
+      const q=marketQuote(marketKey(item),item.sp.rarity);
+      const card=document.createElement('div');
+      card.className='market-card';
+      const level=item.p?' · Lv '+item.p.level:' · Choose level';
+      const tags=item.p?((item.p.elite?' · ⭐ Elite':'')+(item.p.evolved?' · ✨ Evolved':'')):'';
+      card.innerHTML='<div class="market-emoji">'+item.sp.emoji+'</div><b></b><small></small>'+(marketMode==='buy'?'<label class="market-level">Buy at level (max '+marketMaxBuyLevel()+')<input class="market-level-input" type="number" inputmode="numeric" min="1" max="'+marketMaxBuyLevel()+'" step="1" value="1" aria-label="Choose pet level"></label>':'')+'<div class="market-price">💎 '+q.g.toLocaleString()+' gems<br><strong>OR</strong><br>🪙 '+q.c.toLocaleString()+' coins</div><div class="market-actions"></div>';
+      card.querySelector('b').textContent=item.sp.name;
+      card.querySelector('small').textContent=marketRarityName(item.sp.rarity)+level+tags;
       const actions=card.querySelector('.market-actions');
-      if(mode==='buy'){
-        const gemsBtn=document.createElement('button');gemsBtn.className='btn purple';gemsBtn.textContent='Buy · '+v.g.toLocaleString()+' 💎';
-        gemsBtn.onclick=()=>buyPet(x.id,x.sp,v,'g');
-        const coinsBtn=document.createElement('button');coinsBtn.className='btn green';coinsBtn.textContent='Buy · '+v.c.toLocaleString()+' 🪙';
-        coinsBtn.onclick=()=>buyPet(x.id,x.sp,v,'c');actions.append(gemsBtn,coinsBtn);
-      }else{
-        const gemsBtn=document.createElement('button');gemsBtn.className='btn purple';gemsBtn.textContent='Sell · '+v.g.toLocaleString()+' 💎';
-        gemsBtn.onclick=()=>sellPet(x,v,'g');
-        const coinsBtn=document.createElement('button');coinsBtn.className='btn green';coinsBtn.textContent='Sell · '+v.c.toLocaleString()+' 🪙';
-        coinsBtn.onclick=()=>sellPet(x,v,'c');actions.append(gemsBtn,coinsBtn);
+      const levelInput=card.querySelector('.market-level-input');
+      if(levelInput){
+        levelInput.addEventListener('change',()=>{
+          const cap=marketMaxBuyLevel();
+          let chosen=Math.floor(Number(levelInput.value)||1);
+          chosen=Math.max(1,Math.min(cap,chosen));
+          levelInput.value=String(chosen);
+        });
+        levelInput.addEventListener('input',()=>{
+          const cap=marketMaxBuyLevel();
+          const raw=Number(levelInput.value);
+          if(Number.isFinite(raw)&&raw>cap){levelInput.value=String(cap);marketEl('marketStatus').textContent='You cannot buy above Level '+cap+'. This is your highest pet level.';}
+          if(Number.isFinite(raw)&&raw<1&&levelInput.value!=='')levelInput.value='1';
+        });
       }
+      const makeAction=(currency)=>{
+        const isGem=currency==='g',field=isGem?'gems':'coins',amount=isGem?q.g:q.c;
+        const b=document.createElement('button');
+        b.type='button';
+        b.className='btn '+(isGem?'purple':'green');
+        b.textContent=(marketMode==='buy'?'Buy · ':'Sell · ')+amount.toLocaleString()+(isGem?' 💎':' 🪙');
+        if(marketMode==='sell'&&state.pets.length<=1){
+          b.disabled=true;
+          b.title='You must keep at least one pet in your collection.';
+        }
+        b.onclick=()=>{
+          try{
+            if(marketMode==='buy')buyMarketPet(item.id,item.sp,amount,field,levelInput?levelInput.value:1);
+            else sellMarketPet(item,amount,field);
+          }catch(err){
+            console.error('Marketplace action failed:',err);
+            status.textContent='Something went wrong. Your pet and currency were not intentionally changed. Please reopen the Marketplace and try again.';
+          }
+        };
+        actions.appendChild(b);
+      };
+      makeAction('g');makeAction('c');
       grid.appendChild(card);
     });
-    if(!list.length)grid.innerHTML='<p>No pets match your search/filter.</p>';
   }
-  function buyPet(id,sp,v,currency){
-    const amount=currency==='g'?v.g:v.c,field=currency==='g'?'gems':'coins',label=currency==='g'?'gems':'coins';
-    if(state[field]<amount){$('marketStatus').textContent='Not enough '+label+'!';return;}
-    state[field]-=amount;const pet=mkPet(state,id,1);state.pets.push(pet);state.discovered=state.discovered||[];if(!state.discovered.includes(id))state.discovered.push(id);
-    if(typeof discoverPet==='function')discoverPet(pet);if(typeof recordGodlySummon==='function')recordGodlySummon(pet);
-    save();updateHUD();$('marketStatus').textContent='Bought '+sp.name+' for '+amount.toLocaleString()+' '+label+'!';sfx('win');
-    // Newly acquired pets get a fresh quote if later sold.
-    render();
+  function buyMarketPet(speciesId,species,amount,field,requestedLevel=1){
+    if(!SPECIES[speciesId]||!marketRanges[species.rarity])return;
+    amount=Math.max(0,Math.floor(Number(amount)||0));
+    if(!['coins','gems'].includes(field)||amount<=0)return;
+    const levelCap=marketMaxBuyLevel();
+    const chosenLevel=Math.floor(Number(requestedLevel)||1);
+    if(!Number.isFinite(chosenLevel)||chosenLevel<1||chosenLevel>levelCap){
+      marketEl('marketStatus').textContent='You can only buy pets from Level 1 to Level '+levelCap+'. Your highest-level pet sets the limit.';
+      renderMarket();return;
+    }
+    if(!Number.isFinite(state[field])||state[field]<amount){
+      marketEl('marketStatus').textContent='Not enough '+field+'!';
+      return;
+    }
+    const pet=mkPet(state,speciesId,chosenLevel);
+    state[field]-=amount;
+    state.pets.push(pet);
+    discoverPet(pet);
+    recordGodlySummon(pet);
+    save();updateHUD();
+    marketEl('marketStatus').textContent='Bought '+species.name+' (Lv '+chosenLevel+') for '+amount.toLocaleString()+' '+field+'!';
+    sfx('win');
+    renderMarket();
   }
-  function sellPet(x,v,currency){
-    if(x.p.id===state.equipped){$('marketStatus').textContent='You cannot sell your equipped pet! Equip another pet first.';return;}
-    const amount=currency==='g'?v.g:v.c,field=currency==='g'?'gems':'coins',label=currency==='g'?'gems':'coins';
-    const petId=x.p.id;state.pets=state.pets.filter(p=>p.id!==petId);state.teamIds=(state.teamIds||[]).filter(id=>id!==petId);
-    state[field]+=amount;quotes.delete('sell:'+petId);save();updateHUD();
-    $('marketStatus').textContent='NPC Market bought '+x.sp.name+' instantly! You received '+amount.toLocaleString()+' '+label+'.';sfx('win');render();
+  function sellMarketPet(item,amount,field){
+    const pet=item&&item.p;
+    if(!pet||!['coins','gems'].includes(field))return;
+    const current=state.pets.find(p=>p.id===pet.id);
+    if(!current){marketEl('marketStatus').textContent='That pet is no longer in your collection. The market has refreshed.';renderMarket();return;}
+    if(state.pets.length<=1){
+      marketEl('marketStatus').textContent='You must keep at least one pet. Buy or catch another pet before selling this one.';
+      return;
+    }
+    amount=Math.max(0,Math.floor(Number(amount)||0));
+    if(!amount)return;
+    const wasEquipped=current.id===state.equipped;
+    state.pets=state.pets.filter(p=>p.id!==current.id);
+    state.teamIds=(state.teamIds||[]).filter(id=>id!==current.id);
+    if(wasEquipped){
+      const replacement=state.teamIds.map(id=>state.pets.find(p=>p.id===id)).find(Boolean)||state.pets[0];
+      state.equipped=replacement.id;
+    }
+    if(!state.teamIds.includes(state.equipped))state.teamIds.unshift(state.equipped);
+    state.teamIds=[...new Set(state.teamIds.filter(id=>state.pets.some(p=>p.id===id)))].slice(0,state.unlockedSlots||1);
+    if(!state.teamIds.length&&state.pets.length)state.teamIds=[state.equipped||state.pets[0].id];
+    if(!state.pets.some(p=>p.id===state.equipped))state.equipped=state.pets[0].id;
+    state[field]+=amount;
+    marketQuotes.delete('sell:'+current.id);
+    save();updateHUD();
+    marketEl('marketStatus').textContent='NPC Market bought '+item.sp.name+' instantly! You received '+amount.toLocaleString()+' '+field+'.';
+    sfx('coin');
+    renderMarket();
   }
-  function refresh(force=false){if(force){quotes=new Map();}render();}
-  $('marketBuyTab').onclick=()=>setMode('buy');$('marketSellTab').onclick=()=>setMode('sell');
-  $('marketSearch').oninput=e=>{search=e.target.value.toLowerCase();render()};
-  document.querySelectorAll('[data-market-sort]').forEach(b=>b.onclick=()=>{sort=b.dataset.marketSort;render()});
-  window.refreshMarketplace=refresh;
-  // Expose the Marketplace as a Shop tab only; no separate main-menu button or overlay.
+  function refreshMarket(force=false){if(force)marketQuotes=new Map();renderMarket();}
+
+  marketEl('marketBuyTab').onclick=()=>setMarketMode('buy');
+  marketEl('marketSellTab').onclick=()=>setMarketMode('sell');
+  marketEl('marketSearch').oninput=e=>{marketSearch=String(e.target.value||'').toLowerCase().trim();renderMarket();};
+  document.querySelectorAll('[data-market-sort]').forEach(b=>b.onclick=()=>{marketSort=b.dataset.marketSort;renderMarket();});
+  window.refreshMarketplace=refreshMarket;
+  // Initial render means the stock is ready even on a direct Marketplace tab open.
+  refreshMarket(false);
+})();
+
 })();
 </script>
+
+
+
+
 
 </body>
 </html>
