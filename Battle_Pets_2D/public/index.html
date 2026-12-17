@@ -48,7 +48,7 @@ button{font-family:inherit}
 @media (max-width:430px){
   /* Compact mobile home controls: 3 columns instead of a tall 2-column stack. */
   #controls{grid-template-columns:1fr;gap:5px;padding:5px 9px calc(7px + env(safe-area-inset-bottom))}
-  .dpad{--dp:30px;justify-self:center;grid-template-columns:repeat(3,var(--dp));grid-template-rows:repeat(3,var(--dp));gap:2px}
+  .dpad{--dp:30px;justify-self:start;align-self:start;grid-template-columns:repeat(3,var(--dp));grid-template-rows:repeat(3,var(--dp));gap:2px}
   .dp{font-size:14px;border-radius:9px;border-bottom-width:3px}
   .actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
   .actions .btn{font-size:10px;line-height:1.05;padding:5px 3px;min-height:38px;border-radius:10px;border-bottom-width:3px;overflow-wrap:anywhere}
@@ -866,6 +866,7 @@ const SPECIES = {
   twinflaredragon:{name:'Twinflare Dragon',emoji:'🐉',rarity:'ultimate',color:'#2563eb',hp:190,atk:62,def:40,spd:42,skill:{name:'Dual Nova',type:'strike'},power:'twinflareStrike'},
   infernosovereign:{name:'Inferno Sovereign',emoji:'🔥',rarity:'ultimate',color:'#ef4444',hp:205,atk:68,def:43,spd:36,skill:{name:'Inferno Roar',type:'strike'},power:'fireBreath'},
   astralsummoner:{name:'Astral Summoner',emoji:'🌌',rarity:'ultimate',color:'#a78bfa',hp:198,atk:59,def:46,spd:39,skill:{name:'Astral Pulse',type:'stun'},power:'celestialCall'},
+  chronoshade:{name:'Chronoshade',emoji:'⏳',rarity:'ultimate',color:'#6366f1',hp:210,atk:64,def:48,spd:44,skill:{name:'Time Lock',type:'stun'},power:'timeLockClone'},
 
   // Secret pets
   cerberus:{name:'Cerberus',emoji:'🐺',rarity:'secret',color:'#111827',hp:230,atk:70,def:55,spd:40,skill:{name:'Threefold Howl',type:'stun'},power:'cerberusWrath'},
@@ -876,7 +877,8 @@ const SIGNATURE_POWERS = {
   celestialCall:{name:'Celestial Call',icon:'🌠',desc:'Summon 3 random level 30 Celestial pets. Each attacks once, then leaves.',cooldown:10},
   twinflareStrike:{name:'Twinflare 10x Strike',icon:'🐉',desc:'Unleash a devastating hit for 10× damage.',cooldown:10},
   voidAegis:{name:'Void Aegis',icon:'🛡️',desc:'Increase your DEF by 50% for 3 turns.',cooldown:8},
-  cerberusWrath:{name:'Cerberus Wrath',icon:'🐺',desc:'Triple all your stats and break the target’s DEF by 30% for 3 turns.',cooldown:10}
+  cerberusWrath:{name:'Cerberus Wrath',icon:'🐺',desc:'Triple all your stats and break the target’s DEF by 30% for 3 turns.',cooldown:10},
+  timeLockClone:{name:'Time Lock & Shadow Clone',icon:'⏳',desc:'Stun all enemies for 5 turns, then summon a copy of you with 50% of your stats. The copy attacks once, then vanishes.',cooldown:12}
 };
 const SKILLS = {
   strike:{pow:1.9, desc:'Heavy hit: 1.9× damage', short:'1.9× damage'},
@@ -2451,7 +2453,7 @@ function tickFighterEffects(f){
 async function showAbilityVisual(key,focusSide='p'){
   const data=ABILITIES[key]||SIGNATURE_POWERS[key],scene=$('abilityScene');if(!data||!scene||!B)return;
   const battle=B,battleId=B.id;
-  const durations={forcefield:1050,meteor:2200,rebirth:1450,thunder:1450,restoration:1500,berserker:1150,armorbreak:1150,shatter:1100,fireBreath:1550,celestialCall:1650,twinflareStrike:1400,voidAegis:1250,cerberusWrath:1550};
+  const durations={forcefield:1050,meteor:2200,rebirth:1450,thunder:1450,restoration:1500,berserker:1150,armorbreak:1150,shatter:1100,fireBreath:1550,celestialCall:1650,twinflareStrike:1400,voidAegis:1250,cerberusWrath:1550,timeLockClone:1900};
   const dur=durations[key]||1300;
   B.abilityFx={key,start:performance.now(),dur,focusSide,targetSide:B.e&&B.e.side};
   scene.className='ability-scene '+key+' show';
@@ -2541,11 +2543,11 @@ async function usePetPower(){
     const pool=speciesOf('celestial');
     for(let i=0;i<3;i++){
       const foe=livingEnemies().length?livingEnemies()[i%livingEnemies().length]:null;if(!foe)break;
-      const species=pick(pool),tempPet={id:'summon-'+i,species,level:30,iv:{hp:1,atk:1,def:1,spd:1},enchant:null,ability:null};
-      const ally=makeFighter(tempPet,'p',false),r=calcDamage(ally,foe,1.55);
+      const species=pick(pool),summonLevel=Math.max(1,(f.level||1)-5),tempPet={id:'summon-'+i,species,level:summonLevel,iv:{hp:1,atk:1,def:1,spd:1},enchant:null,ability:null};
+      const ally=makeFighter(tempPet,'p',false),r=calcDamage(ally,foe,2.0);
       foe.hp=Math.max(0,foe.hp-r.dmg);B.anim[foe.side]={type:'hurt',start:performance.now(),dur:480};
       addFloat(foe.side,'-'+r.dmg,r.crit?'#fde68a':'#c4b5fd',true);addFx(foe.side,'strike');
-      addLog('🌠 Lv30 '+SPECIES[species].name+' swooped in, attacked for '+r.dmg+' damage, then left!');
+      addLog('🌠 Lv'+summonLevel+' '+SPECIES[species].name+' swooped in (2× damage), attacked for '+r.dmg+' damage, then left!');
       await sleep(320);if(B!==battle)return true;
     }
     sfx('win');
@@ -2562,6 +2564,13 @@ async function usePetPower(){
     f.max=f.base.max*3;f.hp=Math.min(f.max,Math.round(f.hp*3));f.atk=f.base.atk*3;f.def=f.base.def*3;f.spd=f.base.spd*3;
     applyDefenseBreak(target,0.30,3,'CERBERUS WRATH');
     addLog('🐺 CERBERUS WRATH! All stats tripled for 3 turns!');addFloat(f.side,'ALL STATS ×3','#c4b5fd',true);sfx('crit');
+  }else if(key==='timeLockClone'){
+    livingEnemies().forEach(foe=>{foe.stunTurns=Math.max(foe.stunTurns||0,5);addFloat(foe.side,'TIME LOCK!','#a5b4fc',true);});
+    addLog('⏳ TIME LOCK! All enemies are stunned for 5 turns!');
+    const copy={...f,id:'time-copy-'+Date.now(),name:f.name+' Shadow Copy',max:Math.max(1,Math.round(f.max*.5)),hp:Math.max(1,Math.round(f.hp*.5)),atk:Math.max(1,Math.round(f.atk*.5)),def:Math.max(1,Math.round(f.def*.5)),spd:Math.max(1,Math.round(f.spd*.5)),base:{...f.base,max:Math.max(1,Math.round(f.base.max*.5)),atk:Math.max(1,Math.round(f.base.atk*.5)),def:Math.max(1,Math.round(f.base.def*.5)),spd:Math.max(1,Math.round(f.base.spd*.5))}};
+    const clone=makeFighter({id:copy.id,species:f.pet.species,level:f.level,iv:{hp:1,atk:1,def:1,spd:1},enchant:null,ability:null},'p',false);
+    clone.name=copy.name;clone.max=copy.max;clone.hp=copy.hp;clone.atk=copy.atk;clone.def=copy.def;clone.spd=copy.spd;clone.base=copy.base;
+    const foe=livingEnemies()[0];if(foe){const r=calcDamage(clone,foe,1);foe.hp=Math.max(0,foe.hp-r.dmg);B.anim[foe.side]={type:'hurt',start:performance.now(),dur:550};addFloat(foe.side,'-'+r.dmg,'#a5b4fc',true);addFx(foe.side,'strike');addLog('🌑 '+clone.name+' appears with 50% stats and attacks once for '+r.dmg+' damage, then fades!');}sfx('crit');
   }
   updateBattleUI();return true;
 }
