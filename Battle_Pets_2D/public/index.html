@@ -391,6 +391,7 @@ select.mp-input,select.mp-select{appearance:none;background-image:linear-gradien
   </div>
   <div class="actions">
     <button class="btn yellow" id="btnShop">🛍️ Shop <small>Egg · Gear</small></button>
+    <button class="btn blue" id="btnMarketplace">🏪 Marketplace <small>Buy · Sell Pets</small></button>
     <button class="btn blue" id="btnPets">🐾 Pets</button>
     <button class="btn red" id="btnBattle">⚔️ Battle Wild Pet</button>
     <button class="btn yellow" id="btnActivities">🏆 Guild Hall <small>Guild · Gem Quests</small></button>
@@ -402,6 +403,12 @@ select.mp-input,select.mp-select{appearance:none;background-image:linear-gradien
 </div>
 
 <div id="toasts"></div>
+<div class="overlay" id="marketOverlay"><div class="sheet"><div class="sh-head"><span>🏪 Marketplace</span><button class="x" data-close="marketOverlay">✕</button></div><div class="sh-body"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="market-topbtn buy" id="marketBuyTab">🟢 Buy Pets</button><button class="market-topbtn sell" id="marketSellTab">🔴 Sell Pets</button><div class="market-sort" style="margin-left:auto"><span>Sort by</span><button data-market-sort="rarity">Best Rarity</button><button data-market-sort="rarityAsc">Lowest Rarity</button><button data-market-sort="high">Highest Price</button><button data-market-sort="low">Lowest Price</button></div></div><div class="market-controls"><input id="marketSearch" placeholder="🔎 Search pets..."/><div id="marketFilters"></div></div><div id="marketGrid"></div><div class="market-note">Market prices are randomized within each rarity range. Buying creates a Lv. 1 copy; selling removes the selected pet from your inventory. Equipped pets cannot be sold.</div><p id="marketStatus" style="font-weight:bold;margin:8px 2px"></p></div></div></div>
+
+<style id="marketplaceStyles">
+#btnMarketplace{background:linear-gradient(135deg,#0ea5e9,#2563eb);color:white}#marketOverlay .sheet{max-width:1050px;background:#94a3e8;padding:0;border:4px solid #1e40af;border-radius:18px;overflow:hidden}#marketOverlay .sh-head{background:#7c93e8;color:white;font-size:25px;padding:12px 18px}#marketOverlay .sh-body{background:linear-gradient(145deg,#08b9f0,#0785d8);padding:12px;color:white}#marketGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:9px;min-height:240px;max-height:48vh;overflow:auto;padding:8px;background:#079bdc;border:3px solid #0879bb;border-radius:12px}.market-card{background:linear-gradient(#dbeafe,#93c5fd);color:#0f172a;border:3px solid #2563eb;border-radius:14px;padding:8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:5px}.market-card .market-emoji{font-size:36px}.market-card button{width:100%;font-weight:bold}.market-controls{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.market-controls input{min-width:140px;flex:1;border-radius:20px;padding:9px}.market-filter{border-radius:20px;padding:8px 12px;background:#dbeafe;color:#1e293b;font-weight:bold;border:2px solid #64748b}.market-filter.active{background:#facc15}.market-sort{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}.market-sort button{border-radius:18px;background:#0284c7;color:white;padding:7px;font-size:12px}.market-topbtn{border-radius:25px;padding:10px 16px;font-size:18px;font-weight:bold}.market-topbtn.buy{background:#22c55e;color:white}.market-topbtn.sell{background:#ef4444;color:white}.market-price{font-weight:900;color:#0369a1}.market-note{font-size:12px;color:#e0f2fe;margin-top:8px}
+</style>
+
 
 <!-- Combined Shop -->
 <div class="overlay" id="shop">
@@ -2349,14 +2356,14 @@ function refreshButtons(){
   const sk=SPECIES[B.p.pet.species].skill;
   const mp=!!B.mpBattle;
   $('bAttack').disabled=!can;
-  $('bSpecial').disabled=!can||B.p.cd>0;
-  $('bAbility').style.display=(!mp&&B.p.pet&&B.p.pet.ability)?'flex':'none';
-  if(!mp&&B.p.pet&&B.p.pet.ability){const a=ABILITIES[B.p.pet.ability];$('bAbility').innerHTML='<b>'+a.icon+' '+a.name+'</b><small>'+(B.p.abilityCd>0?'Cooldown: '+B.p.abilityCd+' turns':'READY!')+'</small>';}
-  $('bAbility').disabled=!can||!B.p.pet||!B.p.pet.ability||B.p.abilityCd>0;
   const powerKey=SPECIES[B.p.pet.species].power,powerData=powerKey?SIGNATURE_POWERS[powerKey]:null;
-  $('bSpecial').style.display=(!mp&&powerData)?'none':'flex';
-  $('bPower').style.display=(!mp&&powerData)?'flex':'none';
-  if(!mp&&powerData){$('bPower').innerHTML='<b>'+powerData.icon+' '+powerData.name+'</b><small>'+(B.p.powerCd>0?'Cooldown: '+B.p.powerCd+' turns':'READY!')+'</small>'; }
+  $('bSpecial').style.display=powerData?'none':'flex';
+  $('bSpecial').disabled=!can||B.p.cd>0;
+  $('bAbility').style.display=(B.p.pet&&B.p.pet.ability&&ABILITIES[B.p.pet.ability])?'flex':'none';
+  if(B.p.pet&&B.p.pet.ability&&ABILITIES[B.p.pet.ability]){const a=ABILITIES[B.p.pet.ability];$('bAbility').innerHTML='<b>'+a.icon+' '+a.name+'</b><small>'+(B.p.abilityCd>0?'Cooldown: '+B.p.abilityCd+' turns':'READY!')+'</small>';}
+  $('bAbility').disabled=!can||!B.p.pet||!B.p.pet.ability||B.p.abilityCd>0;
+  $('bPower').style.display=powerData?'flex':'none';
+  if(powerData){$('bPower').innerHTML='<b>'+powerData.icon+' '+powerData.name+'</b><small>'+(B.p.powerCd>0?'Cooldown: '+B.p.powerCd+' turns':'READY!')+'</small>'; }
   $('bPower').disabled=!can||!powerData||B.p.powerCd>0;
   $('bCatch').style.display=mp?'none':'flex';
   $('bRun').style.display='flex';
@@ -2570,7 +2577,7 @@ async function usePetPower(){
     addLog('⏳ TIME LOCK! All enemies are trapped in clocks and stunned for 5 turns!');
     if(!B.shadowClone||B.shadowClone.hp<=0){
       const clone=makeFighter({id:'time-copy-'+Date.now(),species:f.pet.species,level:f.level,iv:{hp:1,atk:1,def:1,spd:1},enchant:null,ability:null},'clone',false);
-      clone.name=f.name+' Shadow Copy';clone.max=Math.max(1,Math.round(f.max*.5));clone.hp=Math.max(1,Math.round(f.hp*.5));clone.atk=Math.max(1,Math.round(f.atk*.5));clone.def=Math.max(1,Math.round(f.def*.5));clone.spd=Math.max(1,Math.round(f.spd*.5));clone.base={...f.base,max:clone.max,atk:clone.atk,def:clone.def,spd:clone.spd};clone.shadow=true;clone.shadowTurns=0;B.shadowClone=clone;
+      clone.name=f.name+' Shadow Copy';clone.max=Math.max(1,Math.round(f.max*.5));clone.hp=Math.max(1,Math.round(f.hp*.5));clone.atk=Math.max(1,Math.round(f.atk*.5));clone.def=Math.max(1,Math.round(f.def*.5));clone.spd=Math.max(1,Math.round(f.spd*.5));clone.base={...f.base,max:clone.max,atk:clone.atk,def:clone.def,spd:clone.spd};clone.shadow=true;clone.shadowTurns=0;clone.shadowFreshTurn=true;B.shadowClone=clone;
       addLog('🌑 Shadow Copy joins permanently at the same level with 50% HP, ATK, DEF and SPD. It stays until defeated!');
     }else addLog('🌑 Your Shadow Copy is already fighting beside you!');
     sfx('crit');
@@ -2657,7 +2664,27 @@ async function playerAct(kind){
       addLog("Couldn't escape!");await sleep(450);
     }
     if(!same())return;
-    if(B.shadowClone&&B.shadowClone.hp>0&&livingEnemies().length){B.shadowClone.shadowTurns=(B.shadowClone.shadowTurns||0)+1;if(B.shadowClone.shadowTurns%3===0){const foe=livingEnemies()[0],clone=B.shadowClone;addLog('🌑 Shadow Copy auto-attacks!');await attackSeq(clone,foe,null);if(!same())return;}}
+    // The player's action always resolves first. The Shadow Copy is an extra
+    // bonus attack on the same turn, never a replacement for the player's move.
+    if(B.shadowClone&&B.shadowClone.hp>0){
+      const clone=B.shadowClone;
+      if(clone.shadowFreshTurn){
+        // Do not count the turn on which Time Lock summons the Shadow Copy.
+        clone.shadowFreshTurn=false;
+      }else{
+        clone.shadowTurns=(clone.shadowTurns||0)+1;
+        if(clone.shadowTurns>=3){
+          clone.shadowTurns=0;
+          const shadowTargets=livingEnemies();
+          if(shadowTargets.length){
+            const foe=shadowTargets[0];
+            addLog('🌑 DOUBLE ATTACK TURN! '+nm(p)+' has already acted; Shadow Copy attacks separately!');
+            await attackSeq(clone,foe,null);
+            if(!same())return;
+          }
+        }
+      }
+    }
     if(livingEnemies().length===0){await victory();return;}
     if(e.hp<=0){const defeatedName=nm(e);if(!chooseNextLivingEnemy()){await victory();return;}addLog(defeatedName+' was defeated!');addLog('🎯 '+nm(B.e)+' is now targeted!');}
     await enemyTurn();if(!same()||B.over)return;
@@ -2784,6 +2811,8 @@ function getAnim(side,now){
   return {type:a.type,p};
 }
 function fighterPos(side){
+  if(B&&B.mpBattle&&side==='clone')return {x:bw*0.10,y:bh*0.55,size:Math.min(bw*0.15,bh*0.18)};
+  if(B&&B.mpBattle&&side==='enemyClone')return {x:bw*0.90,y:bh*0.42,size:Math.min(bw*0.15,bh*0.18)};
   if(B&&B.mpBattle&&String(side).startsWith('p')){
     const i=Math.max(0,parseInt(String(side).replace('p',''),10)||0);
     const spots=[{x:bw*0.22,y:bh*0.25},{x:bw*0.19,y:bh*0.50},{x:bw*0.22,y:bh*0.75}];
@@ -2935,11 +2964,11 @@ function drawAbilityEffects(now){
 }
 
 function drawFighter(side,now,t){
-  const f=side==='p'?B.p:side==='clone'?B.shadowClone:(String(side).startsWith('p')?(B.party||[]).find(x=>x.side===side):(B.enemies||[]).find(x=>x.side===side)), pos=fighterPos(side), a=getAnim(side,now);
+  const f=side==='p'?B.p:side==='clone'?B.shadowClone:side==='enemyClone'?B.enemyShadow:(String(side).startsWith('p')?(B.party||[]).find(x=>x.side===side):(B.enemies||[]).find(x=>x.side===side)), pos=fighterPos(side), a=getAnim(side,now);
   if(!f)return;
-  let ox=0,oy=0,alpha=side==='clone'?0.5:1,scale=1;
+  let ox=0,oy=0,alpha=(side==='clone'||side==='enemyClone')?0.5:1,scale=1;
   const enterK=clamp((now-B.enter)/700,0,1);
-  const enemySide=String(side).startsWith('e');
+  const enemySide=String(side).startsWith('e')||side==='enemyClone';
   ox+=(enemySide?1:-1)*(1-easeOut(enterK))*bw*0.6;
   if(a){
     if(a.type==='lunge'){ const k=Math.sin(a.p*Math.PI); ox+=(side==='p'?1:-1)*pos.size*0.55*k; oy+=(side==='p'?-1:1)*pos.size*0.25*k; }
@@ -2961,7 +2990,7 @@ function drawFighter(side,now,t){
     bctx.fillStyle='#a7f070'; bctx.beginPath(); bctx.ellipse(pos.x,platY,pos.size*0.78,pos.size*0.2,0,0,Math.PI*2); bctx.fill();
   }
   drawPet(bctx,f.pet.species,pos.x+ox,base,size,t,{noShadow:true,alpha,phase:side==='p'?0:1.5,evolved:!!f.pet.evolved});
-  if(!enemySide&&f.barrierTurns>0)drawPersistentForcefield(pos.x+ox,base,size,now,side);
+  if(f.barrierTurns>0)drawPersistentForcefield(pos.x+ox,base,size,now,side);
 }
 function drawFx(fx,now){
   const pos=fighterPos(fx.side), p=clamp((now-fx.start)/fx.dur,0,1);
@@ -2997,8 +3026,14 @@ function renderBattle(now){
   if(B.mpBattle)(B.party||[]).forEach(f=>{if(f.hp>0||B.anim[f.side])drawFighter(f.side,now,t);});
   else drawFighter('p',now,t);
   if(B.shadowClone&&B.shadowClone.hp>0)drawFighter('clone',now,t);
-  if(B.shadowClone){const cp=B.shadowClone,cpos=fighterPos('clone');bctx.save();bctx.globalAlpha=.72;bctx.fillStyle='#1e1b4b';bctx.fillRect(cpos.x-cpos.size*.65,cpos.y+cpos.size*.55,cpos.size*1.3,7);bctx.fillStyle='#a5b4fc';bctx.fillRect(cpos.x-cpos.size*.65,cpos.y+cpos.size*.55,cpos.size*1.3*clamp(cp.hp/cp.max,0,1),7);bctx.globalAlpha=1;bctx.font='bold 11px sans-serif';bctx.textAlign='center';bctx.fillStyle='#c7d2fe';bctx.fillText('SHADOW '+Math.max(0,cp.hp)+'/'+cp.max,cpos.x,cpos.y+cpos.size*.78);bctx.restore();}
-  if(B.timeLockVisual>0){const pulse=.15+.08*Math.sin(now/130);bctx.save();bctx.fillStyle='rgba(250,204,21,'+pulse+')';bctx.fillRect(0,0,bw,bh);bctx.globalAlpha=.75;bctx.strokeStyle='#fef08a';bctx.lineWidth=4;for(let i=0;i<Math.max(1,(B.enemies||[]).length);i++){const foe=(B.enemies||[])[i],pos=foe?fighterPos(foe.side):{x:bw*.7,y:bh*.4};const r=pos.size*.8+Math.sin(now/160+i)*5;bctx.beginPath();bctx.arc(pos.x,pos.y-pos.size*.85,r,0,Math.PI*2);bctx.stroke();bctx.beginPath();bctx.moveTo(pos.x,pos.y-pos.size*.85);bctx.lineTo(pos.x+Math.cos(now/400)*r*.5,pos.y-pos.size*.85+Math.sin(now/400)*r*.5);bctx.stroke();bctx.font='bold 24px sans-serif';bctx.textAlign='center';bctx.fillText('🕰️',pos.x,pos.y-pos.size*1.45);}bctx.restore();}
+  if(B.enemyShadow&&B.enemyShadow.hp>0)drawFighter('enemyClone',now,t);
+  [['clone',B.shadowClone],['enemyClone',B.enemyShadow]].forEach(([side,cp])=>{if(!cp)return;const cpos=fighterPos(side);bctx.save();bctx.globalAlpha=.72;bctx.fillStyle='#1e1b4b';bctx.fillRect(cpos.x-cpos.size*.65,cpos.y+cpos.size*.55,cpos.size*1.3,6);bctx.fillStyle='#a5b4fc';bctx.fillRect(cpos.x-cpos.size*.65,cpos.y+cpos.size*.55,cpos.size*1.3*clamp(cp.hp/cp.max,0,1),6);bctx.globalAlpha=1;bctx.font='bold 10px sans-serif';bctx.textAlign='center';bctx.fillStyle='#c7d2fe';bctx.fillText('SHADOW '+Math.max(0,cp.hp)+'/'+cp.max,cpos.x,cpos.y+cpos.size*.78);bctx.restore();});
+  if(B.mpBattle&&B.timeLockVisual>0){
+    const pulse=.24+.12*Math.sin(now/110),locked=B.timeLockSide==='player'?(B.party||[]):(B.enemies||[]);
+    bctx.save();bctx.fillStyle='rgba(255,230,0,'+pulse+')';bctx.fillRect(0,0,bw,bh);bctx.globalAlpha=.98;bctx.strokeStyle='#fff700';bctx.shadowColor='#ffea00';bctx.shadowBlur=22;bctx.lineWidth=5;
+    locked.filter(f=>f&&f.hp>0).forEach((foe,i)=>{const pos=fighterPos(foe.side),r=pos.size*.82+Math.sin(now/125+i)*5;bctx.beginPath();bctx.arc(pos.x,pos.y-pos.size*.82,r,0,Math.PI*2);bctx.stroke();bctx.beginPath();bctx.moveTo(pos.x,pos.y-pos.size*.82);bctx.lineTo(pos.x+Math.cos(now/300+i)*r*.62,pos.y-pos.size*.82+Math.sin(now/300+i)*r*.62);bctx.stroke();bctx.font='bold 26px sans-serif';bctx.textAlign='center';bctx.fillStyle='#fff';bctx.fillText('🕰️',pos.x,pos.y-pos.size*1.45);});
+    bctx.globalAlpha=1;bctx.font='bold 24px sans-serif';bctx.textAlign='center';bctx.fillStyle='#fff700';bctx.shadowColor='#ffea00';bctx.shadowBlur=18;bctx.fillText('⏳ TIME LOCK · '+B.timeLockVisual,bw*.5,bh*.5);bctx.restore();
+  }else if(!B.mpBattle&&B.timeLockVisual>0){const pulse=.28+.14*Math.sin(now/110);bctx.save();bctx.fillStyle='rgba(255,230,0,'+pulse+')';bctx.fillRect(0,0,bw,bh);bctx.globalAlpha=.96;bctx.strokeStyle='#fff700';bctx.shadowColor='#ffea00';bctx.shadowBlur=22;bctx.lineWidth=6;for(let i=0;i<Math.max(1,(B.enemies||[]).length);i++){const foe=(B.enemies||[])[i],pos=foe?fighterPos(foe.side):{x:bw*.7,y:bh*.4};const r=pos.size*.88+Math.sin(now/125+i)*7;bctx.beginPath();bctx.arc(pos.x,pos.y-pos.size*.85,r,0,Math.PI*2);bctx.stroke();bctx.beginPath();bctx.moveTo(pos.x,pos.y-pos.size*.85);bctx.lineTo(pos.x+Math.cos(now/300+i)*r*.62,pos.y-pos.size*.85+Math.sin(now/300+i)*r*.62);bctx.stroke();bctx.font='bold 30px sans-serif';bctx.textAlign='center';bctx.fillStyle='#fff';bctx.fillText('🕰️',pos.x,pos.y-pos.size*1.5);bctx.fillStyle='#fff700';}bctx.restore();}
   // orb
   if(B.catchAnim){
     const ca=now-B.catchAnim.start, ep=fighterPos(B.e.side), pp=fighterPos('p');
@@ -3252,49 +3287,95 @@ function mpNotice(message,kind='good'){
   toast(mpLastNotice);
 }
 function mpProfilePayload(){
-  const pets=(state.pets||[]).map(p=>{const sp=SPECIES[p.species],st=petStats(p);if(!sp)return null;return {id:p.id,species:p.species,name:sp.name,emoji:sp.emoji,rarity:sp.rarity,level:p.level,xp:p.xp,elite:!!p.elite,evolved:!!p.evolved,enchant:p.enchant||null,ability:p.ability||null,iv:p.iv||{},stats:{maxHp:st.maxHp,atk:st.atk,def:st.def,spd:st.spd},tradeable:p.id!==state.equipped&&!(state.teamIds||[]).includes(p.id)};}).filter(Boolean);
+  const pets=(state.pets||[]).map(p=>{const sp=SPECIES[p.species];if(!sp)return null;const st=petStats(p);return {id:p.id,species:p.species,name:sp.name,emoji:sp.emoji,rarity:sp.rarity,level:p.level,xp:p.xp,elite:!!p.elite,evolved:!!p.evolved,enchant:p.enchant||null,ability:p.ability||null,skill:sp.skill||{name:'Special',type:'strike'},iv:p.iv||{},stats:{maxHp:st.maxHp,atk:st.atk,def:st.def,spd:st.spd},tradeable:p.id!==state.equipped&&!(state.teamIds||[]).includes(p.id)};}).filter(Boolean);
   const p=equippedPet(),sp=p&&SPECIES[p.species],st=p&&petStats(p);
-  const activePet=p&&sp?{id:p.id,species:p.species,name:sp.name,emoji:sp.emoji,rarity:sp.rarity,level:p.level,xp:p.xp,elite:!!p.elite,evolved:!!p.evolved,enchant:p.enchant||null,ability:p.ability||null,iv:p.iv||{},stats:{maxHp:st.maxHp,atk:st.atk,def:st.def,spd:st.spd}}:null;
-  return {pets,activePet,teamIds:(state.teamIds||[]).slice(0,3),equippedId:state.equipped,coins:state.coins,gems:state.gems};
+  const activePet=p&&sp?{id:p.id,species:p.species,name:sp.name,emoji:sp.emoji,rarity:sp.rarity,level:p.level,xp:p.xp,elite:!!p.elite,evolved:!!p.evolved,enchant:p.enchant||null,ability:p.ability||null,skill:sp.skill||{name:'Special',type:'strike'},iv:p.iv||{},stats:{maxHp:st.maxHp,atk:st.atk,def:st.def,spd:st.spd}}:null;
+  const slots=clamp(Math.floor(+state.unlockedSlots||1),1,3),selected=(state.teamIds||[]).filter(id=>(state.pets||[]).some(pet=>pet.id===id));
+  if(state.equipped&&(state.pets||[]).some(pet=>pet.id===state.equipped))selected.unshift(state.equipped);
+  const activeTeamIds=[...new Set(selected)].slice(0,slots);
+  return {pets,activePet,teamIds:activeTeamIds,unlockedSlots:slots,knownSpecies:Object.keys(SPECIES),equippedId:state.equipped,coins:state.coins,gems:state.gems};
 }
 function mpSyncProfile(){if(mpSocket&&mpSocket.connected)mpSocket.emit('profile:update',mpProfilePayload());}
 function mpConnect(){
-  if(mpSocket&&mpSocket.connected){const name=($('mpName').value||'').trim().slice(0,18)||mpIdentity().name;const identity=mpIdentity();identity.name=name;try{localStorage.setItem(MP_ID_KEY,JSON.stringify(identity));}catch(e){}mpSocket.emit('player:rename',{name});mpSyncProfile();mpSetStatus('Connected as '+name+'.','good');return;}
+  const identity=mpIdentity(),name=($('mpName').value||identity.name).trim().slice(0,18)||identity.name;
+  identity.name=name;try{localStorage.setItem(MP_ID_KEY,JSON.stringify(identity));}catch(e){}
   if(typeof window.io!=='function'){mpSetStatus('Multiplayer server not found. Deploy the included Node project to Render Web Service first.','bad');return;}
-  const identity=mpIdentity(),name=($('mpName').value||identity.name).trim().slice(0,18)||identity.name;identity.name=name;try{localStorage.setItem(MP_ID_KEY,JSON.stringify(identity));}catch(e){}
-  mpSetStatus('Connecting to the multiplayer server...');mpSocket=window.io({transports:['websocket','polling'],timeout:10000});
-  mpSocket.on('connect',()=>{mpConnected=true;mpSetStatus('Connected as '+name+'.','good');mpSocket.emit('player:hello',{name,clientId:identity.id});mpSocket.emit('profile:update',mpProfilePayload());});
-  mpSocket.on('disconnect',()=>{mpConnected=false;mpPlayers=[];mpRenderPlayers();mpSetStatus('Disconnected. Check your internet connection and reconnect.','bad');});
-  mpSocket.on('connect_error',()=>{mpConnected=false;mpSetStatus('Could not connect. Check the Render deployment and internet connection.','bad');});
-  mpSocket.on('room:joined',data=>{mpRoom={private:!!data.private,code:data.code||null};$('mpRoomInfo').textContent=mpRoom.private?'Current lobby: Private room '+mpRoom.code+' · '+data.count+' player(s)':'Current lobby: Public';$('mpRoomCodeBox').style.display=mpRoom.private?'block':'none';$('mpRoomCode').textContent=mpRoom.code||'------';mpNotice(mpRoom.private?'Joined private room '+mpRoom.code+'.':'Joined the public lobby.');mpSyncProfile();});
-  mpSocket.on('players:update',players=>{mpPlayers=Array.isArray(players)?players:[];mpRenderPlayers();});
-  mpSocket.on('mp:ready',()=>mpSyncProfile());
-  mpSocket.on('mp:error',data=>mpNotice(data&&data.message||'Multiplayer action failed.','bad'));
-  mpSocket.on('pvp:notice',data=>mpNotice(data&&data.message||'PvP update.'));
-  mpSocket.on('trade:notice',data=>mpNotice(data&&data.message||'Trade update.'));
-  mpSocket.on('coop:update',data=>{mpBoss=data&&data.boss||null;mpRenderBoss(data&&data.message);if(data&&data.boss&&data.myTeam)mpApplyArenaState(data,'coop');});
-  mpSocket.on('coop:finished',data=>{
-    mpBoss=null;if(B&&B.mpBattle&&B.mpType==='coop'){B.over=true;B.busy=true;const won=!!(data&&data.won);showResult(won?'Co-op Victory! 🏆':'Raid failed 😵','<div class="line">'+mpEsc(data&&data.message||'Co-op battle finished.')+'</div>',()=>closeBattle(false),null);}
-    $('mpCoopStatus').textContent=(data&&data.message)||'Co-op raid finished.';mpRenderBoss();
-  });
-  mpSocket.on('coop:reward',data=>{
-    const coins=Math.max(0,Math.floor(+data.coins||0)),xp=Math.max(0,Math.floor(+data.xp||0));state.coins+=coins;
-    const team=activeTeamPets();team.forEach(p=>addXp(p,Math.max(1,Math.floor(xp/Math.max(1,team.length)))));
-    save();updateHUD();mpSyncProfile();mpNotice('Co-op reward: +'+coins.toLocaleString()+' coins and '+xp+' team XP!');
-  });
-  mpSocket.on('pvp:incoming',data=>{mpIncomingPvp=data;mpRenderPvpPrompt();});
-  mpSocket.on('pvp:started',data=>{mpDuel={id:data.duelId};mpStartArenaBattle(data,'pvp');});
-  mpSocket.on('pvp:update',data=>{mpDuel=data;mpApplyArenaState(data,'pvp');});
-  mpSocket.on('pvp:finished',data=>{
-    mpDuel=null;const coins=Math.max(0,Math.floor(+((data||{}).coins)||0));if(coins){state.coins+=coins;save();updateHUD();}
-    if(B&&B.mpBattle&&B.mpType==='pvp'){B.over=true;B.busy=true;showResult(data&&data.won?'PvP Victory! 🏆':'PvP Finished', '<div class="line">'+mpEsc(data&&data.message||'Duel finished.')+'</div>'+(coins?'<div class="line">🪙 +'+coins.toLocaleString()+'</div>':''),()=>closeBattle(false),null);}
-    $('mpPvpStatus').textContent=(data&&data.message)||'Duel finished.';mpSyncProfile();
-  });
-  mpSocket.on('trade:incoming',data=>{mpIncomingTrade=data;mpShowTradeInvite();});
-  mpSocket.on('trade:started',data=>{mpTrade={id:data.id,partnerName:data.partnerName||'Player'};mpIncomingTrade=null;$('mpTradeOpenBtn').disabled=false;$('mpTradeStatus').textContent='Trade started with '+mpTrade.partnerName+'.';mpOpenTradeWindow();mpPopulateTradeEditor();});
-  mpSocket.on('trade:state',data=>mpRenderTradeState(data));
-  mpSocket.on('trade:complete',data=>{mpApplyTrade(data||{});mpTrade=null;$('mpTradeOpenBtn').disabled=true;mpCloseTradeWindow();$('mpTradeStatus').textContent='Trade completed safely!';mpSyncProfile();toast('Trade complete! Pets and currency exchanged.');});
-  mpSocket.on('trade:cancelled',data=>{mpTrade=null;mpIncomingTrade=null;$('mpTradeOpenBtn').disabled=true;$('tradeInviteToast').style.display='none';mpCloseTradeWindow();$('mpTradeStatus').textContent=(data&&data.message)||'Trade cancelled.';});
+  if(mpSocket&&mpSocket.connected){mpSocket.emit('player:rename',{name});mpSyncProfile();mpSetStatus('Connected as '+name+'.','good');return;}
+  if(!mpSocket){
+    mpSocket=window.io({transports:['websocket','polling'],timeout:10000,reconnection:true});
+    mpSocket.on('connect',()=>{
+      const liveIdentity=mpIdentity(),liveName=($('mpName').value||liveIdentity.name).trim().slice(0,18)||liveIdentity.name;
+      liveIdentity.name=liveName;try{localStorage.setItem(MP_ID_KEY,JSON.stringify(liveIdentity));}catch(e){}
+      mpConnected=true;mpSetStatus('Connected as '+liveName+'.','good');
+      mpSocket.emit('player:hello',{name:liveName,clientId:liveIdentity.id});
+    });
+    mpSocket.on('disconnect',()=>{
+      mpConnected=false;mpPlayers=[];mpBoss=null;mpDuel=null;mpIncomingPvp=null;mpIncomingTrade=null;mpTrade=null;
+      if($('mpPvpLeaveBtn'))$('mpPvpLeaveBtn').style.display='none';
+      if(B&&B.mpBattle)closeBattle(false);
+      if($('tradeInviteToast'))$('tradeInviteToast').style.display='none';
+      if($('mpTradeOpenBtn'))$('mpTradeOpenBtn').disabled=true;
+      mpCloseTradeWindow();mpRenderPvpPrompt();mpRenderPlayers();mpRenderBoss();
+      mpSetStatus('Disconnected. Reconnecting… Your previous lobby will be restored when the connection returns.','bad');
+    });
+    mpSocket.on('connect_error',()=>{mpConnected=false;mpSetStatus('Could not connect. Check the Render deployment and internet connection.','bad');});
+    mpSocket.on('room:joined',data=>{
+      mpRoom={private:!!data.private,code:data.code||null};
+      $('mpRoomInfo').textContent=mpRoom.private?'Current lobby: Private room '+mpRoom.code+' · '+data.count+' player(s)':'Current lobby: Public';
+      $('mpRoomCodeBox').style.display=mpRoom.private?'block':'none';$('mpRoomCode').textContent=mpRoom.code||'------';
+      mpNotice(mpRoom.private?'Joined private room '+mpRoom.code+'.':'Joined the public lobby.');mpSyncProfile();
+    });
+    mpSocket.on('players:update',players=>{
+      mpPlayers=Array.isArray(players)?players:[];mpRenderPlayers();
+      if(mpRoom.private)$('mpRoomInfo').textContent='Current lobby: Private room '+mpRoom.code+' · '+mpPlayers.length+' player(s)';
+      else $('mpRoomInfo').textContent='Current lobby: Public · '+mpPlayers.length+' player(s)';
+    });
+    mpSocket.on('mp:ready',()=>mpSyncProfile());
+    mpSocket.on('mp:error',data=>{
+      const message=data&&data.message||'Multiplayer action failed.';mpNotice(message,'bad');
+      // A rejected offer must not leave its Lock button permanently disabled.
+      if(mpTrade&&$('tradeLockOffer')&&$('tradeLockOffer').style.display!=='none'){
+        $('tradeLockOffer').disabled=false;$('tradeReviewStatus').textContent=message;
+      }
+      if(B&&B.mpBattle&&!B.over){B.busy=!B.mpTurn;refreshButtons();}
+    });
+    mpSocket.on('pvp:notice',data=>mpNotice(data&&data.message||'PvP update.'));
+    mpSocket.on('pvp:cancelled',data=>{
+      if(mpIncomingPvp&&(!data||!data.id||mpIncomingPvp.id===data.id)){mpIncomingPvp=null;mpRenderPvpPrompt();}
+      mpNotice(data&&data.message||'PvP challenge cancelled.','bad');
+    });
+    mpSocket.on('trade:notice',data=>mpNotice(data&&data.message||'Trade update.'));
+    mpSocket.on('coop:update',data=>{
+      mpBoss=data&&data.boss||null;mpRenderBoss(data&&data.message);
+      if(data&&data.boss&&Array.isArray(data.myTeam)&&data.myTeam.length)mpApplyArenaState(data,'coop');
+      else if(B&&B.mpBattle&&B.mpType==='coop'&&!B.over)closeBattle(false);
+    });
+    mpSocket.on('coop:finished',data=>{
+      mpBoss=null;if(B&&B.mpBattle&&B.mpType==='coop'){B.over=true;B.busy=true;const won=!!(data&&data.won);showResult(won?'Co-op Victory! 🏆':'Raid failed 😵','<div class="line">'+mpEsc(data&&data.message||'Co-op battle finished.')+'</div>',()=>closeBattle(false),null);}
+      $('mpCoopStatus').textContent=(data&&data.message)||'Co-op raid finished.';mpRenderBoss();
+    });
+    mpSocket.on('coop:reward',data=>{
+      const coins=Math.max(0,Math.floor(+data.coins||0)),xp=Math.max(0,Math.floor(+data.xp||0));state.coins+=coins;
+      const team=activeTeamPets();team.forEach(p=>addXp(p,Math.max(1,Math.floor(xp/Math.max(1,team.length)))));
+      save();updateHUD();mpSyncProfile();mpNotice('Co-op reward: +'+coins.toLocaleString()+' coins and '+xp+' team XP!');
+    });
+    mpSocket.on('pvp:incoming',data=>{mpIncomingPvp=data;mpRenderPvpPrompt();});
+    mpSocket.on('pvp:started',data=>{mpDuel={id:data.duelId};$('mpPvpLeaveBtn').style.display='block';mpStartArenaBattle(data,'pvp');});
+    mpSocket.on('pvp:update',data=>{mpDuel=data;mpApplyArenaState(data,'pvp');});
+    mpSocket.on('pvp:finished',data=>{
+      mpDuel=null;$('mpPvpLeaveBtn').style.display='none';const coins=Math.max(0,Math.floor(+((data||{}).coins)||0));if(coins){state.coins+=coins;save();updateHUD();}
+      if(B&&B.mpBattle&&B.mpType==='pvp'){B.over=true;B.busy=true;showResult(data&&data.won?'PvP Victory! 🏆':'PvP Finished', '<div class="line">'+mpEsc(data&&data.message||'Duel finished.')+'</div>'+(coins?'<div class="line">🪙 +'+coins.toLocaleString()+'</div>':''),()=>closeBattle(false),null);}
+      $('mpPvpStatus').textContent=(data&&data.message)||'Duel finished.';mpSyncProfile();
+    });
+    mpSocket.on('trade:incoming',data=>{mpIncomingTrade=data;mpShowTradeInvite();});
+    mpSocket.on('trade:started',data=>{mpTrade={id:data.id,partnerName:data.partnerName||'Player'};mpIncomingTrade=null;$('mpTradeOpenBtn').disabled=false;$('mpTradeStatus').textContent='Trade started with '+mpTrade.partnerName+'.';mpOpenTradeWindow();mpPopulateTradeEditor();});
+    mpSocket.on('trade:state',data=>mpRenderTradeState(data));
+    mpSocket.on('trade:complete',data=>{mpApplyTrade(data||{});mpTrade=null;$('mpTradeOpenBtn').disabled=true;mpCloseTradeWindow();$('mpTradeStatus').textContent='Trade completed safely!';mpSyncProfile();toast('Trade complete! Pets and currency exchanged.');});
+    mpSocket.on('trade:cancelled',data=>{mpTrade=null;mpIncomingTrade=null;$('mpTradeOpenBtn').disabled=true;$('tradeInviteToast').style.display='none';mpCloseTradeWindow();$('mpTradeStatus').textContent=(data&&data.message)||'Trade cancelled.';});
+  }
+  mpSetStatus('Connecting to the multiplayer server…');
+  // Reuse the existing Socket.IO client while its automatic reconnect is active.
+  if(mpSocket&&!mpSocket.connected&&!mpSocket.active)mpSocket.connect();
 }
 function mpEsc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function mpRenderPlayers(){
@@ -3307,7 +3388,7 @@ function mpRenderPlayers(){
   $('mpPlayers').querySelectorAll('[data-mp-trade]').forEach(b=>b.onclick=()=>{mpSyncProfile();mpSocket&&mpSocket.emit('trade:invite',{targetId:b.dataset.mpTrade});});
 }
 function mpRenderBoss(message){
-  const canStart=mpPlayers.length>=2;
+  const canStart=mpPlayers.filter(p=>p.pet).length>=2;
   if(!mpBoss){$('mpCoopStatus').textContent=message||'No co-op boss active. Invite a friend, then summon the boss.';$('mpBossBar').style.width='0%';$('mpBossHp').textContent='Boss HP: —';$('mpStartBossBtn').disabled=!canStart;return;}
   const ratio=Math.max(0,Math.min(1,mpBoss.hp/mpBoss.maxHp));$('mpCoopStatus').textContent='🦖 '+mpBoss.name+' · '+mpBoss.players+' players · Round '+(mpBoss.round||1);$('mpBossBar').style.width=(ratio*100)+'%';$('mpBossHp').textContent='Boss HP: '+Math.ceil(mpBoss.hp).toLocaleString()+' / '+mpBoss.maxHp.toLocaleString();$('mpStartBossBtn').disabled=true;if(message)toast(message);
 }
@@ -3319,14 +3400,14 @@ function mpRenderPvpPrompt(){
 }
 function mpFighterFromData(p,side){
   const species=SPECIES[p.species]?p.species:'bunny',sp=SPECIES[species];
-  const pet={id:p.id||0,species,level:clamp(+p.level||1,1,MAX_LEVEL),xp:0,elite:!!p.elite,evolved:!!p.evolved,iv:{hp:1,atk:1,def:1,spd:1}};
+  const pet={id:p.id||0,species,level:clamp(+p.level||1,1,MAX_LEVEL),xp:0,elite:!!p.elite,evolved:!!p.evolved,enchant:p.enchant?{type:p.enchant.id}:null,ability:p.ability||null,iv:{hp:1,atk:1,def:1,spd:1}};
   const max=Math.max(1,+p.maxHp||100);
   const hpValue=p.hp===undefined?max:clamp(+p.hp||0,0,max);
-  return {pet,side,name:mpEsc(p.name||sp.name),level:pet.level,rarity:p.rarity||sp.rarity,max,hp:hpValue,atk:Math.max(1,+p.atk||20),def:Math.max(0,+p.def||5),spd:Math.max(1,+p.spd||10),cd:Math.max(0,+p.cd||0),stunned:false,elite:!!p.elite};
+  return {pet,side,name:mpEsc(p.name||sp.name),level:pet.level,rarity:p.rarity||sp.rarity,max,hp:hpValue,atk:Math.max(1,+p.atk||20),def:Math.max(0,+p.def||5),spd:Math.max(1,+p.spd||10),cd:Math.max(0,+p.cd||0),powerCd:Math.max(0,+p.powerCd||0),abilityCd:Math.max(0,+p.abilityCd||0),stunned:!!p.stunned,stunTurns:Math.max(0,+p.stunTurns||0),defBreakTurns:Math.max(0,+p.defBreakTurns||0),defBreakPct:Math.max(0,+p.defBreakPct||0),signatureBuffTurns:Math.max(0,+p.signatureBuffTurns||0),signatureBuffType:p.signatureBuffType||null,berserkerTurns:Math.max(0,+p.berserkerTurns||0),overloadMeter:Math.max(0,+p.overloadMeter||0),overloadTurns:Math.max(0,+p.overloadTurns||0),barrierTurns:Math.max(0,+p.barrierTurns||0),elite:!!p.elite,base:{max:(p.base&&(+p.base.maxHp||+p.base.max))||max,atk:(p.base&&+p.base.atk)||Math.max(1,+p.atk||20),def:(p.base&&+p.base.def)||Math.max(0,+p.def||5),spd:(p.base&&+p.base.spd)||Math.max(1,+p.spd||10)}};
 }
 function mpStartArenaBattle(data,type){
   if(B&&!B.mpBattle)closeBattle(false);closeOverlay('multiplayer');
-  mpCreateArenaState(data,type,true);
+  mpCreateArenaState(data,type,false);
 }
 function mpCreateArenaState(data,type,preserve=false){
   if(!preserve&&type==='coop')closeOverlay('multiplayer');
@@ -3336,9 +3417,13 @@ function mpCreateArenaState(data,type,preserve=false){
   if(!party.length||!enemies.length)return;
   const old=preserve&&B&&B.mpBattle?B:null;
   const pi=clamp(+data.myActiveIndex||0,0,party.length-1),ei=clamp(type==='coop'?0:(+data.enemyActiveIndex||0),0,enemies.length-1);
-  party[pi].cd=+data.mySpecialCooldown||0;
+  party[pi].cd=+data.mySpecialCooldown||party[pi].cd||0;
+  party[pi].powerCd=+data.myPowerCooldown||party[pi].powerCd||0;
+  party[pi].abilityCd=+data.myAbilityCooldown||party[pi].abilityCd||0;
+  const makeShadow=(raw,side)=>raw&&raw.hp>0?{pet:{species:'chronoshade',elite:false,evolved:false},side,name:raw.name||'Shadow Copy',level:raw.level||1,max:raw.maxHp,hp:raw.hp,atk:raw.atk,def:raw.def,spd:raw.spd,shadowTurns:raw.turns||0}:null;
   B={id:old?old.id:++battleSeq,party,partyIndex:pi,p:party[pi],enemies,targetIndex:ei,e:enemies[ei],wild:null,isTriple:enemies.length>1,boss:null,difficulty:1,busy:!data.yourTurn,over:false,
-    mpBattle:true,mpType:type,mpDuelId:data.duelId||null,mpTurn:!!data.yourTurn,anim:old?old.anim:{},floats:old?old.floats:[],fx:old?old.fx:[],log:old?old.log:[],enter:old?old.enter:performance.now(),catchAnim:null};
+    mpBattle:true,mpType:type,mpDuelId:data.duelId||null,mpTurn:!!data.yourTurn,anim:old?old.anim:{},floats:old?old.floats:[],fx:old?old.fx:[],log:old?old.log:[],enter:old?old.enter:performance.now(),catchAnim:null,
+    shadowClone:makeShadow(data.myShadow,'clone'),enemyShadow:makeShadow(data.enemyShadow,'enemyClone'),timeLockVisual:Math.max(0,+data.enemyTeamStunTurns||0,+data.myTeamStunTurns||0),timeLockSide:(+data.myTeamStunTurns||0)>0?'player':((+data.enemyTeamStunTurns||0)>0?'enemy':null)};
   $('bResult').classList.remove('show');$('bCatch').style.display='none';$('bRun').style.display='none';$('bSwitch').style.display=party.length>1?'flex':'none';
   if(!isOpen('battle'))openOverlay('battle');sizeBattleCanvas();
   if(!preserve){$('blog').innerHTML='';addLog(type==='pvp'?'⚔️ PvP ARENA! Your team versus your opponent.':'👑 CO-OP RAID! Work together and take turns against the boss.');}
@@ -3351,15 +3436,31 @@ function mpAnimateArenaAction(action,type){
   if(!B||!action)return;
   if(type==='pvp'&&action.attackerId){
     const actorMe=action.attackerId===mpSocket.id;
-    if(action.type==='switch'){addLog(action.message||'A teammate switched in.');return;}
-    const aSide=(actorMe?'p':'e')+(action.attackerIndex||0),tSide=(actorMe?'e':'p')+(action.targetIndex||0);
-    B.anim[aSide]={type:'lunge',start:performance.now(),dur:400};B.anim[tSide]={type:'hurt',start:performance.now(),dur:420};
-    if(action.damage)addFloat(tSide,'-'+action.damage,action.crit?'#ffd43b':'#fff',!!action.crit);
+    if(action.type==='switch'){
+      addLog(action.message||'A teammate switched in.');
+      if(action.shadowHit){const hitSide=(actorMe?'e':'p')+(action.shadowHit.targetIndex||0);B.anim[actorMe?'clone':'enemyClone']={type:'lunge',start:performance.now(),dur:420};B.anim[hitSide]={type:'hurt',start:performance.now(),dur:420};addFloat(hitSide,'-'+action.shadowHit.damage,action.shadowHit.crit?'#fde68a':'#c4b5fd',true);}
+      return;
+    }
+    if(action.powerKey)showAbilityVisual(action.powerKey,actorMe?'p':'e0');
+    if(action.abilityKey)showAbilityVisual(action.abilityKey,actorMe?'p':'e0');
+    let aSide=action.attackerIsShadow?(actorMe?'clone':'enemyClone'):(actorMe?'p':'e')+(action.attackerIndex||0);
+    let tSide=action.targetIsShadow?(actorMe?'enemyClone':'clone'):(actorMe?'e':'p')+(action.targetIndex||0);
+    const supportOnly=(action.type==='ability'&&['forcefield','rebirth','restoration','berserker','thunder'].includes(action.abilityKey))||(action.type==='power'&&['voidAegis','timeLockClone'].includes(action.powerKey));
+    B.anim[aSide]={type:'lunge',start:performance.now(),dur:420};if(!supportOnly)B.anim[tSide]={type:'hurt',start:performance.now(),dur:440};
+    if(action.damage&&!action.extraHits)addFloat(tSide,action.blocked?'BLOCKED!':'-'+action.damage,action.blocked?'#67e8f9':(action.crit?'#ffd43b':'#fff'),!!action.crit||!!action.blocked);
+    (action.extraHits||[]).forEach(hit=>{const hitSide=(actorMe?'e':'p')+(hit.targetIndex||0);if(hit.damage>0)B.anim[hitSide]={type:'hurt',start:performance.now(),dur:420};addFloat(hitSide,hit.blocked?'BLOCKED!':'-'+hit.damage,hit.blocked?'#67e8f9':(hit.crit?'#fde68a':'#c4b5fd'),true);});
+    if(action.shadowHit){const hitSide=(actorMe?'e':'p')+(action.shadowHit.targetIndex||0);B.anim[actorMe?'clone':'enemyClone']={type:'lunge',start:performance.now(),dur:420};B.anim[hitSide]={type:'hurt',start:performance.now(),dur:420};addFloat(hitSide,'-'+action.shadowHit.damage,action.shadowHit.crit?'#fde68a':'#c4b5fd',true);}
+    if(action.targetIsShadow)addFloat(tSide,action.blocked?'BLOCKED!':'-'+action.damage,action.blocked?'#67e8f9':(action.crit?'#ffd43b':'#fff'),!!action.crit||!!action.blocked);
+    (action.extraHeals||[]).forEach(h=>addFloat((actorMe?'p':'e')+h.targetIndex,'+'+h.heal,'#4ade80',true));
+    if(action.reborn)addFloat((actorMe?'p':'e')+action.reborn.targetIndex,'REBIRTH!','#fde68a',true);
+    if(action.heal)addFloat(actorMe?'p'+(action.attackerIndex||0):'e'+(action.attackerIndex||0),'+'+action.heal,'#4ade80',false);
     if(action.crit)addLog('Critical hit!');
+    if(action.skippedPlayerId)addLog(action.skipReason==='Time Lock'?'⏳ '+(action.stunRemaining||0)+' Time Lock turns remain!':'⚡ Your opponent was stunned and lost their turn!');
   }else if(type==='coop'){
-    if(action.type==='switch'){addLog(action.message||'A teammate switched in.');return;}
-    if(action.actorId===mpSocket.id){B.anim['p'+(action.attackerIndex||0)]={type:'lunge',start:performance.now(),dur:400};B.anim.e0={type:'hurt',start:performance.now(),dur:420};if(action.damage)addFloat('e0','-'+action.damage,action.crit?'#ffd43b':'#fff',!!action.crit);}
+    if(action.type==='switch')addLog(action.message||'A teammate switched in.');
+    else if(action.actorId===mpSocket.id){B.anim['p'+(action.attackerIndex||0)]={type:'lunge',start:performance.now(),dur:400};B.anim.e0={type:'hurt',start:performance.now(),dur:420};if(action.damage)addFloat('e0','-'+action.damage,action.crit?'#ffd43b':'#fff',!!action.crit);}
     else if(action.damage){B.anim.e0={type:'hurt',start:performance.now(),dur:420};addFloat('e0','-'+action.damage,action.crit?'#ffd43b':'#fff',!!action.crit);addLog((action.actorName||'A teammate')+' dealt '+action.damage+' damage to the boss.');}
+    // A switch can end the round too, so still play the boss's team-hit animation.
     (action.bossRoundHits||[]).filter(h=>h.playerId===mpSocket.id).forEach(h=>{B.anim['p'+h.petIndex]={type:'hurt',start:performance.now(),dur:420};addFloat('p'+h.petIndex,'-'+h.damage,'#fca5a5',false);});
   }
 }
@@ -3377,7 +3478,7 @@ function mpBattleAct(kind){
   let move=kind;
   if(move==='run'){if(B.mpType==='pvp')mpSocket.emit('pvp:leave',{duelId:B.mpDuelId});else mpSocket.emit('coop:leave');closeBattle(false);return;}
   if(B.busy)return;
-  if(!['attack','special','switch'].includes(move))return;
+  if(!['attack','special','power','ability','switch'].includes(move))return;
   let targetIndex=B.targetIndex||0;
   if(move==='switch'){
     const current=B.partyIndex||0;let next=-1;
@@ -3385,6 +3486,7 @@ function mpBattleAct(kind){
     if(next<0||next===current){toast('No other living teammate!');return;}targetIndex=next;
   }
   if(move==='special'&&B.p.cd>0){toast('Special skill is recharging.');return;}
+  if(move==='power'&&B.p.powerCd>0){toast('Signature power is recharging.');return;}
   B.busy=true;refreshButtons();sfx('click');
   if(B.mpType==='pvp')mpSocket.emit('pvp:action',{duelId:B.mpDuelId,move,targetIndex});
   else mpSocket.emit('coop:action',{move,targetIndex});
@@ -3425,7 +3527,7 @@ $('mpCreateRoomBtn').onclick=()=>mpSocket&&mpSocket.connected?mpSocket.emit('roo
 $('mpJoinRoomBtn').onclick=()=>{const code=$('mpJoinCode').value.trim().toUpperCase();if(code.length!==6){mpSetStatus('Enter the 6-character room code.','bad');return;}if(mpSocket&&mpSocket.connected)mpSocket.emit('room:join',{code});else mpSetStatus('Connect first.','bad');};
 $('mpStartBossBtn').onclick=()=>{mpSyncProfile();mpSocket&&mpSocket.emit('coop:start');};
 $('mpBossRefreshBtn').onclick=()=>mpSocket&&mpSocket.emit('coop:state');
-$('mpPvpLeaveBtn').onclick=()=>{if(mpDuel&&mpSocket)mpSocket.emit('pvp:leave',{duelId:mpDuel.duelId||mpDuel.id});mpDuel=null;};
+$('mpPvpLeaveBtn').onclick=()=>{if(mpDuel&&mpSocket)mpSocket.emit('pvp:leave',{duelId:mpDuel.duelId||mpDuel.id});mpDuel=null;$('mpPvpLeaveBtn').style.display='none';};
 $('mpTradeOpenBtn').onclick=()=>mpOpenTradeWindow();
 $('tradeInviteAccept').onclick=()=>{if(mpIncomingTrade&&mpSocket)mpSocket.emit('trade:respond',{id:mpIncomingTrade.id,accept:true});$('tradeInviteToast').style.display='none';};
 $('tradeInviteDecline').onclick=()=>{if(mpIncomingTrade&&mpSocket)mpSocket.emit('trade:respond',{id:mpIncomingTrade.id,accept:false});mpIncomingTrade=null;$('tradeInviteToast').style.display='none';};
@@ -3435,6 +3537,7 @@ $('tradeLockOffer').onclick=()=>{
   if(petIds.length>6){toast('You can offer up to 6 pets.');return;}
   const coins=Math.max(0,Math.floor(+$('tradeCoins').value||0)),gems=Math.max(0,Math.floor(+$('tradeGems').value||0));
   if(coins>state.coins||gems>state.gems){toast('You do not have enough coins or gems.');return;}
+  if(!petIds.length&&!coins&&!gems){toast('Offer at least one pet, coin, or gem.');return;}
   mpSyncProfile();mpSocket.emit('trade:offer',{id:mpTrade.id,petIds,coins,gems});$('tradeLockOffer').disabled=true;$('tradeReviewStatus').textContent='Offer sent. Waiting for the other player to lock their offer.';
 };
 $('tradeConfirmOffer').onclick=()=>{if(mpTrade&&mpSocket){mpSocket.emit('trade:confirm',{id:mpTrade.id});$('tradeConfirmOffer').disabled=true;$('tradeReviewStatus').textContent='Your confirmation is recorded. Waiting for your partner.';}};
@@ -3553,5 +3656,10 @@ initProgressionExpansion();
 
 })();
 </script>
+
+<script id="marketplaceLogic">
+(()=>{const ranges={common:{g:[1,10],c:[100,1000]},uncommon:{g:[1,10],c:[100,1000]},rare:{g:[5,20],c:[500,2000]},epic:{g:[50,100],c:[5000,10000]},legendary:{g:[100,200],c:[10000,20000]},mythic:{g:[200,500],c:[20000,50000]},goldy:{g:[900,1200],c:[90000,120000]},emerald:{g:[1300,1600],c:[130000,160000]},celestial:{g:[1700,2000],c:[170000,200000]},ultimate:{g:[7000,10000],c:[700000,1000000]},secret:{g:[90000,160000],c:[9000000,16000000]}};const order=['common','uncommon','rare','epic','legendary','mythic','goldy','emerald','celestial','ultimate','secret'];let mode='buy',filter='all',sort='rarity',search='';const $=id=>document.getElementById(id);const rand=a=>Math.floor(Math.random()*(a[1]-a[0]+1))+a[0];const price=r=>({g:rand(ranges[r].g),c:rand(ranges[r].c)});function rarityName(r){return RARITY[r]?.name||r}function filters(){ $('marketFilters').innerHTML='';['all',...order].forEach(r=>{let b=document.createElement('button');b.className='market-filter '+(filter===r?'active':'');b.textContent=r==='all'?'All':rarityName(r);b.onclick=()=>{filter=r;render()};$('marketFilters').appendChild(b)})}function render(){filters();let list=mode==='buy'?Object.entries(SPECIES).map(([id,sp])=>({id,sp})):state.pets.map(p=>({id:p.id,p,sp:SPECIES[p.species]}));list=list.filter(x=>(filter==='all'||x.sp.rarity===filter)&&((x.sp.name+' '+rarityName(x.sp.rarity)).toLowerCase().includes(search)));if(sort==='rarity')list.sort((a,b)=>order.indexOf(b.sp.rarity)-order.indexOf(a.sp.rarity));if(sort==='rarityAsc')list.sort((a,b)=>order.indexOf(a.sp.rarity)-order.indexOf(b.sp.rarity));if(sort==='high'||sort==='low')list.sort((a,b)=>{let av=price(ranges[a.sp.rarity]).c,bv=price(ranges[b.sp.rarity]).c;return sort==='high'?bv-av:av-bv});$('marketGrid').innerHTML='';list.forEach(x=>{let v=price(x.sp.rarity),card=document.createElement('div');card.className='market-card';card.innerHTML='<div class="market-emoji">'+x.sp.emoji+'</div><b>'+x.sp.name+'</b><small>'+rarityName(x.sp.rarity)+(x.p?' · Lv '+x.p.level:' · Lv 1')+'</small><div class="market-price">💎 '+v.g.toLocaleString()+'<br>🪙 '+v.c.toLocaleString()+'</div><button class="btn '+(mode==='buy'?'green':'red')+'">'+(mode==='buy'?'Buy Pet':'Sell Pet')+'</button>';card.querySelector('button').onclick=()=>{if(mode==='buy'){if(state.coins<v.c||state.gems<v.g){$('marketStatus').textContent='Not enough coins and gems for this listing!';return;}state.coins-=v.c;state.gems-=v.g;let pet={id:state.nextId++,species:x.id,level:1,xp:0,elite:false,evolved:false,enchant:null,ability:null,iv:{hp:1,atk:1,def:1,spd:1}};state.pets.push(pet);state.discovered=state.discovered||[];if(!state.discovered.includes(x.id))state.discovered.push(x.id);save();updateHUD();$('marketStatus').textContent='Bought '+x.sp.name+'!';}else{if(x.p.id===state.equipped){$('marketStatus').textContent='You cannot sell your equipped pet!';return;}state.pets=state.pets.filter(p=>p.id!==x.p.id);state.teamIds=(state.teamIds||[]).filter(id=>id!==x.p.id);state.coins+=v.c;state.gems+=v.g;save();updateHUD();$('marketStatus').textContent='Sold '+x.sp.name+' for '+v.c.toLocaleString()+' coins and '+v.g.toLocaleString()+' gems!';render();}};$('marketGrid').appendChild(card)});if(!list.length)$('marketGrid').innerHTML='<p>No pets match your search/filter.</p>'}function open(){mode='buy';filter='all';search='';$('marketSearch').value='';$('marketStatus').textContent='';$('marketBuyTab').style.opacity='1';$('marketSellTab').style.opacity='.75';render();openOverlay('marketOverlay');sfx('click')} $('btnMarketplace').onclick=open;$('marketBuyTab').onclick=()=>{mode='buy';$('marketBuyTab').style.opacity='1';$('marketSellTab').style.opacity='.75';render()};$('marketSellTab').onclick=()=>{mode='sell';$('marketBuyTab').style.opacity='.75';$('marketSellTab').style.opacity='1';render()};$('marketSearch').oninput=e=>{search=e.target.value.toLowerCase();render()};document.querySelectorAll('[data-market-sort]').forEach(b=>b.onclick=()=>{sort=b.dataset.marketSort;render()});})();
+</script>
+
 </body>
 </html>
