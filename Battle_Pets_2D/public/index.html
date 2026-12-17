@@ -575,9 +575,12 @@ select.mp-input,select.mp-select{appearance:none;background-image:linear-gradien
     <div class="sh-body">
       <div class="elite-panel">
         <div style="font-size:14px;color:#475569">Choose your challenge</div>
-        <div class="elite-slider"><input id="eliteDifficultySlider" type="range" min="1" max="100" step="1" value="1"><div class="elite-number" id="eliteDifficultyNumber">1x</div></div>
+        <div class="elite-slider"><input id="eliteDifficultySlider" type="range" min="1" max="1000" step="1" value="1"><div class="elite-number" id="eliteDifficultyNumber">1x</div></div>
+        <label style="display:flex;gap:8px;align-items:center;justify-content:center;margin:10px 0;font-weight:900">Custom Elite+ multiplier <input id="eliteDifficultyCustom" type="number" min="1" max="10000" step="1" value="1" style="width:110px;padding:8px;border:2px solid #a5b4fc;border-radius:10px;font:inherit;text-align:center"></label>
+        <button class="btn purple" id="eliteDifficultyApply" type="button">Apply Custom Difficulty</button>
+        <div class="hint" style="text-align:center">Slider: 1×–1,000× · Manual custom: up to 10,000×</div>
         <div id="eliteDifficultyInfo" style="font-weight:900;text-align:center;color:#334155">Normal difficulty · 1x battle coins</div>
-        <p class="hint" style="margin-top:8px">Higher multipliers make wild pets stronger and increase battle coin rewards. Difficulty affects battles, not egg odds.</p>
+        <p class="hint" style="margin-top:8px">Higher multipliers make wild pets stronger and increase battle coin rewards. Custom Elite+ lets you enter up to 10,000x. Rarity restrictions follow the existing 100x+ tier rules. Difficulty affects battles, not egg odds.</p>
       </div>
       <div class="elite-cutoffs">
         <span><b>5x</b> · No Common</span><span><b>10x</b> · No Uncommon</span>
@@ -1247,7 +1250,7 @@ function loadState(){
 function save(){ try{ localStorage.setItem(SAVE_KEY, JSON.stringify(state)); }catch(e){} try{if(mpSocket&&mpSocket.connected)mpSyncProfile();}catch(_){} }
 function ensureEliteSystems(){
   if(!state.elitePlus||typeof state.elitePlus!=='object')state.elitePlus={level:1};
-  state.elitePlus.level=clamp(Math.floor(+state.elitePlus.level||1),1,100);
+  state.elitePlus.level=clamp(Math.floor(+state.elitePlus.level||1),1,10000);
   if(!state.eliteTrials||typeof state.eliteTrials!=='object')state.eliteTrials={godlySummoned:false,godlyDefeated:false,streak10x:0,claimed:[],tokens:0};
   const t=state.eliteTrials;
   t.godlySummoned=!!t.godlySummoned;
@@ -1259,22 +1262,23 @@ function eliteDifficulty(){ensureEliteSystems();return state.elitePlus.level;}
 function minimumWildRarity(level){return level>=100?8:level>=80?7:level>=60?6:level>=50?5:level>=30?4:level>=20?3:level>=10?2:level>=5?1:0;}
 function rarityFloorLabel(level){const floor=RARITY_ORDER[minimumWildRarity(level)];return minimumWildRarity(level)===0?'All rarities': 'No '+RARITY[RARITY_ORDER[minimumWildRarity(level)-1]].name+' or lower';}
 function scaleEnemyForElitePlus(enemy,level){
-  const x=clamp(+level||1,1,100);if(x<=1)return;
-  const hpScale=1+(x-1)*0.12, atkScale=1+(x-1)*0.075, defScale=1+(x-1)*0.07;
+  const x=clamp(+level||1,1,10000);if(x<=1)return;
+  // Custom Elite+ grows smoothly with multiplier and caps safely to avoid runaway numeric overflow.
+  const hpScale=Math.min(1+(x-1)*0.12,250000), atkScale=Math.min(1+(x-1)*0.075,150000), defScale=Math.min(1+(x-1)*0.07,140000);
   enemy.max=Math.round(enemy.max*hpScale);enemy.hp=enemy.max;enemy.atk=Math.round(enemy.atk*atkScale);enemy.def=Math.round(enemy.def*defScale);
   // Keep the combat baseline in sync so temporary buffs cannot erase Elite+ scaling.
   enemy.base={max:enemy.max,atk:enemy.atk,def:enemy.def,spd:enemy.spd};
 }
-function difficultyCoinBoost(level){return clamp(+level||1,1,100);}
+function difficultyCoinBoost(level){return clamp(+level||1,1,10000);}
 function updateEliteDifficultyUI(){
-  const x=eliteDifficulty(), slider=$('eliteDifficultySlider');
-  if(slider)slider.value=x;
+  const x=eliteDifficulty(), slider=$('eliteDifficultySlider'), custom=$('eliteDifficultyCustom');
+  if(slider)slider.value=Math.min(x,1000);if(custom)custom.value=x;
   if($('eliteDifficultyNumber'))$('eliteDifficultyNumber').textContent=x+'x';
   if($('eliteDifficultyInfo'))$('eliteDifficultyInfo').textContent=(x===1?'Normal difficulty': 'Elite+ difficulty')+' · '+x+'x battle coins · '+rarityFloorLabel(x);
   if($('eliteButtonLevel'))$('eliteButtonLevel').textContent=x+'x'+(x===1?' · Normal':' · Elite+');
 }
 function openElitePlus(){updateEliteDifficultyUI();openOverlay('elitePlus');sfx('click');}
-function setEliteDifficulty(value){state.elitePlus.level=clamp(Math.floor(+value||1),1,100);save();updateEliteDifficultyUI();}
+function setEliteDifficulty(value){state.elitePlus.level=clamp(Math.floor(+value||1),1,10000);save();updateEliteDifficultyUI();}
 function eliteQuestReady(id){
   const t=ensureEliteSystems(),c=t.claimed;
   if(id==='summon')return t.godlySummoned;
@@ -3810,8 +3814,10 @@ document.querySelectorAll('[data-guild-tab]').forEach(b=>b.onclick=()=>setGuildT
 setupAdminPanel();
 $('btnAdventure').onclick=openAdventure;
 $('btnElitePlus').onclick=openElitePlus;
-$('eliteDifficultySlider').oninput=e=>{const x=clamp(Math.floor(+e.target.value||1),1,100);state.elitePlus.level=x;updateEliteDifficultyUI();};
+$('eliteDifficultySlider').oninput=e=>{const x=clamp(Math.floor(+e.target.value||1),1,1000);state.elitePlus.level=x;updateEliteDifficultyUI();};
 $('eliteDifficultySlider').onchange=e=>setEliteDifficulty(e.target.value);
+$('eliteDifficultyApply').onclick=()=>setEliteDifficulty($('eliteDifficultyCustom').value);
+$('eliteDifficultyCustom').onkeydown=e=>{if(e.key==='Enter')setEliteDifficulty(e.target.value);};
 $('btnPets').onclick=openPets;
 $('petPanel').onclick=openPets;
 $('btnBattle').onclick=()=>{ if(!anyOverlayOpen()){ sfx('encounter'); startBattle(); } };
