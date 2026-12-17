@@ -490,6 +490,7 @@ select.mp-input,select.mp-select{appearance:none;background-image:linear-gradien
         <button class="game-tab active" data-guild-tab="guild">🏆 Guild</button>
         <button class="game-tab" data-guild-tab="quests">💎 Gem Quests</button>
         <button class="game-tab" data-guild-tab="abyssal">🌑 Void Rift</button>
+        <button class="game-tab" data-guild-tab="astral">✦ Astral Trial</button>
       </div>
       <div id="guildMainPanel">
 <p class="hint">Take on guild challenges, claim rewards, send pets on expeditions, and prove your team is Elite.</p>
@@ -527,6 +528,14 @@ select.mp-input,select.mp-select{appearance:none;background-image:linear-gradien
           <div id="voidTrialActivity"></div>
         </section>
         <div class="activity-muted">Void Guard: 2× the stronger of your highest-level pet or rarest pet. Void Lord: 3× that same benchmark. Bosses adapt to your collection whenever you enter.</div>
+      </div>
+      <div id="astralTrialPanel" style="display:none">
+        <section class="activity-card" style="border:3px solid #8b5cf6;background:linear-gradient(135deg,#090b2d,#172b58 48%,#3c1558);color:#f5efff">
+          <h3 style="color:#f0d6ff">✦ ASTRAL TRIAL · LEVEL 1,000 GATE</h3>
+          <p style="color:#dbeafe">Prove your win streak, conquer Elite+ 500×, and bring 1 billion coins. Pay the 1 billion coin entry fee once, then defeat three Eternal bosses.</p>
+          <div id="astralTrialActivity"></div>
+        </section>
+        <div class="activity-muted">Quick Battle ON: boss HP is 3,000,000 · 5,000,000 · 4,000,000. Quick Battle OFF: boss HP is divided by 8. Defeating all three permanently raises every pet's level cap to 1,000.</div>
       </div>
     </div>
   </div>
@@ -1035,12 +1044,13 @@ const EGGS = [
   {id:'diamond',name:'Diamond Egg',cost:10000,cur:'coins',style:'diamond',note:'Mythic: 10% · Godly: 9% · Emerald: 0.9% · Celestial: 0.09% · Ultimate: 0.009% · Secret: 0.0009%. Godly+ odds are 10x Golden Egg.',weights:{common:0,uncommon:2,rare:10,epic:30,legendary:38.0001,mythic:10,goldy:9,emerald:0.9,celestial:0.09,ultimate:0.009,secret:0.0009}},
   {id:'eternalFischer',name:'Eternal Fischer',cost:10000000,cur:'coins',style:'eternal',note:'99% Ultimate · 1% Eternal Dragon. Fixed odds — Luck Potions do not change these chances.',weights:{ultimate:99,eternal:1}}
 ];
-const POTION_IDS=['goldPotion','xpPotion','gemChancePotion','gemAmountPotion','damagePotion','luckPotion'];
-const POTION_UNTIL={goldPotion:'goldUntil',xpPotion:'xpUntil',gemChancePotion:'gemChanceUntil',gemAmountPotion:'gemAmountUntil',damagePotion:'damageUntil',luckPotion:'luckUntil'};
-const POTION_EFFECT={goldPotion:'2x coins',xpPotion:'2x battle XP',gemChancePotion:'4x chance to receive gems',gemAmountPotion:'4x gems received',damagePotion:'2x battle damage',luckPotion:'4x egg luck for Mythic and higher'};
+const POTION_IDS=['goldPotion','xpPotion','xpPotion10','gemChancePotion','gemAmountPotion','damagePotion','luckPotion'];
+const POTION_UNTIL={goldPotion:'goldUntil',xpPotion:'xpUntil',xpPotion10:'xp10Until',gemChancePotion:'gemChanceUntil',gemAmountPotion:'gemAmountUntil',damagePotion:'damageUntil',luckPotion:'luckUntil'};
+const POTION_EFFECT={goldPotion:'2x coins',xpPotion:'2x battle XP',xpPotion10:'10x battle XP',gemChancePotion:'4x chance to receive gems',gemAmountPotion:'4x gems received',damagePotion:'2x battle damage',luckPotion:'4x egg luck for Mythic and higher'};
 const GEARS = [
   {id:'goldPotion',name:'Gold Potion',icon:'🪙🧪',cost:10000,cur:'coins',desc:'A consumable potion. Use it for 10 minutes of 2x coins.'},
   {id:'xpPotion',name:'XP Potion',icon:'⭐🧪',cost:10000,cur:'coins',desc:'A consumable potion. Use it for 10 minutes of 2x battle XP.'},
+  {id:'xpPotion10',name:'10x XP Potion',icon:'🌟⚗️',cost:1000000,cur:'coins',desc:'For 10 minutes, your pets earn 10x battle XP. Overrides the 2x XP Potion while active.'},
   {id:'gemChancePotion',name:'Gem Chance Potion',icon:'💎🍀',cost:50000,cur:'coins',desc:'For 10 minutes, increases the chance of receiving gems by 4x (up to 100%).'},
   {id:'gemAmountPotion',name:'Gem Multiplier Potion',icon:'💎✨',cost:50000,cur:'coins',desc:'For 10 minutes, multiplies gem rewards by 4x.'},
   {id:'damagePotion',name:'Damage Potion',icon:'⚔️🔥',cost:50000,cur:'coins',desc:'For 10 minutes, your pets deal 2x battle damage.'},
@@ -1208,7 +1218,7 @@ function addDailyProgress(id,amount=1){
   if(isOpen('activities')&&$('guildQuestsPanel').style.display!=='none') refreshTasks();
 }
 function defaultState(){
-  const s = {coins:150, gems:3, abilityTokens:0, pets:[], autoSell:[], discovered:['bunny'], equipped:0, teamIds:[], unlockedSlots:1, nextId:1, gear:{swim:false,boots:false,charm:false,goldPotion:0,xpPotion:0,gemChancePotion:0,gemAmountPotion:0,damagePotion:0,luckPotion:0,goldUntil:0,xpUntil:0,gemChanceUntil:0,gemAmountUntil:0,damageUntil:0,luckUntil:0}, opened:[], daily:freshDaily(), stats:{wins:0,caught:0,hatched:0}, winStreak:0, streakMilestones:0, quickBattleMode:false, abyssalTrials:{voidGuardDefeated:false,voidLordWins:0}, ascension:{unlocked:false,challengeWins:0,unobtainableUnlocked:false}, progression:freshProgression(), tower:freshTower(), adventure:freshAdventure(), elitePlus:{level:1}, eliteTrials:{godlySummoned:false,godlyDefeated:false,streak10x:0,claimed:[],tokens:0,completions:0}};
+  const s = {coins:150, gems:3, abilityTokens:0, pets:[], autoSell:[], discovered:['bunny'], equipped:0, teamIds:[], unlockedSlots:1, nextId:1, gear:{swim:false,boots:false,charm:false,goldPotion:0,xpPotion:0,xpPotion10:0,gemChancePotion:0,gemAmountPotion:0,damagePotion:0,luckPotion:0,goldUntil:0,xpUntil:0,xp10Until:0,gemChanceUntil:0,gemAmountUntil:0,damageUntil:0,luckUntil:0}, opened:[], daily:freshDaily(), stats:{wins:0,caught:0,hatched:0}, winStreak:0, streakMilestones:0, quickBattleMode:false, abyssalTrials:{voidGuardDefeated:false,voidLordWins:0}, astralTrial:{elite500Win:false,entryPaid:false,bossesCleared:0,unlocked:false}, ascension:{unlocked:false,challengeWins:0,unobtainableUnlocked:false}, progression:freshProgression(), tower:freshTower(), adventure:freshAdventure(), elitePlus:{level:1}, eliteTrials:{godlySummoned:false,godlyDefeated:false,streak10x:0,claimed:[],tokens:0,completions:0}};
   const p = mkPet(s,'bunny',1);
   s.pets.push(p); s.equipped = p.id; s.teamIds=[p.id];
   return s;
@@ -1220,16 +1230,16 @@ function loadState(){
     const s = JSON.parse(raw);
     if(!s || !Array.isArray(s.pets)) return null;
     const out = {coins:Math.max(0,+s.coins||0), gems:Math.max(0,+s.gems||0), abilityTokens:Math.max(0,Math.floor(+s.abilityTokens||0)), pets:[], equipped:0, teamIds:[], unlockedSlots:clamp(Math.floor(+s.unlockedSlots)||1,1,3), nextId:1,
-                 gear:{swim:!!(s.gear&&s.gear.swim),boots:!!(s.gear&&s.gear.boots),charm:!!(s.gear&&s.gear.charm),goldPotion:Math.max(0,Math.floor(+(s.gear&&s.gear.goldPotion)||0)),xpPotion:Math.max(0,Math.floor(+(s.gear&&s.gear.xpPotion)||0)),gemChancePotion:Math.max(0,Math.floor(+(s.gear&&s.gear.gemChancePotion)||0)),gemAmountPotion:Math.max(0,Math.floor(+(s.gear&&s.gear.gemAmountPotion)||0)),damagePotion:Math.max(0,Math.floor(+(s.gear&&s.gear.damagePotion)||0)),luckPotion:Math.max(0,Math.floor(+(s.gear&&s.gear.luckPotion)||0)),goldUntil:Math.max(0,+(s.gear&&s.gear.goldUntil)||0),xpUntil:Math.max(0,+(s.gear&&s.gear.xpUntil)||0),gemChanceUntil:Math.max(0,+(s.gear&&s.gear.gemChanceUntil)||0),gemAmountUntil:Math.max(0,+(s.gear&&s.gear.gemAmountUntil)||0),damageUntil:Math.max(0,+(s.gear&&s.gear.damageUntil)||0),luckUntil:Math.max(0,+(s.gear&&s.gear.luckUntil)||0)},
+                 gear:{swim:!!(s.gear&&s.gear.swim),boots:!!(s.gear&&s.gear.boots),charm:!!(s.gear&&s.gear.charm),goldPotion:Math.max(0,Math.floor(+(s.gear&&s.gear.goldPotion)||0)),xpPotion:Math.max(0,Math.floor(+(s.gear&&s.gear.xpPotion)||0)),xpPotion10:Math.max(0,Math.floor(+(s.gear&&s.gear.xpPotion10)||0)),gemChancePotion:Math.max(0,Math.floor(+(s.gear&&s.gear.gemChancePotion)||0)),gemAmountPotion:Math.max(0,Math.floor(+(s.gear&&s.gear.gemAmountPotion)||0)),damagePotion:Math.max(0,Math.floor(+(s.gear&&s.gear.damagePotion)||0)),luckPotion:Math.max(0,Math.floor(+(s.gear&&s.gear.luckPotion)||0)),goldUntil:Math.max(0,+(s.gear&&s.gear.goldUntil)||0),xpUntil:Math.max(0,+(s.gear&&s.gear.xpUntil)||0),xp10Until:Math.max(0,+(s.gear&&s.gear.xp10Until)||0),gemChanceUntil:Math.max(0,+(s.gear&&s.gear.gemChanceUntil)||0),gemAmountUntil:Math.max(0,+(s.gear&&s.gear.gemAmountUntil)||0),damageUntil:Math.max(0,+(s.gear&&s.gear.damageUntil)||0),luckUntil:Math.max(0,+(s.gear&&s.gear.luckUntil)||0)},
                  opened:Array.isArray(s.opened)?s.opened.filter(v=>typeof v==='string'):[], autoSell:Array.isArray(s.autoSell)?s.autoSell.filter(v=>RARITY[v]):[], discovered:Array.isArray(s.discovered)?s.discovered.filter(v=>SPECIES[v]):[],
                  daily:s.daily&&typeof s.daily==='object'?s.daily:freshDaily(),
-                 stats:{wins:+(s.stats&&s.stats.wins)||0, caught:+(s.stats&&s.stats.caught)||0, hatched:+(s.stats&&s.stats.hatched)||0}, winStreak:Math.max(0,Math.floor(+s.winStreak||0)), streakMilestones:Math.max(0,Math.floor(+s.streakMilestones||0)), quickBattleMode:!!s.quickBattleMode, abyssalTrials:s.abyssalTrials&&typeof s.abyssalTrials==='object'?{voidGuardDefeated:!!s.abyssalTrials.voidGuardDefeated,voidLordWins:Math.max(0,Math.floor(+s.abyssalTrials.voidLordWins||0))}:{voidGuardDefeated:false,voidLordWins:0}, ascension:s.ascension&&typeof s.ascension==='object'?{unlocked:!!s.ascension.unlocked,challengeWins:Math.max(0,Math.floor(+s.ascension.challengeWins||0)),unobtainableUnlocked:!!s.ascension.unobtainableUnlocked||!!s.ascension.unlocked}:{unlocked:false,challengeWins:0,unobtainableUnlocked:false}, progression:normalizeProgression(s.progression), tower:normalizeTower(s.tower), bonus:s.bonus&&typeof s.bonus==='object'?s.bonus:{}, adventure:normalizeAdventure(s.adventure), elitePlus:{level:clamp(Math.floor(+(s.elitePlus&&s.elitePlus.level)||1),1,100)}, eliteTrials:{godlySummoned:!!(s.eliteTrials&&s.eliteTrials.godlySummoned),godlyDefeated:!!(s.eliteTrials&&s.eliteTrials.godlyDefeated),streak10x:clamp(Math.floor(+(s.eliteTrials&&s.eliteTrials.streak10x)||0),0,10),claimed:Array.isArray(s.eliteTrials&&s.eliteTrials.claimed)?[...new Set(s.eliteTrials.claimed.filter(x=>['summon','defeat','coins','final'].includes(x)))]:[],tokens:Math.max(0,Math.floor(+(s.eliteTrials&&s.eliteTrials.tokens)||0)),completions:Math.max(0,Math.floor(+(s.eliteTrials&&s.eliteTrials.completions)||0))}};
+                 stats:{wins:+(s.stats&&s.stats.wins)||0, caught:+(s.stats&&s.stats.caught)||0, hatched:+(s.stats&&s.stats.hatched)||0}, winStreak:Math.max(0,Math.floor(+s.winStreak||0)), streakMilestones:Math.max(0,Math.floor(+s.streakMilestones||0)), quickBattleMode:!!s.quickBattleMode, abyssalTrials:s.abyssalTrials&&typeof s.abyssalTrials==='object'?{voidGuardDefeated:!!s.abyssalTrials.voidGuardDefeated,voidLordWins:Math.max(0,Math.floor(+s.abyssalTrials.voidLordWins||0))}:{voidGuardDefeated:false,voidLordWins:0}, astralTrial:s.astralTrial&&typeof s.astralTrial==='object'?{elite500Win:!!s.astralTrial.elite500Win,entryPaid:!!s.astralTrial.entryPaid,bossesCleared:clamp(Math.floor(+s.astralTrial.bossesCleared||0),0,3),unlocked:!!s.astralTrial.unlocked}:{elite500Win:false,entryPaid:false,bossesCleared:0,unlocked:false}, ascension:s.ascension&&typeof s.ascension==='object'?{unlocked:!!s.ascension.unlocked,challengeWins:Math.max(0,Math.floor(+s.ascension.challengeWins||0)),unobtainableUnlocked:!!s.ascension.unobtainableUnlocked||!!s.ascension.unlocked}:{unlocked:false,challengeWins:0,unobtainableUnlocked:false}, progression:normalizeProgression(s.progression), tower:normalizeTower(s.tower), bonus:s.bonus&&typeof s.bonus==='object'?s.bonus:{}, adventure:normalizeAdventure(s.adventure), elitePlus:{level:clamp(Math.floor(+(s.elitePlus&&s.elitePlus.level)||1),1,10000)}, eliteTrials:{godlySummoned:!!(s.eliteTrials&&s.eliteTrials.godlySummoned),godlyDefeated:!!(s.eliteTrials&&s.eliteTrials.godlyDefeated),streak10x:clamp(Math.floor(+(s.eliteTrials&&s.eliteTrials.streak10x)||0),0,10),claimed:Array.isArray(s.eliteTrials&&s.eliteTrials.claimed)?[...new Set(s.eliteTrials.claimed.filter(x=>['summon','defeat','coins','final'].includes(x)))]:[],tokens:Math.max(0,Math.floor(+(s.eliteTrials&&s.eliteTrials.tokens)||0)),completions:Math.max(0,Math.floor(+(s.eliteTrials&&s.eliteTrials.completions)||0))}};
     let maxId = 0;
     s.pets.forEach(p=>{
       if(!p || !SPECIES[p.species]) return;
       const iv = p.iv||{};
       const fix = v => clamp(+v||1,0.8,1.2);
-      const savedCap=(SPECIES[p.species].rarity==='unobtainable'&&(out.ascension.unobtainableUnlocked||out.ascension.unlocked))?300:MAX_LEVEL;
+      const savedCap=out.astralTrial.unlocked?1000:((SPECIES[p.species].rarity==='unobtainable'&&(out.ascension.unobtainableUnlocked||out.ascension.unlocked))?300:MAX_LEVEL);
       const pet = {id:+p.id||0, species:p.species, level:clamp(Math.floor(+p.level)||1,1,savedCap), xp:Math.max(0,+p.xp||0), elite:!!p.elite, evolved:!!p.evolved,
                    enchant:validEnchant(p.enchant), ability:ABILITIES[p.ability]?p.ability:null,
                    iv:{hp:fix(iv.hp),atk:fix(iv.atk),def:fix(iv.def),spd:fix(iv.spd)}};
@@ -1403,6 +1413,12 @@ function ensureBonus(){
 function openActivities(tab='guild'){ensureBonus();refreshActivities();openOverlay('activities');setGuildTab(tab);sfx('click');}
 function ensureAbyssalTrials(){if(!state.abyssalTrials||typeof state.abyssalTrials!=='object')state.abyssalTrials={voidGuardDefeated:false,voidLordWins:0};state.abyssalTrials.voidGuardDefeated=!!state.abyssalTrials.voidGuardDefeated;state.abyssalTrials.voidLordWins=Math.max(0,Math.floor(+state.abyssalTrials.voidLordWins||0));return state.abyssalTrials;}
 function refreshVoidTrialActivity(){const root=$('voidTrialActivity');if(!root)return;const v=ensureAbyssalTrials();root.innerHTML='<div class="activity-muted" style="color:#dbeafe">'+(v.voidGuardDefeated?'✅ Void Guard defeated · Void Lord unlocked':'🔒 Defeat Void Guard first to unlock Void Lord')+'</div><div class="activity-muted" style="color:#dbeafe">Void Lord victories: '+v.voidLordWins+' · Abyssal drop chance: 10% per victory</div><button class="btn blue" id="voidGuardBtn">⚔️ Challenge Void Guard</button><button class="btn red" id="voidLordBtn" '+(!v.voidGuardDefeated?'disabled':'')+'>🌑 Challenge Void Lord</button>'; $('voidGuardBtn').onclick=()=>startVoidTrialBoss('voidGuard');$('voidLordBtn').onclick=()=>startVoidTrialBoss('voidLord');}
+function ensureAstralTrial(){if(!state.astralTrial||typeof state.astralTrial!=='object')state.astralTrial={elite500Win:false,entryPaid:false,bossesCleared:0,unlocked:false};const a=state.astralTrial;a.elite500Win=!!a.elite500Win;a.entryPaid=!!a.entryPaid;a.bossesCleared=clamp(Math.floor(+a.bossesCleared||0),0,3);a.unlocked=!!a.unlocked;if(a.unlocked){state.ascension.unlocked=true;state.ascension.unobtainableUnlocked=true;}return a;}
+const ASTRAL_BOSSES=[{name:'Eternal Sentinel',hp:3000000,atk:10},{name:'Eternal Warden',hp:5000000,atk:13},{name:'Eternal Sovereign',hp:4000000,atk:16}];
+function refreshAstralTrialActivity(){const root=$('astralTrialActivity');if(!root)return;const a=ensureAstralTrial(),q1=state.winStreak>=300,q2=a.elite500Win,q3=a.entryPaid||state.coins>=1000000000,ready=q1&&q2&&q3;const quests=[{name:'Quest 1 · Unbroken Legend',desc:'Reach a 300-win streak or higher.',ok:q1,progress:Math.min(300,state.winStreak),target:300},{name:'Quest 2 · Elite+ Conqueror',desc:'Set Elite+ to exactly 500× and win one normal battle.',ok:q2,progress:q2?1:0,target:1},{name:'Quest 3 · Billionaire',desc:'Have 1,000,000,000 coins. The same 1B is used for the entry fee.',ok:q3,progress:q3?1000000000:Math.min(1000000000,state.coins),target:1000000000}];let html='<div style="font-weight:900;color:#e9d5ff;margin-bottom:8px">Astral Trial requirements</div>'+quests.map(q=>'<div class="activity-muted" style="color:#f1f5f9;background:#111b3f;border:1px solid #6256a8;border-radius:10px;padding:9px;margin:6px 0"><b>'+(q.ok?'✅ ':'🔒 ')+q.name+'</b><br><small>'+q.desc+'</small><br><b>'+(q.name.includes('Billionaire')?q.progress.toLocaleString()+' / 1,000,000,000 coins':q.progress+' / '+q.target)+'</b></div>').join('');if(a.unlocked){html+='<div class="activity-muted" style="color:#bbf7d0;background:#123b38;padding:12px;border-radius:12px;margin-top:10px"><b>✦ ASTRAL TRIAL COMPLETE!</b><br>All pets can now reach Level 1,000.</div>';}else if(a.entryPaid){const idx=a.bossesCleared;html+='<div class="activity-muted" style="color:#e9d5ff;margin:10px 0">Entry paid · Bosses defeated: '+idx+'/3'+(idx<3?' · Next: '+ASTRAL_BOSSES[idx].name:'')+'</div><button class="btn purple" id="astralBossBtn">'+(idx<3?'⚔️ Challenge '+ASTRAL_BOSSES[idx].name:'Finish Astral Trial')+'</button>';}else{html+='<div class="activity-muted" style="color:#fcd34d">Entry fee: 1,000,000,000 coins · One-time payment. You can resume the trial without paying again if you lose.</div><button class="btn purple" id="astralEnterBtn" '+(!ready||state.coins<1000000000?'disabled':'')+'>✦ Pay 1B Coins & Enter Astral Trial</button>';}root.innerHTML=html;const enter=$('astralEnterBtn');if(enter)enter.onclick=beginAstralTrial;const boss=$('astralBossBtn');if(boss)boss.onclick=startAstralTrialBoss;}
+function beginAstralTrial(){const a=ensureAstralTrial();if(a.unlocked||a.entryPaid)return refreshAstralTrialActivity();if(state.winStreak<300){toast('Reach a 300-win streak first!');return;}if(!a.elite500Win){toast('Win one normal battle with Elite+ set to exactly 500×!');return;}if(state.coins<1000000000){toast('You need 1,000,000,000 coins for the Astral Trial fee!');return;}state.coins-=1000000000;a.entryPaid=true;a.bossesCleared=0;save();updateHUD();refreshAstralTrialActivity();toast('Astral Trial entry paid! The first Eternal boss awaits.');sfx('win');}
+function startAstralTrialBoss(){const a=ensureAstralTrial();if(!a.entryPaid||a.unlocked||B)return;const idx=a.bossesCleared;if(idx>=3)return refreshAstralTrialActivity();const best=strongestOwnedPetForVoid(),base=petStats(best),boss=ASTRAL_BOSSES[idx];const enemyPet={id:'astral-boss-'+idx,species:'eternaldragon',level:clamp(best.level||1,1,MAX_LEVEL),xp:0,elite:false,iv:{hp:1,atk:1,def:1,spd:1}};const enemy=makeFighter(enemyPet,'e0',true);enemy.name=boss.name;enemy.rarity='eternal';enemy.max=Math.max(1,Math.round(boss.hp/8));enemy.hp=enemy.max;enemy.atk=Math.max(1,Math.round(base.atk*boss.atk));enemy.def=Math.max(1,Math.round(base.def*(7+idx*2)));enemy.spd=Math.max(1,Math.round(base.spd*(2+idx*.5)));enemy.base={max:enemy.max,atk:enemy.atk,def:enemy.def,spd:enemy.spd};const party=activeTeamPets(),fighters=party.map(p=>makeFighter(p,'p',false)),leadIndex=Math.max(0,party.findIndex(p=>p.id===state.equipped));B={id:++battleSeq,party:fighters,partyIndex:leadIndex,p:fighters[leadIndex]||makeFighter(equippedPet(),'p',false),enemies:[enemy],targetIndex:0,e:enemy,wild:enemyPet,busy:true,over:false,astralTrial:{bossIndex:idx,bossName:boss.name,strongestLevel:best.level},difficulty:1,anim:{p:null},floats:[],fx:[],log:[],enter:performance.now(),catchAnim:null};const quickEnabled=applyQuickBattleMode();$('bResult').classList.remove('show');closeOverlay('activities');openOverlay('battle');sizeBattleCanvas();$('blog').innerHTML='';addLog('✦ ASTRAL TRIAL · '+boss.name.toUpperCase()+' ENTERS!');addLog('Boss '+(idx+1)+'/3 · Base HP '+Math.round(boss.hp/8).toLocaleString()+' · Quick Battle scales both sides to 8× HP.');if(quickEnabled)addLog('⚡ QUICK BATTLE ON · Boss HP '+boss.hp.toLocaleString()+'.');updateBattleUI();progressionFX('boss',boss.name.toUpperCase(),'ASTRAL TRIAL · BOSS '+(idx+1)+' OF 3','✦');const tok=B.id;sleep(1050).then(()=>{if(B&&B.id===tok){B.busy=false;refreshButtons();}});}
+
 function refreshQuickBattleSettings(){
   const toggle=$('quickBattleModeToggle');if(!toggle)return;
   toggle.checked=!!state.quickBattleMode;
@@ -2305,7 +2321,7 @@ function usePotion(id){
 }
 function potionActive(id){return !!(POTION_UNTIL[id]&&state.gear[POTION_UNTIL[id]]>Date.now());}
 function goldBoost(){return potionActive('goldPotion')?2:1;}
-function xpBoost(){return potionActive('xpPotion')?2:1;}
+function xpBoost(){return potionActive('xpPotion10')?10:(potionActive('xpPotion')?2:1);}
 function gemChanceBoost(){return potionActive('gemChancePotion')?4:1;}
 function gemAmountBoost(){return potionActive('gemAmountPotion')?4:1;}
 function damageBoost(){return potionActive('damagePotion')?2:1;}
@@ -2604,7 +2620,7 @@ function applyQuickBattleMode(){
 
 function catchChance(e){
   // UNOBTAINABLE pets are Marketplace-exclusive and can never be tamed.
-  if(!e||e.rarity==='unobtainable'||e.rarity==='abyssal')return 0;
+  if(!e||e.rarity==='unobtainable'||e.rarity==='abyssal'||e.rarity==='eternal')return 0;
   const missing=1-e.hp/e.max;
   return clamp(RARITY[e.rarity].catchBase*(0.45+1.4*missing)*(state.gear.charm?1.12:1)*(e.elite?0.9:1),0.02,0.95);
 }
@@ -2699,14 +2715,14 @@ function refreshButtons(){
   }
   $('bCatch').style.display=mp?'none':'flex';
   $('bRun').style.display='flex';
-  $('bCatch').disabled=!can||B.enemies.length>1||!!B.worldBoss||!!B.ascensionChallenge||!!B.tower||!!B.voidTrial||B.e.rarity==='unobtainable';
-  $('bRun').disabled=mp?false:(!can||!!B.voidTrial);
+  $('bCatch').disabled=!can||B.enemies.length>1||!!B.worldBoss||!!B.ascensionChallenge||!!B.tower||!!B.voidTrial||!!B.astralTrial||B.e.rarity==='unobtainable'||B.e.rarity==='eternal';
+  $('bRun').disabled=mp?false:(!can||!!B.voidTrial||!!B.astralTrial);
   $('bRun').innerHTML=mp?'<b>🚪 Leave</b><small>Exit multiplayer fight</small>':'<b>🏃 Run</b><small>80% escape</small>';
   $('bSwitch').style.display=(B.party&&B.party.length>1)?'block':'none';
   $('bSwitch').disabled=!can||B.party.filter(f=>f.hp>0).length<2;
   $('bSwitch').innerHTML='<b>🔄 Switch</b><small>'+(B.party&&B.party.length>1?'Change active pet':'No teammate')+'</small>';
   if(!isEternal&&!isAbyssal)$('bSpecial').innerHTML='<b>✨ '+sk.name+'</b><small>'+(B.p.cd>0?'Ready in '+B.p.cd+' turn'+(B.p.cd>1?'s':''):SKILLS[sk.type].short)+'</small>';
-  $('bCatch').innerHTML='<b>🔮 Tame</b><small>'+(B.e.rarity==='unobtainable'?'Marketplace only':((B.worldBoss||B.ascensionChallenge||B.tower||B.voidTrial)?'Tower/Boss fights cannot be tamed':(B.enemies.length>1?'Solo fights only':Math.round(catchChance(B.e)*100)+'% chance')))+'</small>';
+  $('bCatch').innerHTML='<b>🔮 Tame</b><small>'+(B.e.rarity==='unobtainable'?'Marketplace only':((B.worldBoss||B.ascensionChallenge||B.tower||B.voidTrial||B.astralTrial)?'Tower/Boss fights cannot be tamed':(B.enemies.length>1?'Solo fights only':Math.round(catchChance(B.e)*100)+'% chance')))+'</small>';
 }
 function startBattle(){
   if(B||anyOverlayOpen()) return;
@@ -2760,7 +2776,7 @@ function showResult(title,body,onContinue,sid){
   else rc.style.display='none';
   $('rBtn').textContent='Continue';$('rBtn').onclick=onContinue; $('bResult').classList.add('show');
 }
-function petMaxLevel(p){if(p&&SPECIES[p.species]?.rarity==='unobtainable'&&state.ascension?.unobtainableUnlocked)return 300;return MAX_LEVEL;}
+function petMaxLevel(p){if(state.astralTrial?.unlocked)return 1000;if(p&&SPECIES[p.species]?.rarity==='unobtainable'&&state.ascension?.unobtainableUnlocked)return 300;return MAX_LEVEL;}
 function addXp(p,xp){
   const ups=[];p.xp+=xp;const cap=petMaxLevel(p);
   while(p.level<cap&&p.xp>=xpNeed(p.level)){if(p.level>=50&&!(state.ascension&&state.ascension.unlocked)){p.xp=0;break;}if(p.level>=100&&cap<=100){p.xp=0;break;}p.xp-=xpNeed(p.level);p.level++;ups.push(p.level);}
@@ -3198,6 +3214,7 @@ async function victory(){
   if(B.boss){totalCoins=Math.round(B.boss.coins*goldBoost()*difficultyCoinBoost(B.difficulty));totalXp=Math.round(totalXp*1.5);state.bonus.bosses[B.boss.id]=true;const unlock=B.boss.id==='forest'?2:(B.boss.id==='ocean'?3:3);if((state.unlockedSlots||1)<unlock){state.unlockedSlots=unlock;addLog('🔓 Battle team expanded! '+unlock+' pet slots unlocked.');}}
   let abyssalDropPet=null,abyssalDropWon=false;
   if(B.voidTrial){const trials=ensureAbyssalTrials();totalCoins+=B.voidTrial.stage==='voidGuard'?25000:55000;gems+=B.voidTrial.stage==='voidGuard'?35:90;if(B.voidTrial.stage==='voidGuard'){trials.voidGuardDefeated=true;addLog('🔓 VOID LORD UNLOCKED! You can now challenge the final boss.');}else{trials.voidLordWins++;abyssalDropWon=Math.random()<0.10;if(abyssalDropWon){abyssalDropPet=mkPet(state,'abyssalsovereign',clamp(B.voidTrial.strongestLevel||1,1,MAX_LEVEL));state.pets.push(abyssalDropPet);discoverPet(abyssalDropPet);addLog('🌑 ABYSSAL DROP! You obtained the Abyssal Sovereign!');sfx('win');}else addLog('The Void Lord fell, but the Abyssal Sovereign did not appear this time.');}}
+  if(B.astralTrial){const a=ensureAstralTrial();a.bossesCleared=Math.max(a.bossesCleared,B.astralTrial.bossIndex+1);totalCoins+=250000*(B.astralTrial.bossIndex+1);totalXp+=100000*(B.astralTrial.bossIndex+1);if(a.bossesCleared>=3){a.unlocked=true;state.ascension.unlocked=true;state.ascension.unobtainableUnlocked=true;addLog('✦ ASTRAL TRIAL COMPLETE! ALL PETS CAN NOW REACH LEVEL 1,000!');}else addLog('✦ Astral Boss '+a.bossesCleared+'/3 defeated. The next Eternal boss is waiting.');save();}
   if(B.worldBoss){const pg=ensureProgression(),first=!pg.worldBosses[B.worldBoss.id];totalCoins+=Math.round(B.worldBoss.rewardCoins*(first?1:0.45)*goldBoost());gems+=first?B.worldBoss.rewardGems:Math.max(1,Math.floor(B.worldBoss.rewardGems/3));if(first){pg.worldBosses[B.worldBoss.id]=true;pg.worldBossWins++;if(pg.worldBossWins===1)pg.evolutionCores++;}}
   if(B.ascensionChallenge){state.ascension.unlocked=true;state.ascension.unobtainableUnlocked=true;state.ascension.challengeWins=(state.ascension.challengeWins||0)+1;ensureEliteSystems().tokens=Math.max(0,ensureEliteSystems().tokens-10);}
   if(B.tower){
@@ -3224,7 +3241,7 @@ async function victory(){
   const streakBase=1; state.gems+=gemReward(streakBase);
   let streakBonus=0; if(state.winStreak%10===0){streakBonus=100;state.streakMilestones=(state.streakMilestones||0)+1;state.gems+=gemReward(streakBonus);}
   save();
-  recordEliteBattleWin(B.difficulty||1);addDailyProgress('wins');addAdventureProgress('wins');if(B.boss)addAdventureProgress('bosses');
+  recordEliteBattleWin(B.difficulty||1);if(B.difficulty===500&&!B.boss&&!B.worldBoss&&!B.voidTrial&&!B.astralTrial){ensureAstralTrial().elite500Win=true;save();if(isOpen('activities')&&$('astralTrialPanel').style.display!=='none')refreshAstralTrialActivity();}addDailyProgress('wins');addAdventureProgress('wins');if(B.boss)addAdventureProgress('bosses');
   const teamFighters=B.party&&B.party.length?B.party:[B.p];
   const xpEach=Math.max(1,Math.floor(totalXp/teamFighters.length)),levelUps=[];
   teamFighters.forEach(f=>{const old=f.pet.level,ups=addXp(f.pet,xpEach);if(ups.length)levelUps.push({pet:f.pet,old});});
@@ -3240,6 +3257,7 @@ async function victory(){
   if(B.worldBoss)body+='<div class="line">👑 World Boss cleared · progress saved!</div>';
   if(B.voidTrial){if(B.voidTrial.stage==='voidGuard')body+='<div class="line">🔓 Void Lord unlocked! Final trial available in Guild Hall → Void Rift.</div>';else body+='<div class="line">🌑 Void Lord victories: '+ensureAbyssalTrials().voidLordWins+' · Abyssal drop chance: 10% per win.</div>'+(abyssalDropWon?'<div class="line" style="color:#6d28d9;font-weight:1000">ABYSSAL SOVEREIGN OBTAINED! · Lv '+abyssalDropPet.level+'</div>':'<div class="line">No Abyssal drop this time · Try again!</div>');}
   if(B.ascensionChallenge)body+='<div class="line">🌟 Ascension complete! Levels 51–100 unlocked for all pets. UNOBTAINABLE pets can now reach Level 300!</div>';
+  if(B.astralTrial){const a=ensureAstralTrial();body+='<div class="line">✦ Astral Trial boss '+a.bossesCleared+'/3 defeated · '+(a.unlocked?'LEVEL 1,000 UNLOCKED FOR ALL PETS!':'Next boss: '+ASTRAL_BOSSES[a.bossesCleared].name)+'</div>';} 
   if(state.eliteTrials&&state.eliteTrials.tokens>=10&&!state.ascension.unlocked)body+='<div class="line">🌟 10 Elite Tokens ready! Start Ascension in Guild Hall.</div>';
   if(towerReward){
     body+='<div class="line">♾️ Tower Floor '+towerReward.floor+' cleared · +'+towerReward.coins.toLocaleString()+' bonus coins · +'+towerReward.xp.toLocaleString()+' bonus XP</div>';
@@ -3248,6 +3266,7 @@ async function victory(){
     body+='<div class="line">🔓 Floor '+(towerReward.floor+1)+' unlocked!</div>';
   }
   if(B.voidTrial){const stage=B.voidTrial.stage;showResult(abyssalDropWon?'ABYSSAL DROP! 🌑':(stage==='voidGuard'?'VOID GUARD DEFEATED!':'VOID LORD DEFEATED!'),body,()=>{closeBattle(false);openActivities('abyssal');},abyssalDropPet?'abyssalsovereign':null);return;}
+  if(B.astralTrial){const complete=ensureAstralTrial().unlocked,idx=B.astralTrial.bossIndex;showResult(complete?'ASTRAL TRIAL COMPLETE! ✦':('ETERNAL BOSS '+(idx+1)+' DEFEATED!'),body,()=>{closeBattle(false);openActivities('astral');},null);return;}
   if(B.tower){
     const nextFloor=towerReward.floor+1;
     showResult('FLOOR '+towerReward.floor+' CLEARED! 🗼',body,()=>{closeBattle(false);startTowerBattle(nextFloor);},null);
@@ -3261,11 +3280,11 @@ async function defeat(){
   B.over=true; resetEliteBattleStreak(); state.winStreak=0; save(); addLog(nm(B.p)+' fainted! Your win streak reset.'); sfx('lose');
   B.anim.p={type:'faint',start:performance.now(),dur:700};
   await sleep(850); if(!same()) return;
-  const towerFloor=B.tower?B.tower.floor:0,voidTrialStage=B.voidTrial?B.voidTrial.stage:null;
+  const towerFloor=B.tower?B.tower.floor:0,voidTrialStage=B.voidTrial?B.voidTrial.stage:null,astralBossStage=B.astralTrial?B.astralTrial.bossIndex+1:0;
   const lost=Math.min(state.coins,Math.round(state.coins*0.1));
   state.coins-=lost; save(); updateHUD();
-  const lossBody='<div class="line">'+(lost?'You dropped 🪙 '+lost+'.':'Better luck next time!')+'</div><div style="font-size:14px;color:#64748b">Your pets were healed back at the start.</div>'+(towerFloor?'<div class="line">♾️ Tower run ended at Floor '+towerFloor+'. Your next unlocked floor is still Floor '+towerFloor+'.</div>':'');
-  showResult(voidTrialStage?'VOID TRIAL FAILED':(towerFloor?'TOWER RUN ENDED 😵':'Defeated 😵'),lossBody,()=>{closeBattle(true);if(towerFloor){refreshActivities();openOverlay('activities');}else if(voidTrialStage){openActivities('abyssal');}},null);
+  const lossBody='<div class="line">'+(lost?'You dropped 🪙 '+lost+'.':'Better luck next time!')+'</div><div style="font-size:14px;color:#64748b">Your pets were healed back at the start.</div>'+(towerFloor?'<div class="line">♾️ Tower run ended at Floor '+towerFloor+'. Your next unlocked floor is still Floor '+towerFloor+'.</div>':'')+(astralBossStage?'<div class="line">✦ Astral Trial boss '+astralBossStage+' failed. Your entry payment and earlier boss wins are saved; retry this boss from Guild Hall → Astral Trial.</div>':'');
+  showResult(astralBossStage?'ASTRAL TRIAL FAILED':(voidTrialStage?'VOID TRIAL FAILED':(towerFloor?'TOWER RUN ENDED 😵':'Defeated 😵')),lossBody,()=>{closeBattle(true);if(towerFloor){refreshActivities();openOverlay('activities');}else if(voidTrialStage){openActivities('abyssal');}else if(astralBossStage){openActivities('astral');}},null);
   if(towerFloor)$('rBtn').textContent='Back to Guild Hall';
 }
 
@@ -3795,9 +3814,9 @@ function setShopTab(tab='egg'){
 function openShop(tab='egg'){setShopTab(tab);openOverlay('shop');sfx('click');}
 function openGearShop(){openShop('gear');}
 function setGuildTab(tab='guild'){
-  const quests=tab==='quests',abyssal=tab==='abyssal';$('guildMainPanel').style.display=(!quests&&!abyssal)?'block':'none';$('guildQuestsPanel').style.display=quests?'block':'none';$('abyssalTrialsPanel').style.display=abyssal?'block':'none';
+  const quests=tab==='quests',abyssal=tab==='abyssal',astral=tab==='astral';$('guildMainPanel').style.display=(!quests&&!abyssal&&!astral)?'block':'none';$('guildQuestsPanel').style.display=quests?'block':'none';$('abyssalTrialsPanel').style.display=abyssal?'block':'none';$('astralTrialPanel').style.display=astral?'block':'none';
   document.querySelectorAll('[data-guild-tab]').forEach(b=>b.classList.toggle('active',b.dataset.guildTab===tab));
-  if(quests){ensureDailyTasks();refreshTasks();}else if(abyssal){refreshVoidTrialActivity();}else refreshActivities();
+  if(quests){ensureDailyTasks();refreshTasks();}else if(abyssal){refreshVoidTrialActivity();}else if(astral){refreshAstralTrialActivity();}else refreshActivities();
 }
 function openTasks(){openActivities('quests');}
 function openAdmin(){openOverlay('admin');adminRefreshPetOptions();sfx('click');}
