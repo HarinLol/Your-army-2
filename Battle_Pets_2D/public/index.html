@@ -135,7 +135,12 @@ button{font-family:inherit}
 .collection-card.rarity-secret{background:linear-gradient(145deg,#111827,#020202);color:#fff}
 .collection-card.rarity-secret small{color:#d1d5db}
 /* ETERNAL: animated rainbow rarity treatment, reserved for this rarity only. */
-.rarity-eternal{background:linear-gradient(110deg,#ff3b7f,#ff9f1c,#fff36b,#39e58c,#36b9ff,#9b5cff,#ff3b7f)!important;background-size:320% 320%!important;color:#fff!important;border:2px solid #fff!important;text-shadow:0 2px 4px #160b36,0 0 10px #fff!important;box-shadow:0 0 12px #a855f7,0 0 24px #38bdf8,inset 0 0 0 1px #fff!important;animation:eternalRainbow 3.2s linear infinite}
+ .rarity-eternal{background:linear-gradient(110deg,#ff3b7f,#ff9f1c,#fff36b,#39e58c,#36b9ff,#9b5cff,#ff3b7f)!important;background-size:320% 320%!important;color:#fff!important;border:2px solid #fff!important;text-shadow:0 2px 4px #160b36,0 0 10px #fff!important;box-shadow:0 0 12px #a855f7,0 0 24px #38bdf8,inset 0 0 0 1px #fff!important;animation:eternalRainbow 3.2s linear infinite}
+.rarity-abyssal{background:linear-gradient(115deg,#071a3d 0%,#102d61 27%,#29143f 50%,#5b1028 76%,#17091d 100%)!important;color:#f8eaff!important;border:1px solid #9b233f!important;text-shadow:0 1px 4px #020617,0 0 9px #e11d48!important;box-shadow:0 0 10px #1d4ed888,0 0 18px #991b1b77,inset 0 0 0 1px #60a5fa66!important;background-size:220% 220%!important;animation:abyssalShade 4.5s ease-in-out infinite alternate}
+.chip.rarity-abyssal{border-radius:999px;letter-spacing:.6px;font-weight:1000}
+.collection-card.rarity-abyssal{background:linear-gradient(135deg,#071a3d,#102d61 36%,#29143f 56%,#5b1028 80%,#17091d)!important;color:#fff;border:2px solid #9b233f;box-shadow:0 0 14px #1d4ed866,0 0 17px #991b1b66}
+.card.rarity-abyssal{border:2px solid #9b233f!important;box-shadow:0 0 15px #1d4ed877,0 0 18px #991b1b66,inset 0 0 0 1px #60a5fa55}
+@keyframes abyssalShade{0%{background-position:0% 50%;filter:saturate(1)}100%{background-position:100% 50%;filter:saturate(1.4)}}
 .chip.rarity-eternal{border-radius:999px;letter-spacing:.8px;font-weight:1000}
 .collection-card.rarity-eternal{background:linear-gradient(135deg,#ff3b7f,#ff9f1c,#fff36b,#39e58c,#36b9ff,#9b5cff)!important;color:#fff;border-color:#fff}
 .card.rarity-eternal{border:2px solid transparent!important;background:linear-gradient(#111827,#111827) padding-box,linear-gradient(110deg,#ff3b7f,#ff9f1c,#fff36b,#39e58c,#36b9ff,#9b5cff) border-box!important;box-shadow:0 0 16px #a855f788,0 0 22px #38bdf855}
@@ -379,6 +384,9 @@ select.mp-input,select.mp-select{appearance:none;background-image:linear-gradien
 .ability-scene.eternalDominion{color:#7dd3fc;border-color:#7dd3fc;background:linear-gradient(90deg,transparent,#164e63dd 20%,#1d4ed8ee 50%,#164e63dd 80%,transparent)}
 .ability-scene.eternalPreservation{color:#86efac;border-color:#86efac;background:linear-gradient(90deg,transparent,#14532ddd 20%,#0f766edd 50%,#14532ddd 80%,transparent)}
 .ability-scene.eternalCreation .ability-emoji,.ability-scene.eternalDominion .ability-emoji,.ability-scene.eternalPreservation .ability-emoji{text-shadow:0 0 16px currentColor}
+.ability-scene.abyssalRed{color:#fecaca;border-color:#dc2626;background:radial-gradient(circle,#7f1d1ddd 0%,#1e1b4bef 58%,#020617f7 100%)}
+.ability-scene.abyssalBlue{color:#bfdbfe;border-color:#2563eb;background:radial-gradient(circle,#1e40afdd 0%,#172554ef 58%,#020617f7 100%)}
+.ability-scene.abyssalHollowPurple{color:#f5d0fe;border-color:#c026d3;background:radial-gradient(circle,#c026d3ee 0%,#6b21a8f5 45%,#17052efc 100%)}
 .eternal-power-info{border:2px solid transparent!important;background:linear-gradient(115deg,#fdf2f8,#ede9fe,#e0f2fe,#ecfdf5)!important;border-image:linear-gradient(90deg,#f472b6,#a78bfa,#38bdf8,#4ade80) 1!important;color:#312e81!important}
 </style>
 </head>
@@ -481,6 +489,7 @@ select.mp-input,select.mp-select{appearance:none;background-image:linear-gradien
       <div class="game-tabs" id="guildTabs">
         <button class="game-tab active" data-guild-tab="guild">🏆 Guild</button>
         <button class="game-tab" data-guild-tab="quests">💎 Gem Quests</button>
+        <button class="game-tab" data-guild-tab="abyssal">🌑 Void Rift</button>
       </div>
       <div id="guildMainPanel">
 <p class="hint">Take on guild challenges, claim rewards, send pets on expeditions, and prove your team is Elite.</p>
@@ -510,6 +519,14 @@ select.mp-input,select.mp-select{appearance:none;background-image:linear-gradien
         <p class="hint" id="dailyIntro">Complete daily goals to earn gems. Tasks reset each day.</p>
         <div id="dailyGift"></div>
         <div class="task-list" id="taskList"></div>
+      </div>
+      <div id="abyssalTrialsPanel" style="display:none">
+        <section class="activity-card" style="border:2px solid #334b83;background:linear-gradient(135deg,#071a3d,#251027 55%,#5b1028);color:#f8eaff">
+          <h3 style="color:#f1d5ff">VOID RIFT · ABYSSAL ASCENSION</h3>
+          <p style="color:#dbeafe">Defeat the Void Guard to unlock the Void Lord. Defeat the Void Lord for a 10% chance to obtain the exclusive ABYSSAL pet.</p>
+          <div id="voidTrialActivity"></div>
+        </section>
+        <div class="activity-muted">Void Guard: 2× the stronger of your highest-level pet or rarest pet. Void Lord: 3× that same benchmark. Bosses adapt to your collection whenever you enter.</div>
       </div>
     </div>
   </div>
@@ -882,9 +899,10 @@ const RARITY = {
   ultimate: {name:'Ultimate', color:'#2563eb', mult:8.10, catchBase:0.001, gemChance:1.00, gemAmt:20,rank:9},
   secret:   {name:'Secret', color:'#111827', mult:11.0, catchBase:0.0002,gemChance:1.00, gemAmt:35,rank:10},
   unobtainable:{name:'UNOBTAINABLE',color:'#d946ef',mult:15.5,catchBase:0,gemChance:0,gemAmt:0,rank:11},
-  eternal:{name:'ETERNAL',color:'#a855f7',mult:18.5,catchBase:0,gemChance:1,gemAmt:60,rank:12}
+  eternal:{name:'ETERNAL',color:'#a855f7',mult:18.5,catchBase:0,gemChance:1,gemAmt:60,rank:12},
+  abyssal:{name:'ABYSSAL',color:'#28142f',mult:24.5,catchBase:0,gemChance:1,gemAmt:90,rank:13}
 };
-const RARITY_ORDER = ['common','uncommon','rare','epic','legendary','mythic','goldy','emerald','celestial','ultimate','secret','unobtainable','eternal'];
+const RARITY_ORDER = ['common','uncommon','rare','epic','legendary','mythic','goldy','emerald','celestial','ultimate','secret','unobtainable','eternal','abyssal'];
 
 const SPECIES = {
   bunny:       {name:'Bunny',       emoji:'🐰', rarity:'common',    color:'#ffc8dd', hp:40, atk:9,  def:5,  spd:8,  skill:{name:'Hop Smash',      type:'strike'}},
@@ -967,7 +985,10 @@ const SPECIES = {
   shadowabsolute:{name:'Shadow Absolute',emoji:'🐈‍⬛',rarity:'unobtainable',color:'#312e81',hp:600,atk:180,def:118,spd:150,skill:{name:'Night Rend',type:'drain'},power:'endlessNightmare'},
   godbreaker:{name:'Godbreaker',emoji:'⚔️',rarity:'unobtainable',color:'#b45309',hp:650,atk:212,def:132,spd:112,skill:{name:'Heaven Splitter',type:'strike'},power:'divineExecution'},
   unimaginable:{name:'The Unimaginable',emoji:'👁️',rarity:'unobtainable',color:'#f0abfc',hp:760,atk:225,def:170,spd:160,skill:{name:'Reality Fracture',type:'stun'},power:'realityRewrite'},
-  eternaldragon:{name:'Eternal Dragon',emoji:'🐉',rarity:'eternal',color:'#c4b5fd',hp:920,atk:238,def:190,spd:174,skill:{name:'Eternal Cycle',type:'strike'},eternal:true}
+  eternaldragon:{name:'Eternal Dragon',emoji:'🐉',rarity:'eternal',color:'#c4b5fd',hp:920,atk:238,def:190,spd:174,skill:{name:'Eternal Cycle',type:'strike'},eternal:true},
+  voidguard:{name:'Void Guard',emoji:'🛡️',rarity:'abyssal',color:'#15305b',hp:900,atk:160,def:145,spd:110,skill:{name:'Rift Crush',type:'strike'}},
+  voidlord:{name:'Void Lord',emoji:'👁️',rarity:'abyssal',color:'#5b1028',hp:1200,atk:210,def:180,spd:145,skill:{name:'Abyssal Rupture',type:'stun'}},
+  abyssalsovereign:{name:'Abyssal Sovereign',emoji:'🐉',rarity:'abyssal',color:'#18274d',hp:1250,atk:285,def:235,spd:190,skill:{name:'Abyssal Rift',type:'strike'}}
 };
 const SIGNATURE_POWERS = {
   fireBreath:{name:'Inferno Breath',icon:'🔥',desc:'Breathe fire and break the target’s DEF by 50% for 3 turns.',cooldown:8},
@@ -1184,7 +1205,7 @@ function addDailyProgress(id,amount=1){
   if(isOpen('activities')&&$('guildQuestsPanel').style.display!=='none') refreshTasks();
 }
 function defaultState(){
-  const s = {coins:150, gems:3, abilityTokens:0, pets:[], autoSell:[], discovered:['bunny'], equipped:0, teamIds:[], unlockedSlots:1, nextId:1, gear:{swim:false,boots:false,charm:false,goldPotion:0,xpPotion:0,gemChancePotion:0,gemAmountPotion:0,damagePotion:0,luckPotion:0,goldUntil:0,xpUntil:0,gemChanceUntil:0,gemAmountUntil:0,damageUntil:0,luckUntil:0}, opened:[], daily:freshDaily(), stats:{wins:0,caught:0,hatched:0}, winStreak:0, streakMilestones:0, quickBattleMode:false, ascension:{unlocked:false,challengeWins:0,unobtainableUnlocked:false}, progression:freshProgression(), tower:freshTower(), adventure:freshAdventure(), elitePlus:{level:1}, eliteTrials:{godlySummoned:false,godlyDefeated:false,streak10x:0,claimed:[],tokens:0,completions:0}};
+  const s = {coins:150, gems:3, abilityTokens:0, pets:[], autoSell:[], discovered:['bunny'], equipped:0, teamIds:[], unlockedSlots:1, nextId:1, gear:{swim:false,boots:false,charm:false,goldPotion:0,xpPotion:0,gemChancePotion:0,gemAmountPotion:0,damagePotion:0,luckPotion:0,goldUntil:0,xpUntil:0,gemChanceUntil:0,gemAmountUntil:0,damageUntil:0,luckUntil:0}, opened:[], daily:freshDaily(), stats:{wins:0,caught:0,hatched:0}, winStreak:0, streakMilestones:0, quickBattleMode:false, abyssalTrials:{voidGuardDefeated:false,voidLordWins:0}, ascension:{unlocked:false,challengeWins:0,unobtainableUnlocked:false}, progression:freshProgression(), tower:freshTower(), adventure:freshAdventure(), elitePlus:{level:1}, eliteTrials:{godlySummoned:false,godlyDefeated:false,streak10x:0,claimed:[],tokens:0,completions:0}};
   const p = mkPet(s,'bunny',1);
   s.pets.push(p); s.equipped = p.id; s.teamIds=[p.id];
   return s;
@@ -1199,7 +1220,7 @@ function loadState(){
                  gear:{swim:!!(s.gear&&s.gear.swim),boots:!!(s.gear&&s.gear.boots),charm:!!(s.gear&&s.gear.charm),goldPotion:Math.max(0,Math.floor(+(s.gear&&s.gear.goldPotion)||0)),xpPotion:Math.max(0,Math.floor(+(s.gear&&s.gear.xpPotion)||0)),gemChancePotion:Math.max(0,Math.floor(+(s.gear&&s.gear.gemChancePotion)||0)),gemAmountPotion:Math.max(0,Math.floor(+(s.gear&&s.gear.gemAmountPotion)||0)),damagePotion:Math.max(0,Math.floor(+(s.gear&&s.gear.damagePotion)||0)),luckPotion:Math.max(0,Math.floor(+(s.gear&&s.gear.luckPotion)||0)),goldUntil:Math.max(0,+(s.gear&&s.gear.goldUntil)||0),xpUntil:Math.max(0,+(s.gear&&s.gear.xpUntil)||0),gemChanceUntil:Math.max(0,+(s.gear&&s.gear.gemChanceUntil)||0),gemAmountUntil:Math.max(0,+(s.gear&&s.gear.gemAmountUntil)||0),damageUntil:Math.max(0,+(s.gear&&s.gear.damageUntil)||0),luckUntil:Math.max(0,+(s.gear&&s.gear.luckUntil)||0)},
                  opened:Array.isArray(s.opened)?s.opened.filter(v=>typeof v==='string'):[], autoSell:Array.isArray(s.autoSell)?s.autoSell.filter(v=>RARITY[v]):[], discovered:Array.isArray(s.discovered)?s.discovered.filter(v=>SPECIES[v]):[],
                  daily:s.daily&&typeof s.daily==='object'?s.daily:freshDaily(),
-                 stats:{wins:+(s.stats&&s.stats.wins)||0, caught:+(s.stats&&s.stats.caught)||0, hatched:+(s.stats&&s.stats.hatched)||0}, winStreak:Math.max(0,Math.floor(+s.winStreak||0)), streakMilestones:Math.max(0,Math.floor(+s.streakMilestones||0)), quickBattleMode:!!s.quickBattleMode, ascension:s.ascension&&typeof s.ascension==='object'?{unlocked:!!s.ascension.unlocked,challengeWins:Math.max(0,Math.floor(+s.ascension.challengeWins||0)),unobtainableUnlocked:!!s.ascension.unobtainableUnlocked||!!s.ascension.unlocked}:{unlocked:false,challengeWins:0,unobtainableUnlocked:false}, progression:normalizeProgression(s.progression), tower:normalizeTower(s.tower), bonus:s.bonus&&typeof s.bonus==='object'?s.bonus:{}, adventure:normalizeAdventure(s.adventure), elitePlus:{level:clamp(Math.floor(+(s.elitePlus&&s.elitePlus.level)||1),1,100)}, eliteTrials:{godlySummoned:!!(s.eliteTrials&&s.eliteTrials.godlySummoned),godlyDefeated:!!(s.eliteTrials&&s.eliteTrials.godlyDefeated),streak10x:clamp(Math.floor(+(s.eliteTrials&&s.eliteTrials.streak10x)||0),0,10),claimed:Array.isArray(s.eliteTrials&&s.eliteTrials.claimed)?[...new Set(s.eliteTrials.claimed.filter(x=>['summon','defeat','coins','final'].includes(x)))]:[],tokens:Math.max(0,Math.floor(+(s.eliteTrials&&s.eliteTrials.tokens)||0)),completions:Math.max(0,Math.floor(+(s.eliteTrials&&s.eliteTrials.completions)||0))}};
+                 stats:{wins:+(s.stats&&s.stats.wins)||0, caught:+(s.stats&&s.stats.caught)||0, hatched:+(s.stats&&s.stats.hatched)||0}, winStreak:Math.max(0,Math.floor(+s.winStreak||0)), streakMilestones:Math.max(0,Math.floor(+s.streakMilestones||0)), quickBattleMode:!!s.quickBattleMode, abyssalTrials:s.abyssalTrials&&typeof s.abyssalTrials==='object'?{voidGuardDefeated:!!s.abyssalTrials.voidGuardDefeated,voidLordWins:Math.max(0,Math.floor(+s.abyssalTrials.voidLordWins||0))}:{voidGuardDefeated:false,voidLordWins:0}, ascension:s.ascension&&typeof s.ascension==='object'?{unlocked:!!s.ascension.unlocked,challengeWins:Math.max(0,Math.floor(+s.ascension.challengeWins||0)),unobtainableUnlocked:!!s.ascension.unobtainableUnlocked||!!s.ascension.unlocked}:{unlocked:false,challengeWins:0,unobtainableUnlocked:false}, progression:normalizeProgression(s.progression), tower:normalizeTower(s.tower), bonus:s.bonus&&typeof s.bonus==='object'?s.bonus:{}, adventure:normalizeAdventure(s.adventure), elitePlus:{level:clamp(Math.floor(+(s.elitePlus&&s.elitePlus.level)||1),1,100)}, eliteTrials:{godlySummoned:!!(s.eliteTrials&&s.eliteTrials.godlySummoned),godlyDefeated:!!(s.eliteTrials&&s.eliteTrials.godlyDefeated),streak10x:clamp(Math.floor(+(s.eliteTrials&&s.eliteTrials.streak10x)||0),0,10),claimed:Array.isArray(s.eliteTrials&&s.eliteTrials.claimed)?[...new Set(s.eliteTrials.claimed.filter(x=>['summon','defeat','coins','final'].includes(x)))]:[],tokens:Math.max(0,Math.floor(+(s.eliteTrials&&s.eliteTrials.tokens)||0)),completions:Math.max(0,Math.floor(+(s.eliteTrials&&s.eliteTrials.completions)||0))}};
     let maxId = 0;
     s.pets.forEach(p=>{
       if(!p || !SPECIES[p.species]) return;
@@ -1376,6 +1397,8 @@ function ensureBonus(){
   if(!Array.isArray(state.bonus.expeditions)) state.bonus.expeditions=[];
 }
 function openActivities(tab='guild'){ensureBonus();refreshActivities();openOverlay('activities');setGuildTab(tab);sfx('click');}
+function ensureAbyssalTrials(){if(!state.abyssalTrials||typeof state.abyssalTrials!=='object')state.abyssalTrials={voidGuardDefeated:false,voidLordWins:0};state.abyssalTrials.voidGuardDefeated=!!state.abyssalTrials.voidGuardDefeated;state.abyssalTrials.voidLordWins=Math.max(0,Math.floor(+state.abyssalTrials.voidLordWins||0));return state.abyssalTrials;}
+function refreshVoidTrialActivity(){const root=$('voidTrialActivity');if(!root)return;const v=ensureAbyssalTrials();root.innerHTML='<div class="activity-muted" style="color:#dbeafe">'+(v.voidGuardDefeated?'✅ Void Guard defeated · Void Lord unlocked':'🔒 Defeat Void Guard first to unlock Void Lord')+'</div><div class="activity-muted" style="color:#dbeafe">Void Lord victories: '+v.voidLordWins+' · Abyssal drop chance: 10% per victory</div><button class="btn blue" id="voidGuardBtn">⚔️ Challenge Void Guard</button><button class="btn red" id="voidLordBtn" '+(!v.voidGuardDefeated?'disabled':'')+'>🌑 Challenge Void Lord</button>'; $('voidGuardBtn').onclick=()=>startVoidTrialBoss('voidGuard');$('voidLordBtn').onclick=()=>startVoidTrialBoss('voidLord');}
 function refreshQuickBattleSettings(){
   const toggle=$('quickBattleModeToggle');if(!toggle)return;
   toggle.checked=!!state.quickBattleMode;
@@ -1398,7 +1421,7 @@ function refreshTowerActivity(){
 
 function refreshActivities(){
   refreshQuickBattleSettings();
-  ensureBonus();refreshEliteTrials();refreshTowerActivity();
+  ensureBonus();refreshEliteTrials();refreshTowerActivity();refreshVoidTrialActivity();
   const opened=state.bonus.chests||0;
   $('chestActivity').innerHTML='<div class="activity-muted">Opened today: '+opened+'/3</div><button class="btn yellow" id="openBonusChest" '+(opened>=3?'disabled':'')+'>🎁 Open chest ('+(3-opened)+' left)</button><div class="activity-muted">Typical reward: 100–220 coins</div>';
   $('openBonusChest').onclick=()=>{if((state.bonus.chests||0)>=3)return;const tier=Math.random(),coins=Math.round((tier<.08?220:tier<.35?170:100+Math.floor(Math.random()*41))*goldBoost());state.bonus.chests++;state.coins+=coins;save();updateHUD();refreshActivities();toast('Chest opened! +'+coins+' coins 🪙');sfx('coin');};
@@ -1423,6 +1446,37 @@ function startBoss(boss){
   B={id:++battleSeq,party:fighters,partyIndex:leadIndex,p:fighters[leadIndex]||makeFighter(equippedPet(),'p',false),enemies:[enemy],targetIndex:0,e:enemy,wild,busy:true,over:false,boss:{...boss},difficulty,anim:{p:null},floats:[],fx:[],log:[],enter:performance.now(),catchAnim:null};
   const quickEnabled=applyQuickBattleMode();
   $('bResult').classList.remove('show');closeOverlay('activities');openOverlay('battle');sizeBattleCanvas();$('blog').innerHTML='';addLog('⚡ Elite+ '+difficulty+'x · '+difficulty+'x coins. 👑 '+boss.name+' challenges you!');if(quickEnabled)addLog('⚡ QUICK BATTLE ON! Both sides: 0 DEF · 8× HP.');updateBattleUI();const tok=B.id;sleep(900).then(()=>{if(B&&B.id===tok){B.busy=false;refreshButtons();}});
+}
+
+
+function strongestOwnedPetForVoid(){
+  const list=(state.pets||[]).filter(p=>SPECIES[p.species]);
+  if(!list.length)return equippedPet();
+  const rank=p=>RARITY_ORDER.indexOf(SPECIES[p.species].rarity);
+  const highestLevel=list.slice().sort((a,b)=>(+b.level||1)-(+a.level||1)||rank(b)-rank(a))[0];
+  const rarest=list.slice().sort((a,b)=>rank(b)-rank(a)||(+b.level||1)-(+a.level||1))[0];
+  const score=p=>{const st=petStats(p);return st.maxHp+st.atk*4+st.def*3+st.spd*2;};
+  // The trial adapts to whichever is stronger: the player's highest-level pet or rarest pet.
+  return score(highestLevel)>=score(rarest)?highestLevel:rarest;
+}
+function startVoidTrialBoss(stage){
+  const v=ensureAbyssalTrials();
+  if(B||(anyOverlayOpen()&&!isOpen('activities')))return;
+  if(stage==='voidLord'&&!v.voidGuardDefeated){toast('Defeat Void Guard first!');return;}
+  const best=strongestOwnedPetForVoid(),base=petStats(best),mult=stage==='voidGuard'?2:3;
+  const enemyPet={id:'void-'+stage,species:stage==='voidGuard'?'voidguard':'voidlord',level:best.level,xp:0,elite:false,iv:{hp:1,atk:1,def:1,spd:1}};
+  const enemy=makeFighter(enemyPet,'e0',true);
+  enemy.name=stage==='voidGuard'?'Void Guard':'Void Lord';enemy.rarity='abyssal';
+  enemy.max=Math.max(1,Math.round(base.maxHp*mult));enemy.hp=enemy.max;enemy.atk=Math.max(1,Math.round(base.atk*mult));enemy.def=Math.max(1,Math.round(base.def*mult));enemy.spd=Math.max(1,Math.round(base.spd*mult));enemy.base={max:enemy.max,atk:enemy.atk,def:enemy.def,spd:enemy.spd};
+  const party=activeTeamPets(),fighters=party.map(p=>makeFighter(p,'p',false)),leadIndex=Math.max(0,party.findIndex(p=>p.id===state.equipped));
+  B={id:++battleSeq,party:fighters,partyIndex:leadIndex,p:fighters[leadIndex]||makeFighter(equippedPet(),'p',false),enemies:[enemy],targetIndex:0,e:enemy,wild:enemyPet,busy:true,over:false,voidTrial:{stage,scale:mult,strongestPet:best.species,strongestLevel:best.level},difficulty:1,anim:{p:null},floats:[],fx:[],log:[],enter:performance.now(),catchAnim:null,abyssalPurpleTurns:0};
+  const quickEnabled=applyQuickBattleMode();$('bResult').classList.remove('show');closeOverlay('activities');openOverlay('battle');sizeBattleCanvas();$('blog').innerHTML='';
+  addLog('🌑 VOID RIFT · '+enemy.name.toUpperCase()+' ENTERED THE ARENA!');addLog('Boss scaling: '+mult+'× the combat stats of your strongest owned pet ('+SPECIES[best.species].name+' · Lv '+best.level+').');
+  if(stage==='voidLord')addLog('🏆 Win reward: 10% chance to obtain ABYSSAL · Abyssal Sovereign!');
+  else addLog('Defeat Void Guard to unlock the Void Lord.');
+  if(quickEnabled)addLog('⚡ QUICK BATTLE ON! Both sides: 0 DEF · 8× HP.');
+  updateBattleUI();progressionFX('boss',enemy.name.toUpperCase(),stage==='voidLord'?'THE FINAL VOID TRIAL':'THE FIRST VOID TRIAL','🌑');
+  const tok=B.id;sleep(950).then(()=>{if(B&&B.id===tok){B.busy=false;refreshButtons();}});
 }
 
 
@@ -1517,6 +1571,11 @@ function drawPet(c,sid,cx,cy,size,t,o){
   }
 
   // Eternal alone gets a moving rainbow aura and orbital rings.
+  if(rk==='abyssal'){
+    c.save();for(let ring=0;ring<2;ring++){c.save();c.rotate((ring?-.9:.62)*t+ring*.8);c.strokeStyle=ring?'#9f1239':'#2563eb';c.globalAlpha=.78;c.lineWidth=Math.max(2,r*.055);c.shadowColor=c.strokeStyle;c.shadowBlur=r*.18;c.beginPath();c.ellipse(0,0,r*(1.2+ring*.16),r*(.38+ring*.08),ring*.45,0,Math.PI*2);c.stroke();c.restore();}
+    for(let i=0;i<12;i++){const a=t*(.65+(i%3)*.18)+i*Math.PI/6,rr=r*(1.42+.07*Math.sin(t*2+i));const col=i%2?'#ef4444':'#3b82f6';c.fillStyle=col;c.shadowColor=col;c.shadowBlur=r*.2;c.beginPath();c.arc(Math.cos(a)*rr,Math.sin(a)*rr*.62,Math.max(1.8,r*.06),0,Math.PI*2);c.fill();}
+    c.restore();
+  }
   if(rk==='eternal'){
     c.save();
     for(let ring=0;ring<3;ring++){c.save();c.rotate(t*(ring%2?-.75:.52)+ring*1.05);c.strokeStyle=['#ff5ca8','#fbbf24','#55e6ff'][ring];c.globalAlpha=.72;c.lineWidth=Math.max(2,r*.045);c.beginPath();c.ellipse(0,0,r*(1.18+ring*.13),r*(.34+ring*.07),ring*.4,0,Math.PI*2);c.stroke();c.restore();}
@@ -1563,7 +1622,9 @@ function drawPet(c,sid,cx,cy,size,t,o){
 
   // body
   let bg;
-  if(rk==='ultimate'){
+  if(rk==='abyssal'){
+    bg=c.createLinearGradient(-r,-r*.22,r,r*.22);bg.addColorStop(0,'#071a3d');bg.addColorStop(.30,'#153765');bg.addColorStop(.50,'#27143c');bg.addColorStop(.72,'#68152e');bg.addColorStop(1,'#190a20');
+  }else if(rk==='ultimate'){
     bg=c.createLinearGradient(-r,0,r,0);
     bg.addColorStop(0,'#60a5fa'); bg.addColorStop(0.49,'#2563eb'); bg.addColorStop(0.51,'#ef4444'); bg.addColorStop(1,'#991b1b');
   }else{
@@ -2068,7 +2129,7 @@ function formatOdds(value){
 }
 function refreshShop(){
   const autoBox=$('autoSellOptions');
-  if(autoBox){ autoBox.innerHTML=RARITY_ORDER.filter(k=>k!=='eternal').map(k=>'<label><input type="checkbox" data-auto-sell="'+k+'" '+((state.autoSell||[]).includes(k)?'checked':'')+'> '+RARITY[k].name+'</label>').join(''); autoBox.querySelectorAll('input').forEach(ch=>ch.onchange=()=>{state.autoSell=Array.from(autoBox.querySelectorAll('input:checked')).map(x=>x.dataset.autoSell);save();}); }
+  if(autoBox){ autoBox.innerHTML=RARITY_ORDER.filter(k=>!['eternal','abyssal'].includes(k)).map(k=>'<label><input type="checkbox" data-auto-sell="'+k+'" '+((state.autoSell||[]).includes(k)?'checked':'')+'> '+RARITY[k].name+'</label>').join(''); autoBox.querySelectorAll('input').forEach(ch=>ch.onchange=()=>{state.autoSell=Array.from(autoBox.querySelectorAll('input:checked')).map(x=>x.dataset.autoSell);save();}); }
   const list=$('eggList'); list.innerHTML=''; shopCanvases=[];
   EGGS.forEach((egg,i)=>{
     const card=document.createElement('div'); card.className='egg-card';
@@ -2106,7 +2167,7 @@ function buyEgg(id){
   const pool=speciesOf(rk,egg.habitat);
   const pet=mkPet(state,pick(pool.length?pool:speciesOf(rk)),1);
   discoverPet(pet); state.stats.hatched++; recordGodlySummon(pet);
-  pet._autoSold=SPECIES[pet.species].rarity!=='eternal'&&(state.autoSell||[]).includes(SPECIES[pet.species].rarity);
+  pet._autoSold=!['eternal','abyssal'].includes(SPECIES[pet.species].rarity)&&(state.autoSell||[]).includes(SPECIES[pet.species].rarity);
   if(pet._autoSold){ pet._sellValue=petSellValue(pet); state.coins+=pet._sellValue; }
   else state.pets.push(pet);
   addDailyProgress('hatched');
@@ -2122,7 +2183,7 @@ function buyEggBatch(id){
   for(let i=0;i<10;i++){
       const rk=rollRarity(egg.id==='eternalFischer'?egg.weights:eggLuckWeights(egg.weights)), pool=speciesOf(rk,egg.habitat);
     const pet=mkPet(state,pick(pool.length?pool:speciesOf(rk)),1);
-    discoverPet(pet); recordGodlySummon(pet); pet._autoSold=SPECIES[pet.species].rarity!=='eternal'&&(state.autoSell||[]).includes(SPECIES[pet.species].rarity);
+    discoverPet(pet); recordGodlySummon(pet); pet._autoSold=!['eternal','abyssal'].includes(SPECIES[pet.species].rarity)&&(state.autoSell||[]).includes(SPECIES[pet.species].rarity);
     if(pet._autoSold){pet._sellValue=petSellValue(pet);state.coins+=pet._sellValue;} else state.pets.push(pet);
     pets.push(pet);
   }
@@ -2485,7 +2546,7 @@ function sizeBattleCanvas(){
 function eligibleWildSpecies(difficulty,habitat,preferredPool=null){
   const floor=minimumWildRarity(difficulty);
   const allowed=id=>{
-    const sp=SPECIES[id];if(!sp||sp.rarity==='unobtainable')return false;
+    const sp=SPECIES[id];if(!sp||sp.rarity==='unobtainable'||sp.rarity==='abyssal')return false;
     const rank=RARITY_ORDER.indexOf(sp.rarity);return rank>=floor&&rank>=0;
   };
   if(Array.isArray(preferredPool)){
@@ -2513,7 +2574,7 @@ function makeWild(level,habitat,difficulty=1,preferredPool=null){
 function makeFighter(pet,side,wild){
   const st=petStats(pet), sc=wild?0.9*(pet.elite?1.12:1):1, sp=SPECIES[pet.species];
   const f={pet,side,name:sp.name,level:pet.level,rarity:sp.rarity,
-    max:Math.round(st.maxHp*sc),atk:Math.round(st.atk*sc),def:Math.round(st.def*sc),spd:st.spd,hp:0,cd:0,stunned:false,stunTurns:0,abilityCd:0,abilityCdFresh:false,powerCd:0,powerCdFresh:false,signatureBuffTurns:0,signatureBuffFresh:false,signatureBuffType:null,defBreakTurns:0,defBreakFresh:false,defBreakPct:0,barrierTurns:0,berserkerTurns:0,overloadMeter:0,overloadTurns:0,damageReduction:0,guardTurns:0,tauntTurns:0,attackDownTurns:0,attackDownPct:0,phoenixReviveArmed:false,phoenixRevived:false,nextAttackMultiplier:1,elite:!!(wild&&pet.elite)};
+    max:Math.round(st.maxHp*sc),atk:Math.round(st.atk*sc),def:Math.round(st.def*sc),spd:st.spd,hp:0,cd:0,stunned:false,stunTurns:0,abilityCd:0,abilityCdFresh:false,powerCd:0,powerCdFresh:false,abyssalCd:0,abyssalCdFresh:false,signatureBuffTurns:0,signatureBuffFresh:false,signatureBuffType:null,defBreakTurns:0,defBreakFresh:false,defBreakPct:0,barrierTurns:0,berserkerTurns:0,overloadMeter:0,overloadTurns:0,damageReduction:0,guardTurns:0,tauntTurns:0,attackDownTurns:0,attackDownPct:0,phoenixReviveArmed:false,phoenixRevived:false,nextAttackMultiplier:1,elite:!!(wild&&pet.elite)};
   f.hp=f.max;f.base={max:f.max,atk:f.atk,def:f.def,spd:f.spd};return f;
 }
 const nm = f => String(f.side).startsWith('e')?(f.elite?'⭐ Elite Wild ':'Wild ')+f.name:((f.pet&&f.pet.elite)?'⭐ ELITE ⭐ ':'')+f.name;
@@ -2539,7 +2600,7 @@ function applyQuickBattleMode(){
 
 function catchChance(e){
   // UNOBTAINABLE pets are Marketplace-exclusive and can never be tamed.
-  if(!e||e.rarity==='unobtainable')return 0;
+  if(!e||e.rarity==='unobtainable'||e.rarity==='abyssal')return 0;
   const missing=1-e.hp/e.max;
   return clamp(RARITY[e.rarity].catchBase*(0.45+1.4*missing)*(state.gear.charm?1.12:1)*(e.elite?0.9:1),0.02,0.95);
 }
@@ -2604,9 +2665,12 @@ function refreshButtons(){
   const sk=SPECIES[B.p.pet.species].skill;
   const mp=!!B.mpBattle;
   const isEternal=B.p.pet.species==='eternaldragon'&&!mp;
+  const isAbyssal=B.p.pet.species==='abyssalsovereign'&&!mp;
   const powerKey=SPECIES[B.p.pet.species].power,powerData=powerKey?SIGNATURE_POWERS[powerKey]:null;
   $('bAttack').style.display='flex';$('bAttack').disabled=!can;
-  if(isEternal){
+  if(isAbyssal){
+    $('bAttack').innerHTML='<b>🔵🔴 RIFT CRASH</b><small>1× all · 50% stun 2 turns</small>';$('bSpecial').style.display='flex';$('bSpecial').disabled=!can||B.p.abyssalCd>0;$('bSpecial').innerHTML='<b>🟣 HOLLOW PURPLE</b><small>'+(B.p.abyssalCd>0?'Cooldown: '+B.p.abyssalCd+' turns':'10× all · stun 4 turns · CD 7')+'</small>';$('bPower').style.display='none';
+  }else if(isEternal){
     $('bAttack').innerHTML='<b>✦ CREATION</b><small>Heal 20% · Cleanse</small>';
     $('bSpecial').style.display='flex';$('bSpecial').disabled=!can;$('bSpecial').innerHTML='<b>✧ DOMINION</b><small>3× all · Ignore 35% DEF</small>';
     $('bPower').style.display='flex';$('bPower').disabled=!can;$('bPower').innerHTML='<b>◈ PRESERVATION</b><small>20% damage reduction · 2 turns</small>';
@@ -2617,28 +2681,28 @@ function refreshButtons(){
     if(powerData){$('bPower').innerHTML='<b>'+powerData.icon+' '+powerData.name+'</b><small>'+(B.p.powerCd>0?'Cooldown: '+B.p.powerCd+' turns':'READY!')+'</small>'; }
     $('bPower').disabled=!can||!powerData||B.p.powerCd>0;
   }
-  if(!isEternal){
+  if(!isEternal&&!isAbyssal){
     $('bSpecial').style.display=powerData?'none':'flex';
     $('bSpecial').disabled=!can||B.p.cd>0;
   }
   $('bAbility').style.display=(B.p.pet&&B.p.pet.ability&&ABILITIES[B.p.pet.ability])?'flex':'none';
   if(B.p.pet&&B.p.pet.ability&&ABILITIES[B.p.pet.ability]){const a=ABILITIES[B.p.pet.ability];$('bAbility').innerHTML='<b>'+a.icon+' '+a.name+'</b><small>'+(B.p.abilityCd>0?'Cooldown: '+B.p.abilityCd+' turns':'READY!')+'</small>';}
   $('bAbility').disabled=!can||!B.p.pet||!B.p.pet.ability||B.p.abilityCd>0;
-  if(!isEternal){
+  if(!isEternal&&!isAbyssal){
     $('bPower').style.display=powerData?'flex':'none';
     if(powerData){$('bPower').innerHTML='<b>'+powerData.icon+' '+powerData.name+'</b><small>'+(B.p.powerCd>0?'Cooldown: '+B.p.powerCd+' turns':'READY!')+'</small>'; }
     $('bPower').disabled=!can||!powerData||B.p.powerCd>0;
   }
   $('bCatch').style.display=mp?'none':'flex';
   $('bRun').style.display='flex';
-  $('bCatch').disabled=!can||B.enemies.length>1||!!B.worldBoss||!!B.ascensionChallenge||!!B.tower||B.e.rarity==='unobtainable';
-  $('bRun').disabled=mp?false:!can;
+  $('bCatch').disabled=!can||B.enemies.length>1||!!B.worldBoss||!!B.ascensionChallenge||!!B.tower||!!B.voidTrial||B.e.rarity==='unobtainable';
+  $('bRun').disabled=mp?false:(!can||!!B.voidTrial);
   $('bRun').innerHTML=mp?'<b>🚪 Leave</b><small>Exit multiplayer fight</small>':'<b>🏃 Run</b><small>80% escape</small>';
   $('bSwitch').style.display=(B.party&&B.party.length>1)?'block':'none';
   $('bSwitch').disabled=!can||B.party.filter(f=>f.hp>0).length<2;
   $('bSwitch').innerHTML='<b>🔄 Switch</b><small>'+(B.party&&B.party.length>1?'Change active pet':'No teammate')+'</small>';
-  if(!isEternal)$('bSpecial').innerHTML='<b>✨ '+sk.name+'</b><small>'+(B.p.cd>0?'Ready in '+B.p.cd+' turn'+(B.p.cd>1?'s':''):SKILLS[sk.type].short)+'</small>';
-  $('bCatch').innerHTML='<b>🔮 Tame</b><small>'+(B.e.rarity==='unobtainable'?'Marketplace only':((B.worldBoss||B.ascensionChallenge||B.tower)?'Tower/Boss fights cannot be tamed':(B.enemies.length>1?'Solo fights only':Math.round(catchChance(B.e)*100)+'% chance')))+'</small>';
+  if(!isEternal&&!isAbyssal)$('bSpecial').innerHTML='<b>✨ '+sk.name+'</b><small>'+(B.p.cd>0?'Ready in '+B.p.cd+' turn'+(B.p.cd>1?'s':''):SKILLS[sk.type].short)+'</small>';
+  $('bCatch').innerHTML='<b>🔮 Tame</b><small>'+(B.e.rarity==='unobtainable'?'Marketplace only':((B.worldBoss||B.ascensionChallenge||B.tower||B.voidTrial)?'Tower/Boss fights cannot be tamed':(B.enemies.length>1?'Solo fights only':Math.round(catchChance(B.e)*100)+'% chance')))+'</small>';
 }
 function startBattle(){
   if(B||anyOverlayOpen()) return;
@@ -2734,7 +2798,7 @@ function tickFighterEffects(f){
 async function showAbilityVisual(key,focusSide='p'){
   const data=ABILITIES[key]||SIGNATURE_POWERS[key],scene=$('abilityScene');if(!data||!scene||!B)return;
   const battle=B,battleId=B.id;
-  const durations={forcefield:1050,meteor:2200,rebirth:1450,thunder:1450,restoration:1500,berserker:1150,armorbreak:1150,shatter:1100,fireBreath:1550,celestialCall:1650,twinflareStrike:1400,voidAegis:1250,cerberusWrath:1550,timeLockClone:1900,blackHole:2200,eternalRebirth:1900,tripleAnnihilation:1700,timeCollapse:2100,absoluteFortress:1800,oblivion:1750,starfall:2200,endlessNightmare:1900,divineExecution:2100,realityRewrite:2600};
+  const durations={abyssalRed:1050,abyssalBlue:1050,abyssalHollowPurple:2300,forcefield:1050,meteor:2200,rebirth:1450,thunder:1450,restoration:1500,berserker:1150,armorbreak:1150,shatter:1100,fireBreath:1550,celestialCall:1650,twinflareStrike:1400,voidAegis:1250,cerberusWrath:1550,timeLockClone:1900,blackHole:2200,eternalRebirth:1900,tripleAnnihilation:1700,timeCollapse:2100,absoluteFortress:1800,oblivion:1750,starfall:2200,endlessNightmare:1900,divineExecution:2100,realityRewrite:2600};
   const dur=durations[key]||1300;
   B.abilityFx={key,start:performance.now(),dur,focusSide,targetSide:B.e&&B.e.side};
   scene.className='ability-scene '+key+' show';
@@ -2751,6 +2815,7 @@ function tickAbilityCooldowns(){
     if(!f)return;
     if(f.abilityCdFresh)f.abilityCdFresh=false;else if(f.abilityCd>0)f.abilityCd=Math.max(0,f.abilityCd-1);
     if(f.powerCdFresh)f.powerCdFresh=false;else if(f.powerCd>0)f.powerCd=Math.max(0,f.powerCd-1);
+    if(f.abyssalCdFresh)f.abyssalCdFresh=false;else if(f.abyssalCd>0)f.abyssalCd=Math.max(0,f.abyssalCd-1);
   });
 }
 async function useBattleAbility(){
@@ -2910,9 +2975,41 @@ async function useEternalPower(which){
   updateBattleUI();return true;
 }
 
+async function useAbyssalPower(which){
+  if(!B||!B.p||B.mpBattle||B.p.pet.species!=='abyssalsovereign')return false;
+  const battle=B,f=B.p;
+  if(which==='special'&&f.abyssalCd>0){toast('Hollow Purple ready in '+f.abyssalCd+' turns!');return false;}
+  const targets=livingEnemies();if(!targets.length)return false;
+  if(which==='basic'){
+    const color=Math.random()<.5?'red':'blue';
+    await showAbilityVisual(color==='red'?'abyssalRed':'abyssalBlue',f.side);
+    if(B!==battle)return true;
+    for(const foe of livingEnemies()){
+      const r=calcDamage(f,foe,1);foe.hp=Math.max(0,foe.hp-r.dmg);B.anim[foe.side]={type:'hurt',start:performance.now(),dur:520};
+      addFloat(foe.side,'-'+r.dmg,color==='red'?'#fb7185':'#60a5fa',true);addFx(foe.side,'strike');
+    }
+    const stunned=Math.random()<.5;
+    if(stunned){livingEnemies().forEach(foe=>{foe.stunTurns=Math.max(foe.stunTurns||0,2);addFloat(foe.side,'STUN · 2 TURNS','#bfdbfe',true);});addLog('🌑 RIFT CRASH! '+color.toUpperCase()+' energy struck every enemy and trapped them for 2 turns!');}
+    else addLog('🌑 RIFT CRASH! '+color.toUpperCase()+' energy struck every enemy for normal 1× damage!');
+    sfx('crit');
+  }else{
+    f.abyssalCd=7;f.abyssalCdFresh=true;
+    await showAbilityVisual('abyssalHollowPurple',f.side);
+    if(B!==battle)return true;
+    for(const foe of livingEnemies()){
+      const r=calcDamage(f,foe,10);foe.hp=Math.max(0,foe.hp-r.dmg);foe.stunTurns=Math.max(foe.stunTurns||0,4);
+      B.anim[foe.side]={type:'hurt',start:performance.now(),dur:720};addFloat(foe.side,'-'+r.dmg,'#f5d0fe',true);addFloat(foe.side,'STUN · 4 TURNS','#e9d5ff',true);addFx(foe.side,'strike');
+      await sleep(140);if(B!==battle)return true;
+    }
+    B.abyssalPurpleTurns=4;
+    addLog('🟣 HOLLOW PURPLE! RED + BLUE fused into one annihilating sphere. Every enemy took 10× damage and is stunned for 4 turns!');sfx('win');
+  }
+  updateBattleUI();return true;
+}
+
 function checkBossPhase(def){
   if(!B||!def||!String(def.side).startsWith('e')||def.hp<=0)return;
-  const isBoss=!!(B.boss||B.worldBoss||B.ascensionChallenge||(B.tower&&B.tower.isBoss));
+  const isBoss=!!(B.boss||B.worldBoss||B.ascensionChallenge||B.voidTrial||(B.tower&&B.tower.isBoss));
   if(!isBoss)return;
   const ratio=def.hp/Math.max(1,def.max),phase=Math.max(1,Math.floor(+def.bossPhase||1));
   if(ratio<=0.5&&phase<2){
@@ -2975,7 +3072,7 @@ async function enemyTurn(){
     if(!B||B.id!==tok||B.over)return;
     if(B.p.hp<=0){if(!switchPartyPet(true)){await defeat();return;}}
   }
-  if(B&&B.id===tok){if(B.timeLockVisual>0)B.timeLockVisual--;tickFighterEffects(B.p);if(B.party)B.party.forEach(f=>{if(f!==B.p)tickFighterEffects(f);});}
+  if(B&&B.id===tok){if(B.abyssalPurpleTurns>0)B.abyssalPurpleTurns--;if(B.timeLockVisual>0)B.timeLockVisual--;tickFighterEffects(B.p);if(B.party)B.party.forEach(f=>{if(f!==B.p)tickFighterEffects(f);});}
 }
 async function playerAct(kind){
   if(!B) return;
@@ -2987,9 +3084,10 @@ async function playerAct(kind){
   try{
     const p=B.p,e=B.e;
     if(kind==='switch'){if(!switchPartyPet(false)){B.busy=false;refreshButtons();return;}await sleep(250);if(!same())return;}
-    else if(kind==='attack'){if(p.pet.species==='eternaldragon'){const used=await useEternalPower('creation');if(!same()||!used)return;}else await attackSeq(p,e,null);}
+    else if(kind==='attack'){if(p.pet.species==='eternaldragon'){const used=await useEternalPower('creation');if(!same()||!used)return;}else if(p.pet.species==='abyssalsovereign'){const used=await useAbyssalPower('basic');if(!same()||!used)return;}else await attackSeq(p,e,null);}
     else if(kind==='special'){
-      if(p.pet.species==='eternaldragon'){const used=await useEternalPower('dominion');if(!same()||!used)return;}
+      if(p.pet.species==='abyssalsovereign'){const used=await useAbyssalPower('special');if(!same()||!used)return;}
+      else if(p.pet.species==='eternaldragon'){const used=await useEternalPower('dominion');if(!same()||!used)return;}
       else{if(!B.mpBattle&&SPECIES[p.pet.species].power){toast('This pet uses its unique signature power instead!');return;}if(p.cd>0)return;p.cd=3;await attackSeq(p,e,SPECIES[p.pet.species].skill);}
     }
     else if(kind==='ability'){
@@ -3000,7 +3098,7 @@ async function playerAct(kind){
       else{if(p.powerCd>0){toast('Power ready in '+p.powerCd+' turns!');return;}const used=await usePetPower();if(!same()||!used)return;}
     }
     else if(kind==='catch'){
-      if(B.worldBoss||B.ascensionChallenge||B.tower){addLog('Tower and boss fights cannot be tamed!');return;}
+      if(B.worldBoss||B.ascensionChallenge||B.tower||B.voidTrial){addLog('Tower and boss fights cannot be tamed!');return;}
       if(B.enemies.length>1){addLog('Taming is available in solo encounters only.');return;}
       const ok=await tryCatch();if(!same()||ok)return;
     }
@@ -3094,6 +3192,8 @@ async function victory(){
   });
   if(B.isTriple)totalCoins=Math.round(totalCoins*1.2); // 20% squad-clear bonus
   if(B.boss){totalCoins=Math.round(B.boss.coins*goldBoost()*difficultyCoinBoost(B.difficulty));totalXp=Math.round(totalXp*1.5);state.bonus.bosses[B.boss.id]=true;const unlock=B.boss.id==='forest'?2:(B.boss.id==='ocean'?3:3);if((state.unlockedSlots||1)<unlock){state.unlockedSlots=unlock;addLog('🔓 Battle team expanded! '+unlock+' pet slots unlocked.');}}
+  let abyssalDropPet=null,abyssalDropWon=false;
+  if(B.voidTrial){const trials=ensureAbyssalTrials();totalCoins+=B.voidTrial.stage==='voidGuard'?25000:55000;gems+=B.voidTrial.stage==='voidGuard'?35:90;if(B.voidTrial.stage==='voidGuard'){trials.voidGuardDefeated=true;addLog('🔓 VOID LORD UNLOCKED! You can now challenge the final boss.');}else{trials.voidLordWins++;abyssalDropWon=Math.random()<0.10;if(abyssalDropWon){abyssalDropPet=mkPet(state,'abyssalsovereign',clamp(B.voidTrial.strongestLevel||1,1,MAX_LEVEL));state.pets.push(abyssalDropPet);discoverPet(abyssalDropPet);addLog('🌑 ABYSSAL DROP! You obtained the Abyssal Sovereign!');sfx('win');}else addLog('The Void Lord fell, but the Abyssal Sovereign did not appear this time.');}}
   if(B.worldBoss){const pg=ensureProgression(),first=!pg.worldBosses[B.worldBoss.id];totalCoins+=Math.round(B.worldBoss.rewardCoins*(first?1:0.45)*goldBoost());gems+=first?B.worldBoss.rewardGems:Math.max(1,Math.floor(B.worldBoss.rewardGems/3));if(first){pg.worldBosses[B.worldBoss.id]=true;pg.worldBossWins++;if(pg.worldBossWins===1)pg.evolutionCores++;}}
   if(B.ascensionChallenge){state.ascension.unlocked=true;state.ascension.unobtainableUnlocked=true;state.ascension.challengeWins=(state.ascension.challengeWins||0)+1;ensureEliteSystems().tokens=Math.max(0,ensureEliteSystems().tokens-10);}
   if(B.tower){
@@ -3134,6 +3234,7 @@ async function victory(){
   body+='<div class="line">⭐ '+totalXp+' team XP</div>';
   if(levelUps.length)body+='<div class="line">⬆️ Level up: '+levelUps.map(u=>SPECIES[u.pet.species].name+' '+u.old+'→'+u.pet.level).join(', ')+'</div>';
   if(B.worldBoss)body+='<div class="line">👑 World Boss cleared · progress saved!</div>';
+  if(B.voidTrial){if(B.voidTrial.stage==='voidGuard')body+='<div class="line">🔓 Void Lord unlocked! Final trial available in Guild Hall → Void Rift.</div>';else body+='<div class="line">🌑 Void Lord victories: '+ensureAbyssalTrials().voidLordWins+' · Abyssal drop chance: 10% per win.</div>'+(abyssalDropWon?'<div class="line" style="color:#6d28d9;font-weight:1000">ABYSSAL SOVEREIGN OBTAINED! · Lv '+abyssalDropPet.level+'</div>':'<div class="line">No Abyssal drop this time · Try again!</div>');}
   if(B.ascensionChallenge)body+='<div class="line">🌟 Ascension complete! Levels 51–100 unlocked for all pets. UNOBTAINABLE pets can now reach Level 300!</div>';
   if(state.eliteTrials&&state.eliteTrials.tokens>=10&&!state.ascension.unlocked)body+='<div class="line">🌟 10 Elite Tokens ready! Start Ascension in Guild Hall.</div>';
   if(towerReward){
@@ -3142,6 +3243,7 @@ async function victory(){
     if(towerReward.milestone.length)body+='<div class="line">🎁 EXCLUSIVE REWARD: '+towerReward.milestone.join(' · ')+'</div>';
     body+='<div class="line">🔓 Floor '+(towerReward.floor+1)+' unlocked!</div>';
   }
+  if(B.voidTrial){const stage=B.voidTrial.stage;showResult(abyssalDropWon?'ABYSSAL DROP! 🌑':(stage==='voidGuard'?'VOID GUARD DEFEATED!':'VOID LORD DEFEATED!'),body,()=>{closeBattle(false);openActivities('abyssal');},abyssalDropPet?'abyssalsovereign':null);return;}
   if(B.tower){
     const nextFloor=towerReward.floor+1;
     showResult('FLOOR '+towerReward.floor+' CLEARED! 🗼',body,()=>{closeBattle(false);startTowerBattle(nextFloor);},null);
@@ -3155,11 +3257,11 @@ async function defeat(){
   B.over=true; resetEliteBattleStreak(); state.winStreak=0; save(); addLog(nm(B.p)+' fainted! Your win streak reset.'); sfx('lose');
   B.anim.p={type:'faint',start:performance.now(),dur:700};
   await sleep(850); if(!same()) return;
-  const towerFloor=B.tower?B.tower.floor:0;
+  const towerFloor=B.tower?B.tower.floor:0,voidTrialStage=B.voidTrial?B.voidTrial.stage:null;
   const lost=Math.min(state.coins,Math.round(state.coins*0.1));
   state.coins-=lost; save(); updateHUD();
   const lossBody='<div class="line">'+(lost?'You dropped 🪙 '+lost+'.':'Better luck next time!')+'</div><div style="font-size:14px;color:#64748b">Your pets were healed back at the start.</div>'+(towerFloor?'<div class="line">♾️ Tower run ended at Floor '+towerFloor+'. Your next unlocked floor is still Floor '+towerFloor+'.</div>':'');
-  showResult(towerFloor?'TOWER RUN ENDED 😵':'Defeated 😵',lossBody,()=>{closeBattle(true);if(towerFloor){refreshActivities();openOverlay('activities');}},null);
+  showResult(voidTrialStage?'VOID TRIAL FAILED':(towerFloor?'TOWER RUN ENDED 😵':'Defeated 😵'),lossBody,()=>{closeBattle(true);if(towerFloor){refreshActivities();openOverlay('activities');}else if(voidTrialStage){openActivities('abyssal');}},null);
   if(towerFloor)$('rBtn').textContent='Back to Guild Hall';
 }
 
@@ -3181,6 +3283,7 @@ function drawArena(c,w,h,t){
   c.fillStyle=g; c.fillRect(0,hor,w,h-hor);
   c.fillStyle='rgba(255,255,255,0.06)';
   for(let i=0;i<6;i+=2) c.fillRect(0,hor+(h-hor)*i/6,w,(h-hor)/6);
+  if(B&&B.abyssalPurpleTurns>0){const pulse=.92+.08*Math.sin(t*4);c.save();c.fillStyle='rgba(67,20,115,'+(0.84*pulse)+')';c.fillRect(0,0,w,h);const voidGlow=c.createRadialGradient(w*.5,h*.48,4,w*.5,h*.48,Math.max(w,h)*.72);voidGlow.addColorStop(0,'rgba(168,85,247,.58)');voidGlow.addColorStop(.55,'rgba(88,28,135,.30)');voidGlow.addColorStop(1,'rgba(8,5,28,.72)');c.fillStyle=voidGlow;c.fillRect(0,0,w,h);c.restore();}
 }
 function getAnim(side,now){
   const a=B.anim[side]; if(!a) return null;
@@ -3269,7 +3372,24 @@ function drawAbilityEffects(now){
   const playerPos=fighterPos('p'),playerSize=playerPos.size;
   const focus=fx.focusSide||'p';
   const focusPos=fighterPos(focus),focusF=(B.party||[]).find(f=>f.side===focus)||B.p;
-  if(fx.key==='forcefield'){
+  if(fx.key==='abyssalRed'||fx.key==='abyssalBlue'||fx.key==='abyssalHollowPurple'){
+    bctx.save();
+    const foes=(B.enemies||[B.e]).filter(e=>e&&e.hp>0);
+    if(fx.key==='abyssalHollowPurple'){
+      const veil=Math.sin(Math.PI*p)*.65;bctx.fillStyle='rgba(91,33,182,'+Math.max(.45,veil)+')';bctx.fillRect(0,0,bw,bh);
+      const center={x:bw*.52,y:bh*.47};const orbR=Math.max(18,playerSize*(.18+ease*.42));
+      const redX=lerp(playerPos.x,center.x,Math.min(1,p*1.65)),blueX=lerp(playerPos.x,center.x,Math.min(1,p*1.65));
+      const redY=lerp(playerPos.y,center.y-playerSize*.3,Math.min(1,p*1.65)),blueY=lerp(playerPos.y,center.y+playerSize*.3,Math.min(1,p*1.65));
+      drawAbilityRing(redX,redY,orbR*.72,'#ef4444',1-p*.25,8);drawAbilityRing(blueX,blueY,orbR*.72,'#3b82f6',1-p*.25,8);
+      const converge=clamp((p-.18)/.35,0,1),orbX=lerp((redX+blueX)/2,center.x,converge),orbY=lerp((redY+blueY)/2,center.y,converge);
+      const grad=bctx.createRadialGradient(orbX-orbR*.2,orbY-orbR*.2,2,orbX,orbY,orbR*1.7);grad.addColorStop(0,'#fff');grad.addColorStop(.18,'#f5d0fe');grad.addColorStop(.48,'#c026d3');grad.addColorStop(.76,'#6d28d9');grad.addColorStop(1,'rgba(49,12,90,0)');bctx.fillStyle=grad;bctx.shadowColor='#c026d3';bctx.shadowBlur=orbR*1.4;bctx.beginPath();bctx.arc(orbX,orbY,orbR*1.7,0,Math.PI*2);bctx.fill();
+      const impact=clamp((p-.55)/.45,0,1);foes.forEach((foe,i)=>{const pos=fighterPos(foe.side),q=clamp((impact-i*.06),0,1);if(q>0){drawAbilityRing(pos.x,pos.y,pos.size*(.25+q*1.2),'#e879f9',1-q,8);drawAbilityRing(pos.x,pos.y,pos.size*(.15+q*.8),'#fff',1-q,3);}});
+      bctx.fillStyle='#fff';bctx.font='1000 '+Math.max(22,playerSize*.42)+'px sans-serif';bctx.textAlign='center';bctx.shadowColor='#d946ef';bctx.shadowBlur=22;bctx.fillText('HOLLOW PURPLE',bw*.5,bh*.14);
+    }else{
+      const color=fx.key==='abyssalRed'?'#ef4444':'#3b82f6';foes.forEach((foe,i)=>{const pos=fighterPos(foe.side),delay=i*.13,q=clamp((elapsed-delay*1000)/fx.dur,0,1);if(q<=0)return;const sx=playerPos.x,sy=playerPos.y,xx=lerp(sx,pos.x,q*q),yy=lerp(sy,pos.y,q*q);drawAbilityRing(xx,yy,playerSize*(.07+Math.sin(q*Math.PI)*.16),color,1-q*.2,7);bctx.fillStyle=color;bctx.shadowColor=color;bctx.shadowBlur=25;bctx.beginPath();bctx.arc(xx,yy,Math.max(9,playerSize*.13),0,Math.PI*2);bctx.fill();drawAbilityRing(pos.x,pos.y,pos.size*(.12+q*.72),color,q,5);});
+    }
+    bctx.restore();
+  }else if(fx.key==='forcefield'){
     const r=playerSize*(0.35+ease*0.82);
     drawAbilityRing(focusPos.x,focusPos.y,r,'#67e8f9',1-p,6);
     drawAbilityRing(focusPos.x,focusPos.y,r*0.78,'#cffafe',(1-p)*0.85,2);
@@ -3671,9 +3791,9 @@ function setShopTab(tab='egg'){
 function openShop(tab='egg'){setShopTab(tab);openOverlay('shop');sfx('click');}
 function openGearShop(){openShop('gear');}
 function setGuildTab(tab='guild'){
-  const quests=tab==='quests';$('guildMainPanel').style.display=quests?'none':'block';$('guildQuestsPanel').style.display=quests?'block':'none';
+  const quests=tab==='quests',abyssal=tab==='abyssal';$('guildMainPanel').style.display=(!quests&&!abyssal)?'block':'none';$('guildQuestsPanel').style.display=quests?'block':'none';$('abyssalTrialsPanel').style.display=abyssal?'block':'none';
   document.querySelectorAll('[data-guild-tab]').forEach(b=>b.classList.toggle('active',b.dataset.guildTab===tab));
-  if(quests){ensureDailyTasks();refreshTasks();}else refreshActivities();
+  if(quests){ensureDailyTasks();refreshTasks();}else if(abyssal){refreshVoidTrialActivity();}else refreshActivities();
 }
 function openTasks(){openActivities('quests');}
 function openAdmin(){openOverlay('admin');adminRefreshPetOptions();sfx('click');}
@@ -4205,9 +4325,9 @@ initProgressionExpansion();
   }
   function marketItems(){
     if(marketMode==='buy'){
-      return Object.entries(SPECIES).filter(([id,sp])=>sp.rarity!=='eternal').map(([id,sp])=>({id,sp,p:null}));
+      return Object.entries(SPECIES).filter(([id,sp])=>!['eternal','abyssal'].includes(sp.rarity)).map(([id,sp])=>({id,sp,p:null}));
     }
-    return (state.pets||[]).map(p=>({id:p.id,p,sp:SPECIES[p.species]})).filter(x=>x.sp&&x.sp.rarity!=='eternal');
+    return (state.pets||[]).map(p=>({id:p.id,p,sp:SPECIES[p.species]})).filter(x=>x.sp&&!['eternal','abyssal'].includes(x.sp.rarity));
   }
   function renderMarket(){
     const grid=marketEl('marketGrid'),status=marketEl('marketStatus'),count=marketEl('marketCount');
@@ -4282,7 +4402,7 @@ initProgressionExpansion();
     });
   }
   function buyMarketPet(speciesId,species,amount,field,requestedLevel=1){
-    if(!SPECIES[speciesId]||species.rarity==='eternal'||!marketRanges[species.rarity])return;
+    if(!SPECIES[speciesId]||['eternal','abyssal'].includes(species.rarity)||!marketRanges[species.rarity])return;
     amount=Math.max(0,Math.floor(Number(amount)||0));
     if(!['coins','gems'].includes(field)||amount<=0)return;
     if(species.rarity==='unobtainable'&&field!=='coins'){marketEl('marketStatus').textContent='UNOBTAINABLE pets can only be bought with coins.';return;}
