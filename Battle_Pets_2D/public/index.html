@@ -398,7 +398,7 @@ select.mp-input,select.mp-select{appearance:none;background-image:linear-gradien
   <div class="actions">
     <button class="btn yellow" id="btnShop">🛍️ Shop <small>Egg · Gear</small></button>
     <button class="btn blue" id="btnPets">🐾 Pets</button>
-    <button class="btn red" id="btnBattle">⚔️ Battle Wild Pet</button><button class="btn green" id="btnQuickBattle">⚡ Quick Battle · Enemy DEF 0</button>
+    <button class="btn red" id="btnBattle">⚔️ Battle Wild Pet</button>
     <button class="btn yellow" id="btnActivities">🏆 Guild Hall <small>Guild · Gem Quests</small></button>
     <button class="btn green" id="btnAdventure">🧭 Adventure</button>
     <button class="btn purple" id="btnElitePlus">⚡ Elite+ <small id="eliteButtonLevel">1x · Normal</small></button>
@@ -409,6 +409,7 @@ select.mp-input,select.mp-select{appearance:none;background-image:linear-gradien
 
 <div id="toasts"></div>
 <style id="marketplaceStyles">
+.quick-toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:2px solid #38bdf8;border-radius:12px;background:#fff;color:#0f172a;font-weight:900}.quick-toggle-row span{display:flex;flex-direction:column;gap:3px}.quick-toggle-row small{font-size:12px;color:#475569}.quick-toggle-row input{width:28px;height:28px;accent-color:#0284c7;flex:0 0 auto}
 .market-shell{background:linear-gradient(145deg,#08b9f0,#0785d8);padding:12px;color:white;border:3px solid #0879bb;border-radius:15px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
 .market-toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:8px}.market-topbtn{border-radius:25px;padding:10px 16px;font-size:17px;font-weight:900;border:2px solid rgba(0,0,0,.15)}.market-topbtn.buy{background:#22c55e;color:white}.market-topbtn.sell{background:#ef4444;color:white}.market-topbtn.inactive{opacity:.65;filter:saturate(.7)}
 .market-sort{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;align-items:center;margin-left:auto}.market-sort button{border-radius:18px;background:#0284c7;color:white;padding:7px 9px;font-size:12px;border:1px solid #bae6fd}.market-controls{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}.market-controls input{min-width:140px;flex:1;border-radius:20px;padding:9px;border:2px solid #60a5fa}.market-filter{border-radius:20px;padding:8px 12px;background:#dbeafe;color:#1e293b;font-weight:bold;border:2px solid #64748b;margin:2px;white-space:nowrap}.market-filter.active{background:#facc15;color:#422006}#marketFilters{display:flex;gap:4px;overflow-x:auto;max-width:100%;padding:2px 0;flex:1 1 100%;scrollbar-width:thin}.market-sort button.active{background:#facc15;color:#422006;border-color:#fef08a}.market-card button:disabled{opacity:.45;filter:grayscale(.65);cursor:not-allowed}.market-empty{grid-column:1/-1;text-align:center;padding:28px 12px;color:#e0f2fe;font-weight:800}.market-count{font-size:12px;font-weight:800;color:#e0f2fe;margin:4px 2px 8px}
@@ -470,6 +471,11 @@ select.mp-input,select.mp-select{appearance:none;background-image:linear-gradien
       </div>
       <div id="guildMainPanel">
 <p class="hint">Take on guild challenges, claim rewards, send pets on expeditions, and prove your team is Elite.</p>
+      <section class="activity-card" style="margin-bottom:10px;border-color:#0ea5e9;background:linear-gradient(135deg,#eff6ff,#e0f2fe)">
+        <h3>⚡ Quick Battle Mode</h3>
+        <p>When enabled, BOTH your team and every PvE opponent have 0 DEF and 8× HP. This applies automatically to normal wild battles, Guild Hall bosses, World Bosses, and the Ascension Gate. Multiplayer PvP keeps its server-controlled rules. Turn it off for normal battles.</p>
+        <label class="quick-toggle-row" for="quickBattleModeToggle"><span><b>Quick Battle Mode</b><small id="quickBattleSettingStatus">OFF · Normal battle stats</small></span><input id="quickBattleModeToggle" type="checkbox" aria-label="Enable Quick Battle Mode"></label>
+      </section>
       <section class="activity-card" style="margin-bottom:10px;border-color:#c4b5fd">
         <h3>⚡ Elite Ascension Trials</h3>
         <p>Complete all four challenges to earn an Elite Token. After claiming it, the trials reset so you can earn another token!</p>
@@ -534,16 +540,17 @@ select.mp-input,select.mp-select{appearance:none;background-image:linear-gradien
     <div class="sh-body">
       <div class="elite-panel">
         <div style="font-size:14px;color:#475569">Choose your challenge</div>
-        <div class="elite-slider"><input id="eliteDifficultySlider" type="range" min="1" max="50" step="1" value="1"><div class="elite-number" id="eliteDifficultyNumber">1x</div></div>
+        <div class="elite-slider"><input id="eliteDifficultySlider" type="range" min="1" max="100" step="1" value="1"><div class="elite-number" id="eliteDifficultyNumber">1x</div></div>
         <div id="eliteDifficultyInfo" style="font-weight:900;text-align:center;color:#334155">Normal difficulty · 1x battle coins</div>
         <p class="hint" style="margin-top:8px">Higher multipliers make wild pets stronger and increase battle coin rewards. Difficulty affects battles, not egg odds.</p>
       </div>
       <div class="elite-cutoffs">
         <span><b>5x</b> · No Common</span><span><b>10x</b> · No Uncommon</span>
         <span><b>20x</b> · No Rare</span><span><b>30x</b> · No Epic</span>
-        <span><b>50x</b> · No Legendary</span>
+        <span><b>50x</b> · No Legendary</span><span><b>60x</b> · No Mythic</span>
+        <span><b>80x</b> · No Godly</span><span><b>100x</b> · No Emerald</span>
       </div>
-      <p class="hint">At 50x, wild encounters can be Mythic, Godly, Emerald, Celestial, Ultimate, or Secret. Set the difficulty back to 1x whenever you want a normal adventure.</p>
+      <p class="hint">At 60x, wild encounters are Godly or higher; at 80x, Emerald or higher; and at 100x, Celestial, Ultimate, or Secret. Set the difficulty back to 1x whenever you want a normal adventure.</p>
     </div>
   </div>
 </div>
@@ -661,7 +668,7 @@ select.mp-input,select.mp-select{appearance:none;background-image:linear-gradien
     <div class="roll-reel"><span id="rollTicker">READY?</span></div>
     <div class="roll-caption" id="rollCaption">One pet · One enchant slot · New rolls replace the old enchant.</div>
     <div class="roll-result" id="rollResult">Tap ROLL to begin</div>
-    <div class="roll-actions"><button class="btn purple" id="rollAgainBtn">🎲 Roll Again</button><button class="btn green" id="rollDoneBtn">Done</button></div>
+    <div style="margin-top:10px;text-align:left"><label for="autoEnchantTarget" style="font-weight:900;font-size:12px">🎯 Auto Roll Target (Enchant)</label><select id="autoEnchantTarget" style="width:100%;padding:9px;border-radius:10px;margin:5px 0 7px;background:#fff;color:#312e81;font-weight:800"><option value="ANY">Any enchant</option><option value="TOKEN">Ability Token</option><option value="Strength I">Strength I</option><option value="Strength II">Strength II</option><option value="Strength III">Strength III</option><option value="Defense I">Defense I</option><option value="Defense II">Defense II</option><option value="Defense III">Defense III</option><option value="Health I">Health I</option><option value="Health II">Health II</option><option value="Health III">Health III</option><option value="Speed I">Speed I</option><option value="Speed II">Speed II</option><option value="Speed III">Speed III</option><option value="Tanker">Tanker</option><option value="Critical Beast">Critical Beast</option><option value="Overload">Overload</option><option value="Piercing">Piercing</option></select><button class="btn yellow" id="autoEnchantBtn" style="width:100%">⚡ AUTO ROLL · NO ANIMATION</button><small style="display:block;color:#cbd5e1;margin-top:4px">Rolls instantly until your selected enchant/token appears. Costs 10,000 coins + 10 gems each roll.</small></div><div class="roll-actions"><button class="btn purple" id="rollAgainBtn">🎲 Roll Again</button><button class="btn green" id="rollDoneBtn">Done</button></div>
   </div>
 </div>
 
@@ -1118,7 +1125,7 @@ function addDailyProgress(id,amount=1){
   if(isOpen('activities')&&$('guildQuestsPanel').style.display!=='none') refreshTasks();
 }
 function defaultState(){
-  const s = {coins:150, gems:3, abilityTokens:0, pets:[], autoSell:[], discovered:['bunny'], equipped:0, teamIds:[], unlockedSlots:1, nextId:1, gear:{swim:false,boots:false,charm:false,goldPotion:0,xpPotion:0,gemChancePotion:0,gemAmountPotion:0,damagePotion:0,luckPotion:0,goldUntil:0,xpUntil:0,gemChanceUntil:0,gemAmountUntil:0,damageUntil:0,luckUntil:0}, opened:[], daily:freshDaily(), stats:{wins:0,caught:0,hatched:0}, winStreak:0, streakMilestones:0, ascension:{unlocked:false,challengeWins:0,unobtainableUnlocked:false}, progression:freshProgression(), adventure:freshAdventure(), elitePlus:{level:1}, eliteTrials:{godlySummoned:false,godlyDefeated:false,streak10x:0,claimed:[],tokens:0,completions:0}};
+  const s = {coins:150, gems:3, abilityTokens:0, pets:[], autoSell:[], discovered:['bunny'], equipped:0, teamIds:[], unlockedSlots:1, nextId:1, gear:{swim:false,boots:false,charm:false,goldPotion:0,xpPotion:0,gemChancePotion:0,gemAmountPotion:0,damagePotion:0,luckPotion:0,goldUntil:0,xpUntil:0,gemChanceUntil:0,gemAmountUntil:0,damageUntil:0,luckUntil:0}, opened:[], daily:freshDaily(), stats:{wins:0,caught:0,hatched:0}, winStreak:0, streakMilestones:0, quickBattleMode:false, ascension:{unlocked:false,challengeWins:0,unobtainableUnlocked:false}, progression:freshProgression(), adventure:freshAdventure(), elitePlus:{level:1}, eliteTrials:{godlySummoned:false,godlyDefeated:false,streak10x:0,claimed:[],tokens:0,completions:0}};
   const p = mkPet(s,'bunny',1);
   s.pets.push(p); s.equipped = p.id; s.teamIds=[p.id];
   return s;
@@ -1133,7 +1140,7 @@ function loadState(){
                  gear:{swim:!!(s.gear&&s.gear.swim),boots:!!(s.gear&&s.gear.boots),charm:!!(s.gear&&s.gear.charm),goldPotion:Math.max(0,Math.floor(+(s.gear&&s.gear.goldPotion)||0)),xpPotion:Math.max(0,Math.floor(+(s.gear&&s.gear.xpPotion)||0)),gemChancePotion:Math.max(0,Math.floor(+(s.gear&&s.gear.gemChancePotion)||0)),gemAmountPotion:Math.max(0,Math.floor(+(s.gear&&s.gear.gemAmountPotion)||0)),damagePotion:Math.max(0,Math.floor(+(s.gear&&s.gear.damagePotion)||0)),luckPotion:Math.max(0,Math.floor(+(s.gear&&s.gear.luckPotion)||0)),goldUntil:Math.max(0,+(s.gear&&s.gear.goldUntil)||0),xpUntil:Math.max(0,+(s.gear&&s.gear.xpUntil)||0),gemChanceUntil:Math.max(0,+(s.gear&&s.gear.gemChanceUntil)||0),gemAmountUntil:Math.max(0,+(s.gear&&s.gear.gemAmountUntil)||0),damageUntil:Math.max(0,+(s.gear&&s.gear.damageUntil)||0),luckUntil:Math.max(0,+(s.gear&&s.gear.luckUntil)||0)},
                  opened:Array.isArray(s.opened)?s.opened.filter(v=>typeof v==='string'):[], autoSell:Array.isArray(s.autoSell)?s.autoSell.filter(v=>RARITY[v]):[], discovered:Array.isArray(s.discovered)?s.discovered.filter(v=>SPECIES[v]):[],
                  daily:s.daily&&typeof s.daily==='object'?s.daily:freshDaily(),
-                 stats:{wins:+(s.stats&&s.stats.wins)||0, caught:+(s.stats&&s.stats.caught)||0, hatched:+(s.stats&&s.stats.hatched)||0}, winStreak:Math.max(0,Math.floor(+s.winStreak||0)), streakMilestones:Math.max(0,Math.floor(+s.streakMilestones||0)), ascension:s.ascension&&typeof s.ascension==='object'?{unlocked:!!s.ascension.unlocked,challengeWins:Math.max(0,Math.floor(+s.ascension.challengeWins||0)),unobtainableUnlocked:!!s.ascension.unobtainableUnlocked||!!s.ascension.unlocked}:{unlocked:false,challengeWins:0,unobtainableUnlocked:false}, progression:normalizeProgression(s.progression), bonus:s.bonus&&typeof s.bonus==='object'?s.bonus:{}, adventure:normalizeAdventure(s.adventure), elitePlus:{level:clamp(Math.floor(+(s.elitePlus&&s.elitePlus.level)||1),1,50)}, eliteTrials:{godlySummoned:!!(s.eliteTrials&&s.eliteTrials.godlySummoned),godlyDefeated:!!(s.eliteTrials&&s.eliteTrials.godlyDefeated),streak10x:clamp(Math.floor(+(s.eliteTrials&&s.eliteTrials.streak10x)||0),0,10),claimed:Array.isArray(s.eliteTrials&&s.eliteTrials.claimed)?[...new Set(s.eliteTrials.claimed.filter(x=>['summon','defeat','coins','final'].includes(x)))]:[],tokens:Math.max(0,Math.floor(+(s.eliteTrials&&s.eliteTrials.tokens)||0)),completions:Math.max(0,Math.floor(+(s.eliteTrials&&s.eliteTrials.completions)||0))}};
+                 stats:{wins:+(s.stats&&s.stats.wins)||0, caught:+(s.stats&&s.stats.caught)||0, hatched:+(s.stats&&s.stats.hatched)||0}, winStreak:Math.max(0,Math.floor(+s.winStreak||0)), streakMilestones:Math.max(0,Math.floor(+s.streakMilestones||0)), quickBattleMode:!!s.quickBattleMode, ascension:s.ascension&&typeof s.ascension==='object'?{unlocked:!!s.ascension.unlocked,challengeWins:Math.max(0,Math.floor(+s.ascension.challengeWins||0)),unobtainableUnlocked:!!s.ascension.unobtainableUnlocked||!!s.ascension.unlocked}:{unlocked:false,challengeWins:0,unobtainableUnlocked:false}, progression:normalizeProgression(s.progression), bonus:s.bonus&&typeof s.bonus==='object'?s.bonus:{}, adventure:normalizeAdventure(s.adventure), elitePlus:{level:clamp(Math.floor(+(s.elitePlus&&s.elitePlus.level)||1),1,100)}, eliteTrials:{godlySummoned:!!(s.eliteTrials&&s.eliteTrials.godlySummoned),godlyDefeated:!!(s.eliteTrials&&s.eliteTrials.godlyDefeated),streak10x:clamp(Math.floor(+(s.eliteTrials&&s.eliteTrials.streak10x)||0),0,10),claimed:Array.isArray(s.eliteTrials&&s.eliteTrials.claimed)?[...new Set(s.eliteTrials.claimed.filter(x=>['summon','defeat','coins','final'].includes(x)))]:[],tokens:Math.max(0,Math.floor(+(s.eliteTrials&&s.eliteTrials.tokens)||0)),completions:Math.max(0,Math.floor(+(s.eliteTrials&&s.eliteTrials.completions)||0))}};
     let maxId = 0;
     s.pets.forEach(p=>{
       if(!p || !SPECIES[p.species]) return;
@@ -1160,7 +1167,7 @@ function loadState(){
 function save(){ try{ localStorage.setItem(SAVE_KEY, JSON.stringify(state)); }catch(e){} try{if(mpSocket&&mpSocket.connected)mpSyncProfile();}catch(_){} }
 function ensureEliteSystems(){
   if(!state.elitePlus||typeof state.elitePlus!=='object')state.elitePlus={level:1};
-  state.elitePlus.level=clamp(Math.floor(+state.elitePlus.level||1),1,50);
+  state.elitePlus.level=clamp(Math.floor(+state.elitePlus.level||1),1,100);
   if(!state.eliteTrials||typeof state.eliteTrials!=='object')state.eliteTrials={godlySummoned:false,godlyDefeated:false,streak10x:0,claimed:[],tokens:0};
   const t=state.eliteTrials;
   t.godlySummoned=!!t.godlySummoned;
@@ -1169,14 +1176,14 @@ function ensureEliteSystems(){
   return t;
 }
 function eliteDifficulty(){ensureEliteSystems();return state.elitePlus.level;}
-function minimumWildRarity(level){return level>=50?5:level>=30?4:level>=20?3:level>=10?2:level>=5?1:0;}
+function minimumWildRarity(level){return level>=100?8:level>=80?7:level>=60?6:level>=50?5:level>=30?4:level>=20?3:level>=10?2:level>=5?1:0;}
 function rarityFloorLabel(level){const floor=RARITY_ORDER[minimumWildRarity(level)];return minimumWildRarity(level)===0?'All rarities': 'No '+RARITY[RARITY_ORDER[minimumWildRarity(level)-1]].name+' or lower';}
 function scaleEnemyForElitePlus(enemy,level){
   const x=clamp(+level||1,1,100);if(x<=1)return;
   const hpScale=1+(x-1)*0.12, atkScale=1+(x-1)*0.075, defScale=1+(x-1)*0.07;
   enemy.max=Math.round(enemy.max*hpScale);enemy.hp=enemy.max;enemy.atk=Math.round(enemy.atk*atkScale);enemy.def=Math.round(enemy.def*defScale);
 }
-function difficultyCoinBoost(level){return clamp(+level||1,1,50);}
+function difficultyCoinBoost(level){return clamp(+level||1,1,100);}
 function updateEliteDifficultyUI(){
   const x=eliteDifficulty(), slider=$('eliteDifficultySlider');
   if(slider)slider.value=x;
@@ -1185,7 +1192,7 @@ function updateEliteDifficultyUI(){
   if($('eliteButtonLevel'))$('eliteButtonLevel').textContent=x+'x'+(x===1?' · Normal':' · Elite+');
 }
 function openElitePlus(){updateEliteDifficultyUI();openOverlay('elitePlus');sfx('click');}
-function setEliteDifficulty(value){state.elitePlus.level=clamp(Math.floor(+value||1),1,50);save();updateEliteDifficultyUI();}
+function setEliteDifficulty(value){state.elitePlus.level=clamp(Math.floor(+value||1),1,100);save();updateEliteDifficultyUI();}
 function eliteQuestReady(id){
   const t=ensureEliteSystems(),c=t.claimed;
   if(id==='summon')return t.godlySummoned;
@@ -1308,7 +1315,15 @@ function ensureBonus(){
   if(!Array.isArray(state.bonus.expeditions)) state.bonus.expeditions=[];
 }
 function openActivities(tab='guild'){ensureBonus();refreshActivities();openOverlay('activities');setGuildTab(tab);sfx('click');}
+function refreshQuickBattleSettings(){
+  const toggle=$('quickBattleModeToggle');if(!toggle)return;
+  toggle.checked=!!state.quickBattleMode;
+  const status=$('quickBattleSettingStatus');
+  if(status)status.textContent=toggle.checked?'ON · Both sides DEF 0 · Both sides HP ×8':'OFF · Normal battle stats';
+  toggle.onchange=()=>{state.quickBattleMode=!!toggle.checked;save();refreshQuickBattleSettings();toast(state.quickBattleMode?'Quick Battle ON! Both sides: 0 DEF and 8× HP.':'Quick Battle OFF. Normal battle stats restored.');};
+}
 function refreshActivities(){
+  refreshQuickBattleSettings();
   ensureBonus();refreshEliteTrials();
   const opened=state.bonus.chests||0;
   $('chestActivity').innerHTML='<div class="activity-muted">Opened today: '+opened+'/3</div><button class="btn yellow" id="openBonusChest" '+(opened>=3?'disabled':'')+'>🎁 Open chest ('+(3-opened)+' left)</button><div class="activity-muted">Typical reward: 100–220 coins</div>';
@@ -1332,7 +1347,8 @@ function startBoss(boss){
   const fighters=party.map(p=>makeFighter(p,'p',false));
   const leadIndex=Math.max(0,party.findIndex(p=>p.id===state.equipped));
   B={id:++battleSeq,party:fighters,partyIndex:leadIndex,p:fighters[leadIndex]||makeFighter(equippedPet(),'p',false),enemies:[enemy],targetIndex:0,e:enemy,wild,busy:true,over:false,boss:{...boss},difficulty,anim:{p:null},floats:[],fx:[],log:[],enter:performance.now(),catchAnim:null};
-  $('bResult').classList.remove('show');closeOverlay('activities');openOverlay('battle');sizeBattleCanvas();$('blog').innerHTML='';addLog('⚡ Elite+ '+difficulty+'x · '+difficulty+'x coins. 👑 '+boss.name+' challenges you!');updateBattleUI();const tok=B.id;sleep(900).then(()=>{if(B&&B.id===tok){B.busy=false;refreshButtons();}});
+  const quickEnabled=applyQuickBattleMode();
+  $('bResult').classList.remove('show');closeOverlay('activities');openOverlay('battle');sizeBattleCanvas();$('blog').innerHTML='';addLog('⚡ Elite+ '+difficulty+'x · '+difficulty+'x coins. 👑 '+boss.name+' challenges you!');if(quickEnabled)addLog('⚡ QUICK BATTLE ON! Both sides: 0 DEF · 8× HP.');updateBattleUI();const tok=B.id;sleep(900).then(()=>{if(B&&B.id===tok){B.busy=false;refreshButtons();}});
 }
 
 
@@ -2282,7 +2298,7 @@ function rollEnchantOutcome(){
 }
 function setRollButtonState(rolling){$('rollAgainBtn').disabled=rolling;$('rollDoneBtn').disabled=rolling;$('rollAgainBtn').textContent=rolling?'Rolling...':'🎲 Roll Again';}
 async function rollPetEnchant(petId){
-  if(enchantRolling)return;
+  window.enchantActivePetId=petId;if(enchantRolling)return;
   const pet=state.pets.find(p=>p.id===petId);if(!pet)return;
   if(state.coins<10000||state.gems<10){toast('You need 10,000 coins and 10 gems to roll!');sfx('click');return;}
   enchantRolling=true;state.coins-=10000;state.gems-=10;save();updateHUD();
@@ -2302,6 +2318,20 @@ async function rollPetEnchant(petId){
   }
   enchantRolling=false;setRollButtonState(false);$('rollAgainBtn').onclick=()=>rollPetEnchant(petId);$('rollDoneBtn').onclick=()=>{overlay.classList.remove('open');renderPets();updateHUD();};
 }
+async function autoRollPetEnchant(petId){
+  if(enchantRolling)return;const pet=state.pets.find(p=>p.id===petId);if(!pet)return;
+  const target=$('autoEnchantTarget').value;let rolls=0;enchantRolling=true;setRollButtonState(true);$('autoEnchantBtn').disabled=true;
+  $('rollCaption').textContent='⚡ AUTO ROLLING · NO ANIMATION';$('rollResult').textContent='Searching for '+target+'...';$('enchantRoll').classList.add('open');$('enchantRollCard').classList.remove('rolling','reveal');
+  try{while(rolls<1000){if(state.coins<10000||state.gems<10){toast('Auto Roll stopped: not enough coins or gems.');break;}
+    state.coins-=10000;state.gems-=10;rolls++;const outcome=rollEnchantOutcome();let match=target==='ANY'||(target==='TOKEN'&&outcome.token)||(!outcome.token&&outcome.enchant.label===target);
+    if(outcome.token){state.abilityTokens=(state.abilityTokens||0)+1;save();}
+    if(match){if(!outcome.token){pet.enchant={...outcome.enchant};save();$('rollCore').textContent=['tanker','criticalBeast','overload','piercing'].includes(pet.enchant.type)?'🌠':'✨';$('rollTicker').textContent=pet.enchant.label.toUpperCase();$('rollResult').innerHTML='FOUND '+pet.enchant.label+'!<small>Auto Roll stopped after '+rolls+' rolls. Your previous enchant was replaced.</small>';}
+      else{$('rollCore').textContent='🎟️';$('rollTicker').textContent='ABILITY TOKEN!';$('rollResult').innerHTML='FOUND ABILITY TOKEN!<small>Auto Roll stopped after '+rolls+' rolls.</small>';}
+      $('rollCaption').textContent='AUTO ROLL COMPLETE · NO HATCH ANIMATION';sfx('win');break;}
+    if(rolls%25===0){$('rollTicker').textContent='ROLL '+rolls;$('rollResult').textContent='Still searching... '+rolls+' rolls';save();updateHUD();await sleep(0);}
+  }if(rolls>=1000){$('rollResult').textContent='Stopped after 1,000 rolls to prevent an endless loop.';}save();updateHUD();renderPets();
+  }finally{enchantRolling=false;setRollButtonState(false);$('autoEnchantBtn').disabled=false;}}
+$('autoEnchantBtn').onclick=()=>{const id=window.enchantActivePetId;if(id)autoRollPetEnchant(id);};
 function assignAbilityToken(petId,abilityId){
   const pet=state.pets.find(p=>p.id===petId);if(!pet||!ABILITIES[abilityId])return;
   if(pet.ability){toast('This pet already has an ability!');return;}
@@ -2345,6 +2375,26 @@ function makeFighter(pet,side,wild){
   f.hp=f.max;f.base={max:f.max,atk:f.atk,def:f.def,spd:f.spd};return f;
 }
 const nm = f => String(f.side).startsWith('e')?(f.elite?'⭐ Elite Wild ':'Wild ')+f.name:((f.pet&&f.pet.elite)?'⭐ ELITE ⭐ ':'')+f.name;
+function applyQuickBattleMode(){
+  if(!B)return false;
+  B.quickBattle=!!(state&&state.quickBattleMode);
+  if(!B.quickBattle)return false;
+  const fighters=[...(B.party||[]),...(B.enemies||[])];
+  if(B.p&&!fighters.includes(B.p))fighters.push(B.p);
+  fighters.forEach(f=>{
+    if(!f)return;
+    const oldMax=Math.max(1,Math.round(+f.max||1));
+    const oldHp=Math.max(0,Math.round(+f.hp||0));
+    f.max=oldMax*8;
+    f.hp=Math.min(f.max,oldHp*8);
+    if(!f.base)f.base={max:f.max/8,atk:f.atk,def:f.def,spd:f.spd};
+    f.base.max=f.max;
+    f.def=0;
+    f.base.def=0;
+  });
+  return true;
+}
+
 function catchChance(e){
   // UNOBTAINABLE pets are Marketplace-exclusive and can never be tamed.
   if(!e||e.rarity==='unobtainable')return 0;
@@ -2353,7 +2403,7 @@ function catchChance(e){
 }
 function calcDamage(att,def,power,defIgnore=0){
   const pierce=att.pet&&att.pet.enchant&&att.pet.enchant.type==='piercing'?0.25:0;
-  const quickNoDef=!!(B&&B.quickBattle&&att.side==='p'&&def.side!=='p');
+  const quickNoDef=!!(B&&B.quickBattle);
   const effectiveDef=quickNoDef?0:Math.max(1,Math.round(def.def*(1-clamp(def.defBreakPct||0,0,0.8))*(1-pierce)*(1-clamp(defIgnore,0,0.8))));
   const charge=Math.max(1,+att.nextAttackMultiplier||1);att.nextAttackMultiplier=1;
   let d=power*charge*att.atk*(1-clamp(att.attackDownPct||0,0,0.9))*(0.9+Math.random()*0.2)*(30/(30+effectiveDef))*1.1;
@@ -2431,7 +2481,7 @@ function refreshButtons(){
   $('bSpecial').innerHTML='<b>✨ '+sk.name+'</b><small>'+(B.p.cd>0?'Ready in '+B.p.cd+' turn'+(B.p.cd>1?'s':''):SKILLS[sk.type].short)+'</small>';
   $('bCatch').innerHTML='<b>🔮 Tame</b><small>'+(B.e.rarity==='unobtainable'?'Marketplace only':((B.worldBoss||B.ascensionChallenge)?'Bosses cannot be tamed':(B.enemies.length>1?'Solo fights only':Math.round(catchChance(B.e)*100)+'% chance')))+'</small>';
 }
-function startBattle(quickBattle=false){
+function startBattle(){
   if(B||anyOverlayOpen()) return;
   if(typeof mpSyncProfile==='function')mpSyncProfile();
   const me=equippedPet(),difficulty=eliteDifficulty();
@@ -2449,17 +2499,17 @@ function startBattle(quickBattle=false){
   }
   const enemies=wilds.map((wild,i)=>{
     const foe=makeFighter(wild,triple?'e'+i:'e0',true);scaleEnemyForElitePlus(foe,difficulty);
-    if(quickBattle)foe.def=0;
     if(triple){foe.max=Math.max(1,Math.round(foe.max*0.5));foe.hp=foe.max;foe.atk=Math.max(1,Math.round(foe.atk*0.5));foe.def=Math.max(1,Math.round(foe.def*0.5));foe.spd=Math.max(1,Math.round(foe.spd*0.5));}
     return foe;
   });
   const party=activeTeamPets(),fighters=party.map(p=>makeFighter(p,'p',false));
   const leadIndex=Math.max(0,party.findIndex(p=>p.id===me.id));
-  B={id:++battleSeq,party:fighters,partyIndex:leadIndex,p:fighters[leadIndex]||makeFighter(me,'p',false),enemies,targetIndex:0,e:enemies[0],wild:wilds[0],isTriple:triple,quickBattle:!!quickBattle,busy:true,over:false,difficulty,
+  B={id:++battleSeq,party:fighters,partyIndex:leadIndex,p:fighters[leadIndex]||makeFighter(me,'p',false),enemies,targetIndex:0,e:enemies[0],wild:wilds[0],isTriple:triple,busy:true,over:false,difficulty,
      anim:{p:null},floats:[],fx:[],log:[],enter:performance.now(),catchAnim:null};
+  const quickEnabled=applyQuickBattleMode();
   $('bResult').classList.remove('show');
   openOverlay('battle'); sizeBattleCanvas(); $('blog').innerHTML='';
-  if(quickBattle)addLog('⚡ QUICK BATTLE! A wild opponent appeared with DEF disabled. Your pet keeps its normal DEF.');
+  if(quickEnabled)addLog('⚡ QUICK BATTLE ON! Both sides have 0 DEF and 8× HP.');
   if(triple){addLog('⚔️ TRIPLE ENCOUNTER! Three wild pets attack together! Each has 50% HP, ATK, DEF and SPD.');addLog('Choose an enemy card to target. Defeat all three for a squad-clear bonus!');}
   else addLog('⚡ Elite+ '+difficulty+'x · '+difficulty+'x coins. A wild '+B.e.name+' appeared!');
   updateBattleUI();
@@ -2577,7 +2627,7 @@ async function useBattleAbility(){
     (B.party||[f]).forEach(teammate=>{const before=teammate.hp;teammate.hp=Math.min(teammate.max,teammate.hp+Math.round(teammate.max*0.6));if(teammate.hp>before){addFloat(teammate.side,'+'+(teammate.hp-before),'#4ade80',true);addFx(teammate.side,'heal');}});
     addLog('🌟 DIVINE RESTORATION! The whole team was healed by 60%!');sfx('heal');
   }else if(key==='berserker'){
-    f.berserkerTurns=3;f.atk=f.base.atk*3;f.def=Math.max(1,Math.round(f.base.def*0.5));
+    f.berserkerTurns=3;f.atk=f.base.atk*3;f.def=B.quickBattle?0:Math.max(1,Math.round(f.base.def*0.5));
     addLog('🔥 BERSERKER! 3× damage, but 50% less Defense for 3 turns!');addFloat(f.side,'BERSERKER!','#f87171',true);sfx('crit');
   }else if(key==='armorbreak'||key==='shatter'){
     const target=B.e,pct=key==='armorbreak'?((B.boss||B.worldBoss||B.ascensionChallenge)?0.20:0.40):0.60,turns=key==='armorbreak'?3:1;
@@ -3262,9 +3312,9 @@ function adminUnlockAll(){
   state.unlockedSlots=3;
   state.gear.swim=true;state.gear.boots=true;state.gear.charm=true;
   POTION_IDS.forEach(id=>{state.gear[id]=Math.max(99,state.gear[id]||0);});
-  state.elitePlus.level=50;
+  state.elitePlus.level=100;
   state.adventure=freshAdventure();state.adventure.unlockedRegions=ADVENTURE_REGIONS.map(r=>r.id);state.adventure.completedQuests=ADVENTURE_REGIONS.map(r=>r.id);state.adventure.activeQuest=null;
-  adminSaveRefresh('All gear, three team slots, Elite+ 50x and every Adventure region unlocked.');
+  adminSaveRefresh('All gear, three team slots, Elite+ 100x and every Adventure region unlocked.');
 }
 function adminGiveEverything(){
   state.coins=999999999;state.gems=999999999;state.unlockedSlots=3;
@@ -3317,12 +3367,11 @@ document.querySelectorAll('[data-guild-tab]').forEach(b=>b.onclick=()=>setGuildT
 setupAdminPanel();
 $('btnAdventure').onclick=openAdventure;
 $('btnElitePlus').onclick=openElitePlus;
-$('eliteDifficultySlider').oninput=e=>{const x=clamp(Math.floor(+e.target.value||1),1,50);state.elitePlus.level=x;updateEliteDifficultyUI();};
+$('eliteDifficultySlider').oninput=e=>{const x=clamp(Math.floor(+e.target.value||1),1,100);state.elitePlus.level=x;updateEliteDifficultyUI();};
 $('eliteDifficultySlider').onchange=e=>setEliteDifficulty(e.target.value);
 $('btnPets').onclick=openPets;
 $('petPanel').onclick=openPets;
-$('btnBattle').onclick=()=>{ if(!anyOverlayOpen()){ sfx('encounter'); startBattle(false); } };
-$('btnQuickBattle').onclick=()=>{ if(!anyOverlayOpen()){ sfx('encounter'); startBattle(true); } };
+$('btnBattle').onclick=()=>{ if(!anyOverlayOpen()){ sfx('encounter'); startBattle(); } };
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{ closeOverlay(b.dataset.close); sfx('click'); });
 ['shop','pets','activities','admin','adventure','elitePlus','multiplayer'].forEach(id=>$(id).addEventListener('pointerdown',e=>{ if(e.target===$(id)) closeOverlay(id); }));
 $('hBtn').onclick=()=>{ hatchTok++; closeOverlay('hatch'); $('hcanvas').style.display='block'; $('hBtn').textContent='Awesome!'; refreshShop(); updateHUD(); sfx('click'); };
@@ -3702,9 +3751,9 @@ function renderProgression(tab='worlds'){
     root.innerHTML='<section class="activity-card" style="margin-bottom:10px"><h3>✨ Evolution Cores: '+pg.evolutionCores+'</h3><p>Use Evolution Cores to evolve pets at Level 50 or higher. Each evolved pet gains +35% to all stats and a golden aura.</p></section><div class="challenge-grid">'+challengeRows.map(c=>{
       const claimed=pg.specialClaims.includes(c.id),ready=c.done&&!claimed;
       return '<section class="challenge-card"><h3>'+c.name+'</h3><p>'+c.desc+'</p><div class="activity-muted">'+(claimed?'✅ Reward claimed':(ready?'🎁 Ready to claim':(c.done?'Complete':'In progress')))+'</div><button class="btn '+(ready?'green':'gray')+'" data-claim-prog="'+c.id+'" '+(!ready?'disabled':'')+'>'+(claimed?'Claimed':(ready?'Claim '+c.reward+' Evolution Core'+(c.reward>1?'s':''):'Challenge In Progress'))+'</button></section>';
-    }).join('')+'</div><section class="activity-card" style="margin-top:10px"><h3>🌟 Ascension Gate</h3><p>Collect 10 Elite Tokens from Elite Trials, then defeat all three Ascension Guardians in one battle. This unlocks Levels 51–100 for normal pets and Level 300 for UNOBTAINABLE pets.</p><div class="progression-bar"><i style="width:'+Math.min(100,ensureEliteSystems().tokens/10*100)+'%"></i></div><b>Elite Tokens: '+ensureEliteSystems().tokens+' / 10</b><div class="activity-muted">'+(state.ascension.unobtainableUnlocked?'✅ Ascension complete · UNOBTAINABLE cap 300 unlocked':(state.ascension.unlocked?'✅ Original Ascension complete · UNOBTAINABLE cap 300 unlocked':'Each guardian must fall in the same battle. Tokens are only spent after victory.'))+'</div><button class="btn purple" id="startAscensionBtn" '+(state.ascension.unlocked||ensureEliteSystems().tokens<10?'disabled':'')+'>'+(state.ascension.unlocked?'✅ Levels 51–100 Unlocked':'🌟 Start Ascension Challenge')+'</button><button class="btn green" id="startQuickAscensionBtn" '+(state.ascension.unlocked||ensureEliteSystems().tokens<10?'disabled':'')+'>⚡ Quick Battle · Enemy DEF = 0</button><p class="activity-muted">Quick Battle removes guardian DEF completely. Same victory unlocks and rewards; regular mode stays unchanged.</p></section>'; 
+    }).join('')+'</div><section class="activity-card" style="margin-top:10px"><h3>🌟 Ascension Gate</h3><p>Collect 10 Elite Tokens from Elite Trials, then defeat all three Ascension Guardians in one battle. This unlocks Levels 51–100 for normal pets and Level 300 for UNOBTAINABLE pets.</p><div class="progression-bar"><i style="width:'+Math.min(100,ensureEliteSystems().tokens/10*100)+'%"></i></div><b>Elite Tokens: '+ensureEliteSystems().tokens+' / 10</b><div class="activity-muted">'+(state.ascension.unobtainableUnlocked?'✅ Ascension complete · UNOBTAINABLE cap 300 unlocked':(state.ascension.unlocked?'✅ Original Ascension complete · UNOBTAINABLE cap 300 unlocked':'Each guardian must fall in the same battle. Tokens are only spent after victory.'))+'</div><button class="btn purple" id="startAscensionBtn" '+(state.ascension.unlocked||ensureEliteSystems().tokens<10?'disabled':'')+'>'+(state.ascension.unlocked?'✅ Levels 51–100 Unlocked':'🌟 Start Ascension Challenge')+'</button><p class="activity-muted">The Guild Hall Quick Battle setting applies automatically here when enabled.</p></section>'; 
     root.querySelectorAll('[data-claim-prog]').forEach(b=>b.onclick=()=>claimProgressionChallenge(b.dataset.claimProg));
-    const asc=$('startAscensionBtn');if(asc)asc.onclick=()=>startAscensionChallenge(false);const quick=$('startQuickAscensionBtn');if(quick)quick.onclick=()=>startAscensionChallenge(true);
+    const asc=$('startAscensionBtn');if(asc)asc.onclick=()=>startAscensionChallenge();
   }
 }
 function claimProgressionChallenge(id){
@@ -3728,10 +3777,11 @@ function startWorldBoss(worldId){
   const pet={id:'worldboss-'+w.id,species:w.boss.species,level,elite:true,evolved:false,iv:{hp:1.15,atk:1.12,def:1.12,spd:1.05}};
   const enemy=makeFighter(pet,'e0',true);enemy.name=w.boss.name;enemy.max=Math.round(enemy.max*3.15);enemy.hp=enemy.max;enemy.atk=Math.round(enemy.atk*1.28);enemy.def=Math.round(enemy.def*1.24);enemy.base={max:enemy.max,atk:enemy.atk,def:enemy.def,spd:enemy.spd};
   B={id:++battleSeq,party:fighters,partyIndex:leadIndex,p:fighters[leadIndex]||makeFighter(equippedPet(),'p',false),enemies:[enemy],targetIndex:0,e:enemy,wild:pet,busy:true,over:false,boss:null,worldBoss:{...w.boss,worldId:w.id},difficulty:1,anim:{p:null},floats:[],fx:[],log:[],enter:performance.now(),catchAnim:null};
-  closeOverlay('progression');$('bResult').classList.remove('show');openOverlay('battle');sizeBattleCanvas();$('blog').innerHTML='';addLog('🌍 '+w.name+' · WORLD BOSS! '+w.boss.name+' blocks your path!');addLog('👑 Defeat the guardian for a large first-clear reward!');updateBattleUI();progressionFX('boss','WORLD BOSS!','A powerful guardian has appeared!','👑');
+  const quickEnabled=applyQuickBattleMode();
+  closeOverlay('progression');$('bResult').classList.remove('show');openOverlay('battle');sizeBattleCanvas();$('blog').innerHTML='';addLog('🌍 '+w.name+' · WORLD BOSS! '+w.boss.name+' blocks your path!');addLog('👑 Defeat the guardian for a large first-clear reward!');if(quickEnabled)addLog('⚡ QUICK BATTLE ON! Both sides: 0 DEF · 8× HP.');updateBattleUI();progressionFX('boss','WORLD BOSS!','A powerful guardian has appeared!','👑');
   const tok=B.id;sleep(1050).then(()=>{if(B&&B.id===tok){B.busy=false;refreshButtons();}});
 }
-function startAscensionChallenge(quickBattle=false){
+function startAscensionChallenge(){
   const tokens=ensureEliteSystems().tokens;if(state.ascension.unlocked||tokens<10||B)return;
   if(anyOverlayOpen()&&!isOpen('progression'))return;
   const party=activeTeamPets(),fighters=party.map(p=>makeFighter(p,'p',false)),leadIndex=Math.max(0,party.findIndex(p=>p.id===state.equipped));
@@ -3744,8 +3794,9 @@ function startAscensionChallenge(quickBattle=false){
     const pet={id:'ascension-'+i,species:g.species,level:g.level,elite:true,evolved:false,iv:{hp:1.05,atk:1.02,def:1.04,spd:1}};
     const foe=makeFighter(pet,'e'+i,true);foe.name=g.name;foe.max=Math.round(foe.max*1.35);foe.hp=foe.max;foe.atk=Math.round(foe.atk*1.12);foe.def=Math.round(foe.def*1.08);foe.base={max:foe.max,atk:foe.atk,def:foe.def,spd:foe.spd};return foe;
   });
-  B={id:++battleSeq,party:fighters,partyIndex:leadIndex,p:fighters[leadIndex]||makeFighter(equippedPet(),'p',false),enemies,targetIndex:0,e:enemies[0],wild:null,isTriple:true,busy:true,over:false,boss:null,ascensionChallenge:true,quickBattle:!!quickBattle,difficulty:1,anim:{p:null},floats:[],fx:[],log:[],enter:performance.now(),catchAnim:null};
-  closeOverlay('progression');$('bResult').classList.remove('show');openOverlay('battle');sizeBattleCanvas();$('blog').innerHTML='';addLog('🌟 ASCENSION CHALLENGE! Three guardians stand before the Level 100 Gate!');addLog(quickBattle?'⚡ QUICK BATTLE: Guardian DEF is disabled!':'⚔️ Defeat all three in one battle. Your 10 Elite Tokens are only spent if you win!');updateBattleUI();progressionFX('boss','ASCENSION TRIAL!','Three guardians. One chance to prove your team.','🌟');
+  B={id:++battleSeq,party:fighters,partyIndex:leadIndex,p:fighters[leadIndex]||makeFighter(equippedPet(),'p',false),enemies,targetIndex:0,e:enemies[0],wild:null,isTriple:true,busy:true,over:false,boss:null,ascensionChallenge:true,difficulty:1,anim:{p:null},floats:[],fx:[],log:[],enter:performance.now(),catchAnim:null};
+  const quickEnabled=applyQuickBattleMode();
+  closeOverlay('progression');$('bResult').classList.remove('show');openOverlay('battle');sizeBattleCanvas();$('blog').innerHTML='';addLog('🌟 ASCENSION CHALLENGE! Three guardians stand before the Level 100 Gate!');addLog('⚔️ Defeat all three in one battle. Your 10 Elite Tokens are only spent if you win!');if(quickEnabled)addLog('⚡ QUICK BATTLE ON! Both sides: 0 DEF · 8× HP.');updateBattleUI();progressionFX('boss','ASCENSION TRIAL!','Three guardians. One chance to prove your team.','🌟');
   const tok=B.id;sleep(1100).then(()=>{if(B&&B.id===tok){B.busy=false;refreshButtons();}});
 }
 function initProgressionExpansion(){
