@@ -46,10 +46,13 @@ button{font-family:inherit}
 .actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;align-content:center}
 @media (max-height:560px){.dpad{--dp:42px}}
 @media (max-width:430px){
-  .dpad{--dp:44px}
-  #controls{gap:8px}
-  .actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-  .actions .btn{font-size:12px;padding:7px 5px;min-height:42px}
+  /* Compact mobile home controls: 3 columns instead of a tall 2-column stack. */
+  #controls{grid-template-columns:1fr;gap:5px;padding:5px 9px calc(7px + env(safe-area-inset-bottom))}
+  .dpad{--dp:30px;justify-self:center;grid-template-columns:repeat(3,var(--dp));grid-template-rows:repeat(3,var(--dp));gap:2px}
+  .dp{font-size:14px;border-radius:9px;border-bottom-width:3px}
+  .actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  .actions .btn{font-size:10px;line-height:1.05;padding:5px 3px;min-height:38px;border-radius:10px;border-bottom-width:3px;overflow-wrap:anywhere}
+  .actions .btn small{font-size:8px;line-height:1.05}
 }
 
 /* ---------- buttons ---------- */
@@ -236,7 +239,7 @@ button{font-family:inherit}
 @media (max-width:640px){.bact{grid-template-columns:repeat(2,1fr)}.blog{min-height:70px;font-size:14px}}
 .result{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,.55);z-index:3;padding:12px}
 .result.show{display:flex}
-.rcard{background:linear-gradient(#fff,#e0f2fe);color:#1e293b;border:5px solid #f59e0b;border-bottom-width:8px;border-radius:22px;padding:14px 18px;text-align:center;width:min(100%,340px);animation:pop .35s ease-out}
+.rcard{max-height:82vh;overflow-y:auto;background:linear-gradient(#fff,#e0f2fe);color:#1e293b;border:5px solid #f59e0b;border-bottom-width:8px;border-radius:22px;padding:14px 18px;text-align:center;width:min(100%,340px);animation:pop .35s ease-out}
 .rcard h2{margin:0 0 6px;font-size:28px}
 .rcard canvas{display:block;margin:0 auto}
 .rcard .line{font-size:17px;margin:4px 0}
@@ -2721,19 +2724,15 @@ async function victory(){
   refreshProgressionUnlocks(true);
   sfx(levelUps.length?'win':'coin');if(levelUps.length)sfx('win');
   save();updateHUD();if(typeof mpSyncProfile==='function')mpSyncProfile();
-  let body='<div class="line">🪙 +'+totalCoins+(B.boss?' (Boss reward!)':(B.isTriple?' (includes +20% squad bonus!)':''))+'</div>';
-  if(B.isTriple)body+='<div class="line">⚔️ Defeated all '+enemies.length+' enemies · rewards collected from each!</div>';
-  if(gems)body+='<div class="line">💎 +'+gems+' random battle gems</div>';
-  body+='<div class="line">🔥 Win streak: '+state.winStreak+' · +'+gemReward(1)+' streak gem</div>';
-  if(streakBonus)body+='<div class="line">🎉 '+state.winStreak+' WIN STREAK MILESTONE! +'+gemReward(streakBonus)+' bonus gems!</div>';
-  if(B.worldBoss)body+='<div class="line">👑 WORLD BOSS DEFEATED! +'+(B.worldBoss.rewardCoins)+' bonus coins and world progress saved.</div>';
-  if(B.ascensionChallenge)body+='<div class="line">🌟 ASCENSION COMPLETE! Levels 51–100 are now unlocked! 10 Elite Tokens were consumed.</div>';
-  body+='<div class="line">🌍 Current world: '+((PROGRESSION_WORLDS.find(w=>w.id===ensureProgression().currentWorld)||PROGRESSION_WORLDS[0]).name)+'</div>';
-  if(state.eliteTrials&&state.eliteTrials.tokens>=10&&!state.ascension.unlocked)body+='<div class="line">🌟 You have 10 Elite Tokens! Visit Guild Hall to begin Ascension.</div>';
-  
-  body+='<div class="line">⭐ '+totalXp+' XP shared across '+teamFighters.length+' team pet(s)</div>';
-  levelUps.forEach(u=>{const st=petStats(u.pet);body+='<div class="line">⬆️ <b>'+SPECIES[u.pet.species].name+'</b> Lv '+u.old+' → '+u.pet.level+'!</div><div style="font-size:13px;color:#64748b">❤️'+st.maxHp+' ⚔️'+st.atk+' 🛡️'+st.def+' 💨'+st.spd+'</div>';});
-  if(B.boss)body+='<div class="line">👑 Boss defeated! You can challenge another boss tomorrow.</div>';
+  // Compact victory card: show the main rewards only, avoid an oversized mobile result popup.
+  let body='<div class="line">🪙 +'+totalCoins+' coins'+(B.isTriple?' · squad bonus included':'')+'</div>';
+  body+='<div class="line">💎 +'+(gems+gemReward(1))+' gems · 🔥 Streak '+state.winStreak+'</div>';
+  if(streakBonus)body+='<div class="line">🎉 Streak milestone: +'+gemReward(streakBonus)+' bonus gems!</div>';
+  body+='<div class="line">⭐ '+totalXp+' team XP</div>';
+  if(levelUps.length)body+='<div class="line">⬆️ Level up: '+levelUps.map(u=>SPECIES[u.pet.species].name+' '+u.old+'→'+u.pet.level).join(', ')+'</div>';
+  if(B.worldBoss)body+='<div class="line">👑 World Boss cleared · progress saved!</div>';
+  if(B.ascensionChallenge)body+='<div class="line">🌟 Ascension complete! Lv 51–100 unlocked!</div>';
+  if(state.eliteTrials&&state.eliteTrials.tokens>=10&&!state.ascension.unlocked)body+='<div class="line">🌟 10 Elite Tokens ready! Start Ascension in Guild Hall.</div>';
   showResult((B.boss||B.worldBoss)?'Boss defeated! 👑':(B.ascensionChallenge?'ASCENSION COMPLETE! 🌟':(B.isTriple?'TRIPLE VICTORY! 🏆':'Victory! 🎉')),body,()=>{closeBattle(false);if(isOpen('activities'))refreshActivities();},null);
 }
 async function defeat(){
